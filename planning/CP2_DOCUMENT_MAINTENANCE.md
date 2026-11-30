@@ -81,4 +81,12 @@ Sources: the Concise Appendices report and 22 November logbook; `planning/WRITIN
 
 The report renders to 127 pages, including 104 main-body pages before References. All 205 contents and caption targets were checked against the final PDF. All 14 report media parts and the logbook media part remain byte-identical to their sources; all non-body package parts are unchanged. The logbook renders to 20 pages. Weeks 1–7 are unchanged, and feedback and signature spaces remain blank. Native Word exports, installed `render_docx.py` page images, page maps, hashes and review records are in `.codex-tmp/weekly_docs_20261129`.
 
+## 1 December review
+
+Use the current final report, the Weeks 1–10 logbook and the presentation linked from the local submission index. The report separates the 30 November recovery results into Section 4.3.10 and identifies the audit and subset results in E47. The report retains the Sunway cover and declaration. Its final 126-page PDF has 206 verified contents and caption targets. All 14 report graphics were preserved.
+
+The logbook includes the 30 November work in Week 9 and the 1 December work in a partial Week 10. Weeks 1–8 and the feedback and signature fields were preserved. The 20-page PDF keeps each of the two updated entries and its sign-off fields together. The 15-slide deck corrects the source inventory, updates the demo directions and adds the exploratory challenger result.
+
+The signed-in [CP2 announcements](https://elearn.sunway.edu.my/ultra/courses/_74821_1/announcements) give 11 December 2026 at 11:59 pm for the poster completion form after supervisor approval, 24 December 2026 at 11:59 pm for the report and logbook, and 7 January 2027 for the SCAI SPARK poster presentation and demonstration. These replace conflicting local planning dates.
+
 No source data, deployment, frozen model, protocol or immutable receipt was changed by this maintenance. No model evaluation, prediction backfill, third-party detector check or external communication was performed. Prospective integrity and coverage requirements and unmeasured staff/business outcomes remain explicit.

@@ -1,12 +1,12 @@
 # Current system and coverage
 
-Updated 6 November 2026. Deployment revisions and source freshness are runtime facts: check Cloud Run and the website status page instead of treating an old handover as current.
+Reviewed 1 December 2026. Check Cloud Run and the workspace status page for current deployment and source freshness.
 
 ## Hosting and refresh
 
 - Website: https://cp2-portal-fav22krh7q-as.a.run.app/
 - Evidence dashboard: the same protected website at `/dashboard/`. Google IAP protects both the website and embedded reporting files.
-- Home, the Nomobug logo and Overview open the same management overview. Follow-up counts and staffing figures use the published snapshot. Booking availability uses the team calendars in the booking tool.
+- Home, the Nomobug logo and Overview open the same management overview. Follow-up counts and staffing figures use the published snapshot. Bookings and staffing shows the workload forecast and links staff to Google Calendar for appointment planning.
 - Reporting: Cloud Run `cp2-reporting-daily`, scheduled at 06:00 Malaysia time. Candidate Silver/Gold releases are checked before stable views are published.
 - Dashboard: `cp2-dashboard-refresh`, scheduled at 06:45. Build configuration: `dashboard/refresh/cloudbuild.yaml`; run `dashboard/publish.ps1` to refresh with the installed image. Rebuild and update the job image when changing dashboard source.
 - Website build: `deploy/cloudbuild.portal-web.yaml` and `deploy/Dockerfile.web`.
@@ -15,6 +15,8 @@ Updated 6 November 2026. Deployment revisions and source freshness are runtime f
 ## Business coverage
 
 On 25 November 2026 the district review reconciled 3,936 verified records and two exclusions. The reporting release applies Sales overrides by sale ID and address hash and Calendar overrides by calendar and event ID. The live business views and portal snapshot matched all 942 newly reviewed sales and all 2,994 reviewed appointments. Reporting coverage after publication was 2,596 of 2,599 sales and 8,365 of 8,365 appointments. The three unassigned sales remain in the sales totals. Reviewed district labels support district reporting without changing the point-based map and radius inputs.
+
+The 1 December review compared all 2,994 reviewed appointments with their original and current Calendar snapshots. The stored review file now binds each district to a hash of the address evidence. The reporting job applies an override only while that evidence matches. The guarded preview reconciled to the live release `20261129220035432e94`, which had districts for 2,604 of 2,609 sales and 8,407 of 8,408 appointments.
 
 | Question | Current surface | Meaning and limits |
 |---|---|---|
@@ -33,7 +35,9 @@ On 25 November 2026 the district review reconciled 3,936 verified records and tw
 
 The current historical return-ranking assessment does not replace the original frozen 30-day experiment. AUC is ranking discrimination, not classification accuracy. A top-20% comparison is an evaluation benchmark, not a staffing restriction. Follow-up of every customer remains valid.
 
-Missed prospective predictions cannot be repaired retroactively. Final future results require complete outcome windows and the protocol's coverage checks; the November dates are earliest evaluation opportunities, not guaranteed successful results.
+The 30 November reruns completed their source and eligibility audits. All four cohorts had incomplete coverage. The exploratory recovery analysis matched 97 services and three warranty signals. The challenger achieved ROC AUC 0.798 and ranked two signals in its top 20. All three models missed all three signals at their preset thresholds. The four evaluation schedules are paused. See [the closeout record](CP2_NOVEMBER30_FINISH.md).
+
+The 1 December collector revision reports an audited incomplete cohort as an evaluation outcome. Execution errors retain a failure status. The frozen model replay matched 5,695 saved scores within 3.89 × 10⁻¹⁶.
 
 ## Warehouse navigation
 

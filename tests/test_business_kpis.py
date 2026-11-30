@@ -81,6 +81,20 @@ def test_stable_materialized_facts_read_approved_release_facts():
     assert "cp2r_2026100322002159290c_gold.sales_package_facts" in queried[0]
 
 
+def test_private_programme_facts_need_no_stable_gold_object():
+    project = "test-project"
+    queries = []
+    job = SimpleNamespace(job_id="test", total_bytes_processed=0, total_bytes_billed=0,
+                          result=lambda: [])
+    client = SimpleNamespace(query=lambda sql, **kwargs: queries.append(sql) or job)
+    reader = kpi.Reader(client, project)
+    reader.published_gold_schema = "cp2r_2026100322002159290c_gold"
+    reader.read(f"{project}.gold.calendar_programme_service_facts", ["calendar_event_row"])
+    assert queries == [
+        "SELECT calendar_event_row FROM `test-project.cp2r_2026100322002159290c_gold.calendar_programme_service_facts`"
+    ]
+
+
 def test_join_expansion_fails_instead_of_hiding_duplicate_payment():
     with pytest.raises(ValueError, match="Duplicate"):
         kpi.compare_rows([{"row": 1, "amount": Decimal(100)}],

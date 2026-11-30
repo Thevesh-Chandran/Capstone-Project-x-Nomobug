@@ -79,6 +79,14 @@ def corroborated_district(address, point_district):
     return point_district if point_district and matches == {point_district} else None
 
 
+def appointment_address_fingerprint(event, parsed_address):
+    """Bind an approved district to the address evidence, including fallback notes."""
+    location = business.normalized(event.get('location'))
+    source = business.normalized(parsed_address) or business.normalized(event.get('description'))
+    payload = json.dumps([location, source], ensure_ascii=False).encode('utf-8')
+    return hashlib.sha256(payload).hexdigest()
+
+
 def run(folder, publish=False, approved_districts=None, reviewed_appointments=None):
     root = Path(__file__).resolve().parents[1]
     folder = Path(folder).resolve()
@@ -150,6 +158,7 @@ def run(folder, publish=False, approved_districts=None, reviewed_appointments=No
         changed = set()
         evidence = {'sales_locality': 0, 'calendar_exact_address': 0, 'calendar_locality': 0, 'sales_exact_peer': 0, 'calendar_exact_peer': 0, 'sales_public_locality': 0, 'calendar_public_locality': 0}
         calendar_addresses = {}
+        calendar_fingerprints = {}
         if approved_districts or reviewed_appointments:
             run_id = prefix.removeprefix('cp2r_')
             calendar_table = query(f'''SELECT JSON_VALUE(manifest_json, '$.snapshot_tables.calendar') AS name
@@ -166,17 +175,24 @@ def run(folder, publish=False, approved_districts=None, reviewed_appointments=No
                     raw = calendar_address(event)
                     if raw:
                         calendar_addresses[key] = raw
+                    if reviewed_appointments:
+                        calendar_fingerprints[key] = appointment_address_fingerprint(event, raw)
         reviewed = {}
         matched_appointments = set()
+        unmatched_appointment_addresses = set()
         if reviewed_appointments:
             canonical_districts = {f"{f['properties']['state']} / {f['properties']['district']}" for f in features}
             with Path(reviewed_appointments).open(encoding='utf-8-sig', newline='') as handle:
-                for entry in csv.DictReader(handle):
+                reader = csv.DictReader(handle)
+                has_fingerprints = 'Address SHA256' in (reader.fieldnames or [])
+                for entry in reader:
                     key = (entry['Calendar'], entry['Event ID'])
                     label = entry['District']
-                    if not all(key) or key in reviewed or label not in canonical_districts:
+                    fingerprint = entry.get('Address SHA256')
+                    if (not all(key) or key in reviewed or label not in canonical_districts
+                            or (has_fingerprints and not re.fullmatch(r'[0-9a-f]{64}', fingerprint or ''))):
                         raise ValueError('Invalid or duplicate reviewed appointment district')
-                    reviewed[key] = label
+                    reviewed[key] = (label, fingerprint)
         if approved_districts:
             labels = {}
             for feature in features:
@@ -241,8 +257,11 @@ def run(folder, publish=False, approved_districts=None, reviewed_appointments=No
             else:
                 event_key = (row['calendar_name'], row['event_id'])
                 if event_key in reviewed:
-                    matched_appointments.add(event_key)
-                    return reviewed[event_key]
+                    label, fingerprint = reviewed[event_key]
+                    if fingerprint is None or fingerprint == calendar_fingerprints.get(event_key):
+                        matched_appointments.add(event_key)
+                        return label
+                    unmatched_appointment_addresses.add(event_key)
                 raw = calendar_addresses.get((row['calendar_name'], row['event_id']), '')
                 keys = {key for key in (address_key(raw), row.get('address_hash')) if key}
                 direct = set().union(*(approved_by_address.get(key, set()) for key in keys))
@@ -292,7 +311,8 @@ def run(folder, publish=False, approved_districts=None, reviewed_appointments=No
                    'approved_district_rows': len(approved),
                    'matched_district_rows': len(matched),
                    'changed_district_rows': len(changed), 'additional_district_evidence': evidence,
-                   'reviewed_appointment_rows': len(reviewed), 'matched_appointment_rows': len(matched_appointments)}
+                   'reviewed_appointment_rows': len(reviewed), 'matched_appointment_rows': len(matched_appointments),
+                   'reviewed_appointments_with_changed_address': len(unmatched_appointment_addresses)}
         segments={}
         for c in customers:
             segment='Identity needs review' if c['identity_status']=='needs_review' else 'Repeat customer' if c['repeat_customer'] else 'One programme'

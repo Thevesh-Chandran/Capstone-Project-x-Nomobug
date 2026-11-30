@@ -1279,11 +1279,11 @@
     return figure;
   }
 
-  function performanceTable(headers, rows) {
+  function performanceTable(headers, rows, label = 'Model performance table') {
     const wrapper = mk('div', undefined, 'table-wrap performance-table');
     wrapper.tabIndex = 0;
     wrapper.setAttribute('role', 'region');
-    wrapper.setAttribute('aria-label', 'Model performance table');
+    wrapper.setAttribute('aria-label', label);
     const table = mk('table'), head = table.createTHead().insertRow(), body = table.createTBody();
     headers.forEach(label => {
       const cell = mk('th', label);
@@ -1339,15 +1339,15 @@
       ['Accuracy', '94%'], ['Always predict no return', '95% accuracy'],
       ['Precision / recall / F1', '40% / 40% / 40%'],
       ['True / false positives', '2 / 3'], ['True / false negatives', '92 / 3'],
-    ]));
+    ], 'Historical ExtraTrees holdout results'));
     panel.append(
       mk('h3', 'October recovery cohort'),
-      mk('p', 'The full prospective evaluation did not pass coverage checks. The exploratory analysis includes 97 services with saved predictions and matched 30-day outcomes. Three had a recorded warranty signal.', 'block-note'),
-      performanceTable(['Frozen model', 'ROC AUC', 'Signals in the 20 highest-risk services'], [
+      mk('p', 'The full evaluation did not pass prediction coverage checks. Of 119 eligible services in the refreshed records, 97 had saved predictions and matched 30-day outcomes. Three had a recorded warranty signal.', 'block-note'),
+      performanceTable(['Frozen model', 'ROC AUC', 'Signals in top 20'], [
         ['Reference', '0.660', '0 of 3'],
         ['Challenger', '0.798', '2 of 3'],
         ['Priority', '0.736', '2 of 3'],
-      ]),
+      ], 'Exploratory October recovery results'),
       mk('p', 'All three models missed all three signals at their preset alert thresholds. The small number of signals and incomplete coverage limit what these results show.', 'block-note'),
     );
     return panel;

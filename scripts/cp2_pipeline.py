@@ -28,6 +28,14 @@ MAX_SOURCE_AGE_SECONDS = 300
 STAGES = ['sources', 'weather', 'features', 'predictions', 'prospective']
 
 
+class IncompleteProspectiveCoverage(ValueError):
+    """The source refresh completed but the audited cohort cannot be evaluated."""
+
+    def __init__(self, audit):
+        super().__init__('Prospective eligibility changed; inspect private drift audit before evaluation')
+        self.summary = {key: audit[key] for key in ('logged_services', 'extracted_services', 'changed_services')}
+
+
 def utcnow():
     return datetime.now(timezone.utc)
 
@@ -633,7 +641,7 @@ def final_evaluation(*, repaired=False, cloud=False, october5=False, october10=F
     audit_record['record_sha256'] = prospective.record_digest(audit_record)
     prospective.atomic_create_json(audit_path, audit_record)
     if audit_record['changed_services']:
-        raise ValueError('Prospective eligibility changed; inspect private drift audit before evaluation')
+        raise IncompleteProspectiveCoverage(audit_record)
     path = run_dir/'prospective_labels_private.json'
     prepared = prospective.prepare_labels(bundle, mature_input, evidence, path,
         protocol_path=protocol_path)

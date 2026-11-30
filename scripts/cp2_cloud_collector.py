@@ -493,13 +493,17 @@ class Handler(BaseHTTPRequestHandler):
             status = (409 if result.get("status") == "another_cloud_tick_active" else
                       500 if result.get("status") in {
                           "refresh_failed", "refresh_without_complete_prospective_logging"} else 200)
+        except pipeline.IncompleteProspectiveCoverage as error:
+            result = {"status": "incomplete_coverage", **error.summary}
+            status = 200
         except Exception as error:
             # Log only the exception class; source bodies and identifiers stay private.
             result = {"status": "failed", "error_type": type(error).__name__}
             status = 500
         payload = json.dumps(result).encode()
         print(json.dumps({'collector_status': result.get('status'), 'http_status':status,
-            **{key:result[key] for key in ('error_type','checked_at_utc','newly_missed_event_windows',
+            **{key:result[key] for key in ('error_type','logged_services','extracted_services','changed_services',
+                'checked_at_utc','newly_missed_event_windows',
                 'acknowledged_event_keys','october10_cohort_missed_eligible_windows',
                 'october10_cohort_unresolved_candidate_windows','recovery_cohort_coverage_status',
                 'recovery_cohort_missed_eligible_windows','recovery_cohort_unresolved_candidate_windows') if key in result}}, sort_keys=True), flush=True)

@@ -293,13 +293,17 @@ class Reader:
         # may predate daily releases; reconcile the approved candidate facts.
         if getattr(self, "published_gold_schema", None) and table.startswith(f"{self.project}.gold."):
             name = table.rsplit(".", 1)[1]
-            current = self.client.get_table(table)
             candidate = f"{self.project}.{self.published_gold_schema}.{name}"
-            if current.table_type == "VIEW":
-                if (current.view_query or "").strip() != f"SELECT * FROM `{candidate}`":
-                    raise ValueError("Gold view differs from published release")
-            else:
+            if name == "calendar_programme_service_facts":
+                # This private materialization exists only in the release dataset.
                 table = candidate
+            else:
+                current = self.client.get_table(table)
+                if current.table_type == "VIEW":
+                    if (current.view_query or "").strip() != f"SELECT * FROM `{candidate}`":
+                        raise ValueError("Gold view differs from published release")
+                else:
+                    table = candidate
         sql = f"SELECT {', '.join(columns)} FROM `{table}`"
         settings = bigquery.QueryJobConfig(maximum_bytes_billed=MAXIMUM_BYTES_BILLED, use_query_cache=False)
         job = self.client.query(sql, job_config=settings)
