@@ -53,11 +53,11 @@ The other portal tools support these actions: Follow-ups for the check-ins, the 
 
 - A recorded return visit is not proof the pests came back.
 - The score ranks risk; it has not yet been shown that early check-ins reduce returns. The next step is a small pilot: check in with half of the high-risk customers and compare return rates.
-- The original frozen pest-return experiment is reported separately on 30 November.
+- The 30 November check found incomplete coverage in every prospective cohort. In the exploratory recovery subset, the challenger ranked two of three recorded warranty signals among its 20 highest-risk services. The subset covered 97 services.
 
 ## Likely questions
 
-- *Why not the original frozen model?* Its only held-out test had 100 services and five returns, too few to judge, and it scored below the always-no-return baseline on accuracy. The new score was tested on 1,270 services and 108 returns, was chosen on a separate validation period, and is explainable. The frozen experiment is still reported on 30 November.
+- *Why is the historical ranking the main result?* It was tested on 1,270 services and 108 returns after selection on a separate validation period. The October recovery subset had three warranty signals, and the challenger missed all three at its preset alert threshold.
 - *Isn't the rule almost as good?* The rule is a strong baseline, which is why it is shown. The score adds 10 percentage points at the same effort (95% range +2 to +17) and also ranks the services the rule ignores.
 - *Could you get higher?* The random forest on every available input, including weather, flood and land-cover data, did not beat the simple score, and earlier studies of gradient boosting and pest-specific models found the same range. The limit is what the records capture (no treatment detail, no confirmed pest on the return visit), not the algorithm.
 

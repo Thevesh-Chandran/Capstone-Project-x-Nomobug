@@ -1340,6 +1340,16 @@
       ['Precision / recall / F1', '40% / 40% / 40%'],
       ['True / false positives', '2 / 3'], ['True / false negatives', '92 / 3'],
     ]));
+    panel.append(
+      mk('h3', 'October recovery cohort'),
+      mk('p', 'The full prospective evaluation did not pass coverage checks. The exploratory analysis includes 97 services with saved predictions and matched 30-day outcomes. Three had a recorded warranty signal.', 'block-note'),
+      performanceTable(['Frozen model', 'ROC AUC', 'Signals in the 20 highest-risk services'], [
+        ['Reference', '0.660', '0 of 3'],
+        ['Challenger', '0.798', '2 of 3'],
+        ['Priority', '0.736', '2 of 3'],
+      ]),
+      mk('p', 'All three models missed all three signals at their preset alert thresholds. The small number of signals and incomplete coverage limit what these results show.', 'block-note'),
+    );
     return panel;
   }
 

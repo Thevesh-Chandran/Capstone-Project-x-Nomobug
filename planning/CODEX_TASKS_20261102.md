@@ -16,7 +16,7 @@ For Codex (needs GCP access):
 3. Declare the pilot before scoring: for two to four weeks, alternate weeks (or half of the plan by random draw) get calls; compare 30-day returns between called and not called. Check-in results in the action ledger carry `chance_at_save`, `day_of_window` and `model_version` for that analysis.
 4. Optional: a "high-risk job" flag on the booking calendar needs a link from a scheduled appointment to its sale; not available in the runtime files yet.
 
-The frozen pest-return experiment and the 30 November evaluation are unchanged.
+The 30 November reruns reached the final eligibility audit. All four frozen cohorts had incomplete coverage. The report, deck and Model Performance page now include the exploratory 97-service recovery analysis. See [the closeout](CP2_NOVEMBER30_FINISH.md).
 
 ## Deadline update (4 November): everything finishes on 30 November 2026
 
