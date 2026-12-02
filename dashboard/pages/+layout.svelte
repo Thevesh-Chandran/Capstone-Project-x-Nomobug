@@ -61,7 +61,6 @@
 		--color-rule: #dce3ec;
 		--color-shell: oklch(17.5% 0.014 268);
 		--color-shell-ink: oklch(96% 0.006 75);
-		--color-shell-muted: oklch(70% 0.016 262);
 		--color-signal: oklch(77% 0.10 274);
 		--color-apricot: oklch(83% 0.095 62);
 		--font-display: 'Wix Madefor Display', ui-sans-serif, system-ui, sans-serif;
@@ -133,12 +132,16 @@
 
 	:global(.row3) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
-	/* This week: slate cards, the figure in fog, the next step in periwinkle */
-	:global(.action) { background: var(--color-shell); color: var(--color-shell-ink); border-radius: var(--radius-card); padding: 18px 20px; }
-	:global(.action .label) { font-size: 0.82rem; font-weight: 500; color: var(--color-shell-muted); }
-	:global(.action .big) { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.022em; line-height: 1.1; margin: 6px 0 8px; color: var(--color-shell-ink); }
-	:global(.action p) { margin: 0 0 14px; color: var(--color-shell-muted); font-size: 0.88rem; line-height: 1.5; }
-	:global(.action a), :global(a.go) {
+	:global(.booking-summary) { display: grid; gap: 12px; margin-bottom: 20px; }
+	:global(.booking-summary > .card) { padding: 16px 18px; margin: 0; }
+	:global(.booking-summary > .card:last-child) { background: color-mix(in srgb, var(--color-signal) 12%, var(--color-card)); }
+	:global(.booking-summary p) { margin: 0; color: var(--color-muted); font-size: 0.9rem; line-height: 1.5; }
+	:global(.booking-summary .summary-value) {
+		font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.4rem); font-weight: 650;
+		letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 8px; color: var(--color-ink);
+	}
+	:global(.booking-summary a.go) { margin-top: 12px; }
+	:global(a.go) {
 		display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
 		background: var(--color-signal); color: var(--color-shell); font-weight: 600; font-size: 0.86rem; text-decoration: none;
 	}
@@ -157,6 +160,7 @@
 	:global(.report-split > *) { min-width: 0; }
 	:global(.report-follow-up-charts) { display: grid; gap: 0; }
 	@media (min-width: 800px) {
+		:global(.booking-summary) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		:global(.report-split) { grid-template-columns: minmax(210px, 27%) minmax(0, 1fr); }
 		:global(.report-follow-up-charts) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; }
 		:global(.report-warranty-matrix) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
