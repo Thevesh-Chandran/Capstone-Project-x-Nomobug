@@ -39,7 +39,7 @@ The report rendered to 94 pages, with 66 main-body pages and 140 checked content
 
 Use the Word report and Weeks 1–7 logbook dated 20261116 as the next maintenance sources. The report records the successful Calendar refresh repair, staff navigation changes and the historical probability calibration check. Week 7 closes on 16 November. Keep the original report graphics. Superseded Word drafts and temporary renders were removed from the working folders.
 
-The revised deck and Canva poster draft are indexed in outputs/submission/20261116/Submission Guide.md. The deck uses the current workspace for the demonstration and distinguishes the original frozen classifier from the historical logistic ranking model and the two planning forecasts.
+The revised deck and Canva poster draft are indexed in outputs/submission-archive/20261116/Submission Guide.md. The deck uses the current workspace for the demonstration and distinguishes the original frozen classifier from the historical logistic ranking model and the two planning forecasts.
 
 ## 18 November 2026 checkpoint
 

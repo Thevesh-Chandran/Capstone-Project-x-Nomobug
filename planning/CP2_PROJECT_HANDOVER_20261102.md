@@ -21,7 +21,7 @@ For anyone continuing the work. This covers the portal redesign, the new sign-in
   - Customers & areas: Customers, Area explorer (`#business`), Heatmaps (`/maps`)
 - `shell.js` (new): sidebar state, breadcrumb, page title. `stages.js` (new): draws Recommendations, Performance and Warranty risk with plain SVG charts (no inline style attributes; the strict CSP is unchanged).
 - Tool views (`tools.js`, `workspace.js`, `booking.js`, `maps.js`, `app.js`) keep their behaviour; only colours, chart sizes, a CSP-violating `style` attribute and link labels changed. Heatmap colours moved from a rainbow ramp to a blue ramp.
-- A design canvas with mockups (Recommendations, Performance, Sign in) also exists in the user's claude.ai artifacts; the code above is the implemented version.
+- A design canvas with mockups (Recommendations, Performance, Sign in) also exists in the project's archived design artifacts; the code above is the implemented version.
 
 ## 2. Sign-in (`webapp/server.py`, `index.html`, `app.js`)
 
@@ -105,7 +105,7 @@ The first redesign still looked generated, so the look and the content were rebu
 - Fixed page titles for routes no longer in the menu (Payments, Performance, Areas, Accuracy by district) and the Research group now opens itself when one of its pages is active.
 - Files: `webapp/static/{style.css,stages.js,shell.js,workspace.js,tools.js,index.html,maps.css}`, `webapp/DESIGN.md`. Screenshots in `outputs/website_design/20261102_overhaul/`. 120 Python tests in the separate checkout and both UI `.cjs` checks pass. Not deployed.
 
-## 4 November: return-visit risk system (Claude)
+## 4 November: return-visit risk system
 
 - Decision flow: Today and the dashboard describe what happened; the return-visit risk score predicts which recent services are likely to come back; the weekly check-in plan chooses who to call for the calls staff can make; staff record each call's result, which feeds the pilot evaluation.
 - Code: `webapp/return_risk.py`, `/api/return-risk`, `/api/return-risk/outcome`, Return-visit risk page in `webapp/static/stages.js`, `scripts/publish_return_risk_predictors.py`, gated hook in `scripts/cp2_reporting_release.py` (`CP2_RETURN_RISK_PREDICTORS=yes`). Tests: `tests/test_return_risk.py`.

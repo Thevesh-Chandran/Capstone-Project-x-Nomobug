@@ -6,7 +6,7 @@ import nbformat
 from scripts.build_supervisor_model_review import execute,export_html
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'outputs/submission/20261018/CP2_Submission_Pack'
+OUT=ROOT/'outputs/submission-archive/rebuilt-20261018/CP2_Submission_Pack'
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)

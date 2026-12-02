@@ -1,69 +1,28 @@
 # CP2 demonstration guide
 
-Aim for 8–10 minutes. Use the private website while signed in. Keep customer names, contact details and private balances out of any public recording. The owner presents the Looker dashboard; its completion is a separate acceptance item.
+Use the [Nomobug staff portal](https://cp2-portal-fav22krh7q-as.a.run.app/#overview) with an authorised Google account. Open it before presenting and check that Overview, Bookings & staffing and Model performance load. Keep the offline evidence open on the presentation laptop.
 
-## 1. Explain the business problem — 45 seconds
+## Live walkthrough
 
-“Nomobug records sales, service bookings and payment reminders in separate sheets and calendars. The project connects those records, checks their consistency and gives management a dashboard plus private operational tools. It also evaluates whether a paid service will be followed by a recorded pest-related return within 30 days.”
+1. **Start with Overview.** Explain that the project brings together sales, appointments and payment records from Sheets and Calendar. BigQuery separates source snapshots, cleaned records and checked reporting views. The dashboard shows recorded business activity. For example, sales reflect recorded package amounts and appointments reflect Calendar bookings.
+2. **Open Bookings & staffing.** Show the two-week booking estimate, next-week appointment hours, staffing window and hours to keep open. Change the week range in the team chart so the audience can see the filter work. Explain that forecast error is measured in bookings or hours and that the staffing figures support capacity planning.
+3. **Show one aggregate map or report.** In Sales & pest maps, use the sales density layer at district scale. Mention that records without usable coordinates still contribute to the relevant reporting totals. Use aggregate views for shared demonstrations and recordings. Keep customer details, exact locations and individual balances off screen.
+4. **Open Model performance.** Show the historical comparison at a fixed review workload. On 1,270 services with 108 recorded pest-related returns, reviewing the highest-scored fifth reached 62% of returns compared with 52% for the programme rule. The score had ROC AUC 0.81. Staff continue routine follow-up for all customers.
+5. **End with the coverage check.** On 30 November all four prospective audits identified incomplete prediction coverage. The exploratory 97-service subset had three recorded warranty signals. The challenger ranked two in its top 20 and all three models missed all three at their preset alert thresholds. Use the historical holdout as the reported model result and keep this subset separate. [Prospective closeout record](CP2_NOVEMBER30_FINISH.md)
 
-Explain two definitions immediately: sales are recorded package prices, and bookings are not verified completed treatments.
+## Offline walkthrough
 
-## 2. Show the management dashboard — owner, 2 minutes
+If Wi-Fi or sign-in blocks the live walkthrough, use the saved aggregate screenshots and historical model charts. These files open directly from the project folder without a cloud connection. Call screenshots a saved demonstration and give the historical period for the model results.
 
-Use the finished Looker report to answer one concrete question each about sales, customers, team bookings and payment reminders. Demonstrate one date filter and reconcile one displayed total. Do not describe incomplete pages as finished or include private experimental risk scores.
+| Explain | Open locally |
+| --- | --- |
+| What staff see and how they navigate | [Overview screenshot](../project_guide/readme/overview.jpg) |
+| How bookings and appointment hours inform planning | [Bookings comparison](../webapp/static/model-booking.png) and [Appointment-hours comparison](../webapp/static/model-hours.png) |
+| How recorded sales are distributed geographically | [Aggregate sales map screenshot](../project_guide/readme/sales-maps.jpg) |
+| What the return-risk assessment found | [Historical ranking chart](../project_guide/readme/return-ranking.png) |
 
-## 3. Show customer lookup — 1 minute
+## Questions to prepare for
 
-Open Customers. Search by a reviewed sale ID, such as CUST1412, in the private demonstration. Expand its programme history. Explain that the confirmed 4-service and 20-service sales form one programme; an earlier separate purchase remains distinct. Then enter an impossible search string to show the no-match state.
-
-The repeat-purchase priority list is a separate experimental tool. Say: “This ranks potential follow-up candidates. It is not a probability guarantee, and it does not send messages.” If showing its historical evidence, include both 13 buyers found and 99 false alerts in 112 reviews.
-
-## 4. Show payment follow-up — 1 minute
-
-Open Payment follow-up. Switch between all contracts, upcoming reminders and missing dates. Explain that paid and remaining figures come from Sales updates. A reminder date is a staff schedule; a green cell only means that date has passed. Do not call a past reminder unpaid, overdue or already sent. Show how unknown amounts remain unknown rather than becoming zero.
-
-## 5. Show custom-area exploration — 1 minute
-
-Open Area explorer. Set From and To dates, then compare the same centre at 5 km and 20 km. More records can enter the larger radius. Point out unlocated records and boundary uncertainty. This is exploration of recorded sales and bookings, not profit or biological pest prevalence.
-
-If opening Model test by area, explicitly say it uses the historical 100-service test. Changing the district changes the evaluated subset, not the trained model. Small groups and groups without positive cases cannot establish useful detection performance.
-
-## 6. Show explanations and limits — 1 minute
-
-Ask the built-in residential 3x rescheduling question. Show its Verified evidence label and Warranty policy source. Ask whether a green reminder date proves payment. Then explain that these confirmed rules are direct answers, while broader explanation questions use private Ollama. A generated answer still needs source checking and may be slower.
-
-## 7. Explain the models honestly — 1 minute
-
-Use the separate larger historical assessment to explain the sample-size concern: 2,075 services and 184 positive windows, with precision 23.0%, recall 64.7% and F1 34.0%. Its training/calibration differs from the original 100-service test; do not present the two as a controlled comparison. Calendar notes yielded a small, inconsistent gain (pooled F1 31.5% to 32.9% on the same 2,172 validation services), with more missed returns. The 40-case source audit found no definite label error, but cannot establish population label accuracy. Staff already follow up all customers; top-20% ranking is not the main operational justification for this return model.
-
-“The pest-return model predicts a recorded corrective return within 30 days. Its historical threshold accuracy was 94%, compared with 95% from always predicting no return on the same 100 services. Only five cases were positive. It captured four in the top 20 review list, but the evidence is too small to claim reliability.”
-
-Show the weekly booking estimate as an experimental four-week average. Explain that an error in bookings is MAE, not classification accuracy. Do not call 13.5% WAPE ‘86.5% accuracy.’
-
-## 8. Show deployment and the future test — 45 seconds
-
-Show Model & system and the architecture in the report draft. Explain Docker packaging, daily checked releases and the separate cloud collector. The laptop is not required for production collection. Website availability does not prove that every prediction was captured.
-
-“The original incomplete cohort is preserved. The separate recovery test covers services from 16–30 October. Its full 30-day outcomes are checked on 30 November. If completeness fails, the system reports that failure rather than fabricating an accuracy result.”
-
-## Before presenting
-
-- Recheck source dates, website access and the latest collector audit.
-- Verify the owner's dashboard totals and filters against the same approved release.
-- Keep private examples in a restricted live session; use anonymised examples in shared slides.
-- Open the website and evidence documents before the presentation. Keep a dated, clearly labelled fallback screenshot in case network access fails.
-- After 30 November, replace “pending” with the actual governed result or completeness rejection. Do not promise an accuracy percentage in advance.
-
-## Likely supervisor questions
-
-**Why continue with a model below the accuracy baseline?** The task is imbalanced, so accuracy alone can hide failure to detect returns. Ranking may help prioritisation, but the small positive sample means the project must report false alerts and uncertainty. It is an experimental component within a wider checked information system.
-
-**Why not run prediction entirely in BigQuery once a day?** BigQuery stores and derives data, but the declared experiment requires timely source refresh and immutable predictions near the service capture time. The separate collector coordinates that work; the daily reporting job serves a different purpose.
-
-**Does rainfall cause more pest returns?** The current observational data can show associations, not establish causality.
-
-**What is finished before future outcomes mature?** The pipeline, website tools, Docker deployment, historical research and demonstration can be verified now. Future performance must wait for complete outcomes and coverage checks.
-
-## Live map walkthrough — 16 October release
-
-Open Area explorer → Open hotspot & sales maps. Start with Customer sales and Density heatmap. Show the date controls, located customers/purchases and purchases without coordinates. Switch to Proximity groups, choose a group, then Zoom into this group. Click a purchase marker and Open customer history. Return to maps, select Warranty visit signals, and explain that these are Calendar signals rather than verified biological recurrence. Finally select Model performance: the top cards retain the full historical 100-service, five-positive evaluation; the map only contains 85 located test services, and insufficient area evidence stays grey. Changing area does not retrain the model. Reset must clear the old selection.
+- **Did the model improve?** The historical logistic ranking reached 62% of recorded returns at a 20% review workload against 52% for the programme rule. The unrounded historical planning assessments recorded 12.76 versus 20.73 bookings MAE and 8.97 versus 11.77 appointment-hours MAE. Live reliability requires a complete prospective evaluation. [Planning assessment](CP2_MODEL_SEARCH_20261021.md)
+- **What outcome does the model predict?** A recorded pest-related return within 30 days of the service. The source is linked Calendar activity. The effect of earlier contact on customer outcomes would require a separate intervention study.
+- **How do you trust the dashboard figures?** The daily reporting job checks the candidate before publication. The independent 2 December reconciliation passed 16 checks against its identified published release. Evidence then refreshes the viewer separately. [Reporting verification and coverage](CP2_CURRENT_SYSTEM.md)

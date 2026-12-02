@@ -1,5 +1,5 @@
 
-## H. Return-visit risk score (added 3 November, updated 4 November by Claude)
+## H. Return-visit risk score (added 3 November, updated 4 November)
 
 Story: `planning/CP2_PRESENTATION_STORY_20261103.md`. Study: `outputs/model_validation/20261103_return_risk/Summary.md` (write-once; `scripts/research_return_risk_20261103.py`). Test May to Oct 2026 (1,270 services, 108 returns): AUC 0.81 (0.77 to 0.85); top 20% reaches 62% of returns vs 52% for the final-residential rule and 21% random; monthly totals about 17% low.
 
@@ -29,23 +29,23 @@ The whole project, report and logbook are due 30 November (not 24 December). Dat
 | 10 to 23 Nov | Check-in pilot runs (protocol `planning/CP2_CHECKIN_PILOT_PROTOCOL_20261104.md`, SHA-256 of the config `84921e56b8f35e9fcd7dbe20b341b389e2505482e80313c5672799a717ce32a1`) | Do not edit the config; a change needs a new pilot id |
 | 24 Nov | Export the action ledger and run `python scripts/evaluate_checkin_pilot.py --ledger <state.json>` | Process measures only; save output under `outputs/model_validation/20261110_checkin_pilot/` |
 | 27 to 28 Nov | Warranty-risk forward record (Task E) | The 2 November independent review found this record was created after part of its outcome period started; if run, label it a retrospective check, not a prospective test (report Section 4.29) |
-| 30 Nov 14:00 and 15:00 MYT | Pest-return and recovery evaluation (Task F), unchanged | Hand the result or the rejection reason to Claude the same afternoon |
+| 30 Nov 14:00 and 15:00 MYT | Pest-return and recovery evaluation (Task F), unchanged | Hand the result or the rejection reason to the project team the same afternoon |
 
 The customer-initiated return comparison of the pilot matures from 14 December, after submission; it is reported as declared and maturing.
 
 
-## Dashboard split (4 November, Claude)
+## Dashboard split (4 November)
 
 Descriptive charts (sales, visits, payments, collection) belong in the business dashboard; the website keeps only model and planning charts. Done in code: the Performance page no longer draws monthly sales or contract collection and links to the dashboard instead; the Business dashboard page has one "Open the dashboard" button (the `/reports` link was removed from the page, its route is unchanged). The dashboard address is one setting: `CP2_DASHBOARD_URL` (https only). Unset = the existing Looker Studio report, embedded as before. When Metabase on Oracle is live with HTTPS, set `CP2_DASHBOARD_URL` to its dashboard address on the Cloud Run service; it opens in a new tab rather than being embedded, so no CSP change is needed. Test: `tests/test_return_risk.py::test_dashboard_link_defaults_to_looker_and_accepts_only_https`.
 
-## UI and data update to deploy (4 November, Claude)
+## UI and data update to deploy (4 November)
 
 - Website: light-blue header cards, one colour per chart series, new **Prediction models** page (`#models`, management view), menu group "Predictions" (Prediction models, Technical evidence); Warranty-risk research removed from the menu (route kept). Booking calendar: plain-language intro, tabs "Find a time slot", "Google Calendar", "Weekly workload"; suitable slots green, backup amber. All website JavaScript and CSS reformatted for readability (Prettier, no behaviour change).
 - Google Calendar tab: set `CP2_GOOGLE_CALENDAR_IDS` (comma-separated calendar IDs of the six team calendars) on the Cloud Run portal service. CSP now allows `frame-src https://calendar.google.com`. Without the setting the tab shows an "Open Google Calendar" button only. The embed shows events only to a viewer whose Google account can see those calendars.
 - Data: `webapp/business.py` now groups the 144 free-text Sales pest spellings into 23 standard categories (`pest_group`). It runs inside the reporting job's business export, so rebuild the reporting image as well as the portal.
 - Tests: 783 pass on the full checkout plus 3 in `tests/test_portal_links.py`. Retest evidence: `outputs/model_validation/20261104_return_risk_retest/`. Clean-up notes: `planning/CP2_CLEANUP_NOTES_20261104.md`.
 
-## Monitoring, capacity, customer filters, dashboard pest groups, failure alert (4 November, Claude)
+## Monitoring, capacity, customer filters, dashboard pest groups, failure alert (4 November)
 
 Oracle/Metabase is ON HOLD (owner decision, 4 November). Keep Looker Studio.
 
@@ -69,7 +69,7 @@ Built and tested (788 Python tests plus both UI checks pass on the full checkout
 - Booking page renamed "Bookings & workload": shows the weekly workload forecast and the Google Calendar tab only. The slot finder (`renderBookingTools`, `/api/booking/options`) stays in the code but is no longer shown, because staff plan travel and slots in Google Maps and Google Calendar.
 - Deploy with the next portal deploy; no new config. Report and logbook: describe the overview as the management view and the slot finder as a prototype that was retired after staff feedback.
 
-## 5 Nov 2026 (Claude): pilot cancelled, model tables for Looker, deploys
+## 5 Nov 2026: pilot cancelled, model tables for Looker, deploys
 
 - **Check-in pilot not run** (owner decision). The 10 to 23 November pilot and 24 November evaluation rows in the deadline table no longer apply. See the decision at the end of `CP2_CHECKIN_PILOT_PROTOCOL_20261104.md`.
 - **Portal** revision `cp2-portal-design-1105c` serves 100% (overview wording, readable addresses `#workspace` `#follow-up` `#reminders` `#bookings`, sales chart removed from overview, loading text, AI assistant retired). Traffic now follows the latest revision.
