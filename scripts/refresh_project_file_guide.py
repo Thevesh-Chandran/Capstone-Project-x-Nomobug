@@ -33,7 +33,10 @@ AREAS = {
     "notebooks": "Analysis notebooks",
     "scripts": "Processing and model code",
     "dbt": "Warehouse SQL",
-    "webapp": "Website",
+    "webapp": "Staff website",
+    "dashboard": "Evidence dashboard",
+    "frontend": "Legacy reporting assets",
+    "deploy": "Container builds",
     "config": "Rules and protocols",
     "tests": "Tests",
     "infra": "Hosting",
@@ -123,15 +126,16 @@ def main():
                 "Bytes": sum(f.stat().st_size for f in fs),
             }
         )
+    ignored = CACHES | {"target", "logs", "dbt_packages", "node_modules", "build", ".svelte-kit", ".evidence"}
     rows = []
     hashes = {}
     for folder, label in AREAS.items():
         if folder in {"outputs", "data", "docs", "archive"}:
             continue
-        for p in sorted(
-            walk(ROOT / folder, CACHES | {"target", "logs", "dbt_packages"})
-        ):
-            if "evidence" in p.parts or p.suffix.lower() not in {
+        for p in sorted(walk(ROOT / folder, ignored)):
+            if "evidence" in p.parts:
+                continue
+            if p.name.split(".", 1)[0] != "Dockerfile" and p.suffix.lower() not in {
                 ".py",
                 ".sql",
                 ".md",
@@ -140,6 +144,9 @@ def main():
                 ".json",
                 ".ps1",
                 ".js",
+                ".mjs",
+                ".svelte",
+                ".sh",
                 ".css",
                 ".html",
                 ".ipynb",

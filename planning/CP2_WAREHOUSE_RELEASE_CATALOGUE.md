@@ -2,7 +2,7 @@
 
 Checked on 2 December 2026 Malaysia time. Use **gold** for approved reporting, **predictions** for published model and planning outputs, **analytics_ml** for research, **silver** for cleaned records and **bronze** for fixed source snapshots. **quality** and **audit** hold validation and run evidence.
 
-Checked release: **20261201220025e72b29**. All 16 independent KPI reconciliations passed. The dependency inventory found 118 release datasets, with 102 retained and 16 for review. For a fresh scan, run the [release inventory script](../scripts/inventory_reporting_releases.py).
+Checked release: **20261201220025e72b29**. All 16 independent KPI reconciliations passed. The dependency inventory found 118 release datasets, with 102 retained and 16 for review. Review candidates have the BigQuery label `cp2_cleanup=review`. The label records the latest dependency scan and requires a retention decision. For a fresh scan, run the [release inventory script](../scripts/inventory_reporting_releases.py).
 
 | Release dataset | Status | Evidence |
 | --- | --- | --- |
