@@ -42,7 +42,7 @@ The return score ranks the chance of a **recorded pest-related return within 30 
 
 | Two-week bookings | Next-week appointment hours |
 | --- | --- |
-| [![Historical booking forecasts, actual bookings and the baseline](project_guide/readme/model-booking.png)](project_guide/readme/model-booking.png) | [![Historical appointment-hour forecasts, actual hours and the baseline](project_guide/readme/model-hours.png)](project_guide/readme/model-hours.png) |
+| [![Historical booking forecasts, actual bookings and the baseline](webapp/static/model-booking.png)](webapp/static/model-booking.png) | [![Historical appointment-hour forecasts, actual hours and the baseline](webapp/static/model-hours.png)](webapp/static/model-hours.png) |
 
 </details>
 

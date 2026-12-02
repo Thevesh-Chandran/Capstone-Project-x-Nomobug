@@ -48,8 +48,10 @@ Processing and model code,scripts/build_operational_silver.py,"Metadata prefligh
 Processing and model code,scripts/build_project_notebooks.py,Build the project notebook series and a non-destructive project file catalogue.
 Processing and model code,scripts/build_reporting_address_fix.py,Upload an explicit source allowlist and build the repaired reporting image.
 Processing and model code,scripts/build_supervisor_model_review.py,"Build an aggregate-only, executed supervisor notebook from pinned model sources."
+Processing and model code,scripts/build_visual_model_guide.py,Build the source-backed visual model guide without training or deployment.
 Processing and model code,scripts/build_warranty_experiment.py,Build reviewed labels and fixed-horizon datasets without dashboard work.
 Processing and model code,scripts/build_warranty_label_review_sample.py,"Create a privacy-reduced, stratified warranty-label review sample."
+Processing and model code,scripts/build_workspace_model_charts.py,Render aggregate historical assessment charts for the Nomobug workspace.
 Processing and model code,scripts/calendar_appointment_policy.py,Exact owner-confirmed temporary slots; weekday never determines eligibility.
 Processing and model code,scripts/callback_evaluation.py,Key-aligned paired evaluation for saved callback predictions.
 Processing and model code,scripts/callback_live_features.py,Read-only current callback features using the frozen dbt transformations.
@@ -61,6 +63,7 @@ Processing and model code,scripts/check_bigquery_query_usage.py,Show recent BigQ
 Processing and model code,scripts/check_building_date_coverage.py,Inspect construction-date tag availability; proximity is not a building match.
 Processing and model code,scripts/check_full_sheet_scope.py,"Read-only full approved-tab profile. No exports, uploads or source edits."
 Processing and model code,scripts/check_prospects_silver_batch.py,"Read-only, aggregate-only checkpoint after the dbt build. No customer values printed."
+Processing and model code,scripts/check_return_risk_challengers_20261104.py,"Exploratory challenger check for return_risk_v1, 4 November 2026."
 Processing and model code,scripts/cleanup_bigquery_releases.py,Archive unreferenced release datasets; dry-run unless --apply. Metadata receipt required.
 Processing and model code,scripts/collect_candidate_environment_sources.py,Collect public OSM candidate context; never treat current mapping as past truth.
 Processing and model code,scripts/collect_food_outlet_coverage.py,Bounded coverage check using the existing approved Geoapify connection.
@@ -86,6 +89,7 @@ Processing and model code,scripts/duplicate_original_age_rain.py,"Exact original
 Processing and model code,scripts/evaluate_broad_callback_challenger.py,One-time later-period check of challengers frozen before fresh source extraction.
 Processing and model code,scripts/evaluate_callback_holdout.py,One-time later-date comparison of models frozen before reading holdout labels.
 Processing and model code,scripts/evaluate_callback_yes_no.py,"Evaluate saved forward predictions for all services, with earlier-only calibration."
+Processing and model code,scripts/evaluate_checkin_pilot.py,Evaluate the declared check-in pilot (webapp/models/checkin_pilot_v1.json).
 Processing and model code,scripts/evaluate_cp2_followup_policy.py,One-time supplementary daily-budget comparison after the main future test.
 Processing and model code,scripts/evaluate_larger_frozen_model.py,Freeze a separate 93-input historical model before its larger later assessment.
 Processing and model code,scripts/evaluate_matured_cp2_subset.py,Read-only partial outcome assessment; never calls or writes final evaluation.
@@ -106,6 +110,7 @@ Processing and model code,scripts/inspect_calendar_address_blocks.py,Read-only C
 Processing and model code,scripts/inspect_weather_location_readiness.py,"Read-only, aggregate-only Calendar location coverage for weather planning."
 Processing and model code,scripts/install_cp2_local_runner.ps1,install cp2 local runner
 Processing and model code,scripts/inventory_google_sources.py,Create a metadata-only inventory of approved Google sources.
+Processing and model code,scripts/inventory_reporting_releases.py,Read-only release catalogue. Preserve every release referenced by saved rollback history.
 Processing and model code,scripts/list_ambiguous_calendar_events.py,Print every ambiguous 2026 Calendar service event in the terminal.
 Processing and model code,scripts/load_calendar_bronze.py,Read and optionally load all six approved Nomobug Calendars as one Bronze snapshot.
 Processing and model code,scripts/load_calendar_geocodes_quality.py,Validate and load historical Calendar geocode candidates to BigQuery Quality.
@@ -114,6 +119,7 @@ Processing and model code,scripts/load_open_meteo_weather_quality.py,Validate an
 Processing and model code,scripts/load_operational_bronze.py,All eight operational source layouts checked before writes. Default is a live read-only plan.
 Processing and model code,scripts/load_payment_date_serials.py,Read-only preview by default; preserve the PAYMENTS date cell's underlying value.
 Processing and model code,scripts/load_prospects_2026_bigquery.py,LIVE Sheets -> BigQuery raw snapshot. Neon remains untouched.
+Processing and model code,scripts/monitor_return_risk.py,Monthly accuracy check for the return-visit risk model (return_risk_v1).
 Processing and model code,scripts/neon/check_neon_storage.py,Read-only storage and Bronze snapshot check; no Google API calls.
 Processing and model code,scripts/neon/load_prospects_2026_bronze.py,"Read LIVE Sheets, then preserve a complete raw snapshot in Neon."
 Processing and model code,scripts/operational_bronze_core.py,"Small loader helpers, isolated so tests do not contact Google."
@@ -130,6 +136,8 @@ Processing and model code,scripts/preview_prospects_2026_silver.py,Read-only Bro
 Processing and model code,scripts/preview_recurring_payment_tracker.py,Validate and export a private tracker from the latest published release.
 Processing and model code,scripts/profile_b2b_sales_payments.py,Read-only live API profiling; all returned rows retained in DataFrames.
 Processing and model code,scripts/prospects_source_contract.py,Small reusable guard: positional SQL must not run against rearranged headers.
+Processing and model code,scripts/publish_prediction_tables.py,Model results as BigQuery tables for the Looker Studio dashboard.
+Processing and model code,scripts/publish_return_risk_predictors.py,Publish the recent-service predictor export for live return-visit risk scores.
 Processing and model code,scripts/read_prospects_2026_bigquery.py,Read newest stored BigQuery snapshot into the shared preview's DataFrames.
 Processing and model code,scripts/README.md,Executable code
 Processing and model code,scripts/reconcile_callback_evidence.py,Read-only claim-date reconciliation and structured Calendar text coverage audit.
@@ -152,6 +160,7 @@ Processing and model code,scripts/research_enquiry_conversion_20261021.py,"Explo
 Processing and model code,scripts/research_expanded_targets.py,"Exploratory target comparison; immutable copies, mature labels, past-only inputs."
 Processing and model code,scripts/research_management_forecasts_20261021_v2.py,"Bounded retrospective booking-flow research, with timestamp availability gates."
 Processing and model code,scripts/research_operational_models_20261102.py,"Operational model search, 2 November 2026."
+Processing and model code,scripts/research_pest_specialists_20261102.py,Historical pest-specialist comparison; original frozen experiment unchanged.
 Processing and model code,scripts/research_precision_targets_v2_20261021.py,Bounded useful return-target search; validation-led precision/recall policies.
 Processing and model code,scripts/research_premise_classifier.py,Predict a staff-recorded premise category from name/address text only.
 Processing and model code,scripts/research_programme_end_purchase.py,Exploratory prediction of another programme purchase after the final recorded visit.
@@ -159,6 +168,9 @@ Processing and model code,scripts/research_property_warranty_20261102.py,"Proper
 Processing and model code,scripts/research_quote_estimate.py,Predict recorded package sales amounts from quote-time requirements.
 Processing and model code,scripts/research_repeat_purchase.py,Separate exploratory first-recorded-purchase study; no PII exported.
 Processing and model code,scripts/research_repeat_survival_20261102.py,"Repeat-purchase timing study (survival analysis), 2 November 2026."
+Processing and model code,scripts/research_return_probability_20261102.py,Historical probability calibration comparison; leaves the frozen bundle unchanged.
+Processing and model code,scripts/research_return_risk_20261103.py,"Return-visit risk score study, 3 November 2026."
+Processing and model code,scripts/research_return_risk_new_inputs_20261105.py,Do inputs the return-risk model does not use yet add anything? (5 November 2026)
 Processing and model code,scripts/resolve_geocode_review_by_peer_address.py,Resolve strong address-format duplicates from already trusted Calendar rows.
 Processing and model code,scripts/resolve_named_property_aliases.py,Resolve unit-level aliases using an existing exact Geoapify property result.
 Processing and model code,scripts/resolve_review_with_named_property_peers.py,Resolve review addresses from exact named-property Geoapify peers.
@@ -169,9 +181,12 @@ Processing and model code,scripts/retry_remaining_with_full_google_place_address
 Processing and model code,scripts/retry_review_with_google_identification.py,Retry every v12 review address using transient Google place identification.
 Processing and model code,scripts/review_calendar_key_changes.py,"Bounded, read-only reconstruction of changed Calendar keys from Bronze."
 Processing and model code,scripts/review_portal_assistant.py,Bounded hosted assistant acceptance probe; only aggregate evidence is used.
+Processing and model code,scripts/run_monthly_return_risk_check.py,Monthly historical diagnostic; no training or original experiment writes.
 Processing and model code,scripts/sales_payment_rules.py,Conservative review helpers; no customer identity inference or payment splitting.
 Processing and model code,scripts/service_programme_policy.py,Source-qualified owner-reviewed programme links; never guess customer identity.
+Processing and model code,scripts/sheet_cell_dates.py,Read displayed sheet values and the underlying dates in one Sheets response.
 Processing and model code,scripts/simplify_supervisor_review.py,"Publish a plain-language, complete predictor guide from audited aggregates."
+Processing and model code,scripts/start_portal_preview.ps1,start portal preview
 Processing and model code,scripts/stepwise_select_return_predictors.py,Bidirectional stepwise selection; shares only earlier selection fits with forward search.
 Processing and model code,scripts/summarize_cp2_usability.py,Summarize real observed usability responses; blank tasks remain untested.
 Processing and model code,scripts/summarize_geoapify_calendar.py,Aggregate-only quality report for the private Calendar geocode cache.
@@ -198,7 +213,6 @@ Processing and model code,scripts/verify_planning_rollout.py,Authenticated cloud
 Processing and model code,scripts/verify_portal_workflows.py,Exercise authenticated website APIs against privately downloaded real data.
 Processing and model code,scripts/warranty_risk_prospective.py,Prospective (forward) test of warranty_risk_v1. Separate from the frozen pest-return experiment.
 Processing and model code,scripts/warranty_validation_splits.py,Time and group separation for retrospective warranty experiments.
-Warehouse SQL,dbt/.user.yml,.user
 Warehouse SQL,dbt/dbt_project.yml,dbt project
 Warehouse SQL,dbt/macros/acquisition_group.sql,acquisition group
 Warehouse SQL,dbt/macros/calendar_address_line.sql,calendar address line
@@ -208,6 +222,7 @@ Warehouse SQL,dbt/macros/calendar_snapshot_observation_sql.sql,calendar snapshot
 Warehouse SQL,dbt/macros/generate_schema_name.sql,generate schema name
 Warehouse SQL,dbt/macros/operational_parsing.sql,operational parsing
 Warehouse SQL,dbt/macros/operational_raw_aliases.sql,operational raw aliases
+Warehouse SQL,dbt/macros/pest_group.sql,pest group
 Warehouse SQL,dbt/macros/phone_numbers.sql,phone numbers
 Warehouse SQL,dbt/macros/warranty_anchor_dataset_sql.sql,warranty anchor dataset sql
 Warehouse SQL,dbt/models/analytics_ml/analytics_ml_models.yml,analytics ml models
@@ -227,9 +242,11 @@ Warehouse SQL,dbt/models/calendar_event_matches.sql,calendar event matches
 Warehouse SQL,dbt/models/calendar_event_weather.sql,calendar event weather
 Warehouse SQL,dbt/models/calendar_events.sql,calendar events
 Warehouse SQL,dbt/models/commercial_clients.sql,commercial clients
+Warehouse SQL,dbt/models/gold/active_paid_programme_visit_overrides.sql,active paid programme visit overrides
 Warehouse SQL,dbt/models/gold/calendar_programme_service_facts.sql,calendar programme service facts
 Warehouse SQL,dbt/models/gold/calendar_service_event_facts.sql,calendar service event facts
 Warehouse SQL,dbt/models/gold/dashboard_attention.sql,dashboard attention
+Warehouse SQL,dbt/models/gold/dashboard_b2b_sales_linkage.sql,dashboard b2b sales linkage
 Warehouse SQL,dbt/models/gold/dashboard_data_quality.sql,dashboard data quality
 Warehouse SQL,dbt/models/gold/dashboard_feature_comparison.sql,dashboard feature comparison
 Warehouse SQL,dbt/models/gold/dashboard_followup_baselines.sql,dashboard followup baselines
@@ -242,6 +259,7 @@ Warehouse SQL,dbt/models/gold/dashboard_recurrence_windows.sql,dashboard recurre
 Warehouse SQL,dbt/models/gold/dashboard_recurring_payment_quality.sql,dashboard recurring payment quality
 Warehouse SQL,dbt/models/gold/dashboard_recurring_reminder_schedule.sql,dashboard recurring reminder schedule
 Warehouse SQL,dbt/models/gold/dashboard_refund_monthly.sql,dashboard refund monthly
+Warehouse SQL,dbt/models/gold/dashboard_sales_pest_groups.sql,dashboard sales pest groups
 Warehouse SQL,dbt/models/gold/dashboard_scheduling_capacity.sql,dashboard scheduling capacity
 Warehouse SQL,dbt/models/gold/dashboard_service_monthly.sql,dashboard service monthly
 Warehouse SQL,dbt/models/gold/dashboard_source_freshness.sql,dashboard source freshness
@@ -335,53 +353,122 @@ Warehouse SQL,dbt/tests/warranty_callback_horizon_invariants.sql,warranty callba
 Warehouse SQL,dbt/tests/warranty_coverage_service_episode_invariants.sql,warranty coverage service episode invariants
 Warehouse SQL,dbt/tests/warranty_fixed_horizon_invariants.sql,warranty fixed horizon invariants
 Warehouse SQL,dbt/tests/warranty_risk_3session_invariants.sql,warranty risk 3session invariants
-Warehouse SQL,dbt/tmp/reporting-dbt-target/manifest.json,manifest
-Warehouse SQL,dbt/tmp/reporting-dbt-target/osi_document.json,osi document
-Warehouse SQL,dbt/tmp/reporting-dbt-target/perf_info.json,perf info
-Warehouse SQL,dbt/tmp/reporting-dbt-target/semantic_manifest.json,semantic manifest
-Website,webapp/__init__.py,Nomobug management portal. Separate from the frozen collector.
-Website,webapp/action_log.py,"Private, optimistic-concurrency ledger; separate from financial/source facts."
-Website,webapp/analytics.py,"Business-intelligence summary: descriptive, predictive and prescriptive views."
-Website,webapp/assistant.py,"Ollama explanation layer. No arbitrary SQL, source writes or autonomous tools."
-Website,webapp/booking.py,Calendar-fit booking options. No Calendar writes or learned accuracy claims.
-Website,webapp/business.py,"Business reporting at sale, programme and appointment grains."
-Website,webapp/data.py,"Fixed, bounded reads from approved aggregate Gold views."
-Website,webapp/DESIGN.md,Interface design
-Website,webapp/followup.py,Read-only staff review queue from recorded contract facts.
-Website,webapp/geography.py,Server-side geographic evaluation of saved historical predictions.
-Website,webapp/LUCIDE_LICENSE.txt,LUCIDE LICENSE
-Website,webapp/models/planning_v1.json,planning v1
-Website,webapp/models/repeat90_v1.json,repeat90 v1
-Website,webapp/models/return30_evidence.json,return30 evidence
-Website,webapp/models/return_research_best.json,return research best
-Website,webapp/models/warranty_risk_v1.json,warranty risk v1
-Website,webapp/oauth_info/index.html,index
-Website,webapp/oauth_info/privacy.html,privacy
-Website,webapp/oauth_info/server.py,Serve only approved public information assets; no source or customer API.
-Website,webapp/oauth_info/usage.html,usage
-Website,webapp/performance_targets.json,performance targets
-Website,webapp/planning.py,Read-only presentation of independently logged planning forecasts.
-Website,webapp/predictions.py,Experimental planning tools. No writes to the frozen v5 experiment.
-Website,webapp/README.md,Nomobug staff website
-Website,webapp/server.py,Private management website; run with python -m webapp.server.
-Website,webapp/spatial.py,"Staff-only map payloads from checked runtime snapshots, without risk scores."
-Website,webapp/static/app.js,app
-Website,webapp/static/archivo-LICENSE.txt,archivo LICENSE
-Website,webapp/static/booking.js,booking
-Website,webapp/static/guide.js,guide
-Website,webapp/static/index.html,index
-Website,webapp/static/instrument-sans-LICENSE.txt,instrument sans LICENSE
-Website,webapp/static/maps.css,maps
-Website,webapp/static/maps.html,maps
-Website,webapp/static/maps.js,maps
-Website,webapp/static/shell.js,shell
-Website,webapp/static/stages.js,stages
-Website,webapp/static/style.css,style
-Website,webapp/static/tools.js,tools
-Website,webapp/static/workspace.js,workspace
-Website,webapp/storage.py,Private runtime snapshot delivery; no warehouse grants on the web identity.
-Website,webapp/warranty_risk.py,Property warranty-risk scoring (warranty_risk_v1). Read-only; no records change.
-Website,webapp/workspace.py,Decision support from published facts; no source edits or customer messaging.
+Staff website,webapp/__init__.py,Nomobug management portal. Separate from the frozen collector.
+Staff website,webapp/access.py,Who can sign in to the website: read and change the IAP access list of this one service.
+Staff website,webapp/action_log.py,"Private, optimistic-concurrency ledger; separate from financial/source facts."
+Staff website,webapp/analytics.py,"Business-intelligence summary: descriptive, predictive and prescriptive views."
+Staff website,webapp/booking.py,Calendar-fit booking options. No Calendar writes or learned accuracy claims.
+Staff website,webapp/business.py,"Business reporting at sale, programme and appointment grains."
+Staff website,webapp/data.py,"Fixed, bounded reads from approved aggregate Gold views."
+Staff website,webapp/DESIGN.md,Interface design
+Staff website,webapp/followup.py,Read-only staff review queue from recorded contract facts.
+Staff website,webapp/geography.py,Server-side geographic evaluation of saved historical predictions.
+Staff website,webapp/LUCIDE_LICENSE.txt,LUCIDE LICENSE
+Staff website,webapp/models/checkin_pilot_v1.json,checkin pilot v1
+Staff website,webapp/models/planning_v1.json,planning v1
+Staff website,webapp/models/repeat90_v1.json,repeat90 v1
+Staff website,webapp/models/return30_evidence.json,return30 evidence
+Staff website,webapp/models/return_research_best.json,return research best
+Staff website,webapp/models/return_risk_v1.json,return risk v1
+Staff website,webapp/models/warranty_risk_v1.json,warranty risk v1
+Staff website,webapp/oauth_info/index.html,index
+Staff website,webapp/oauth_info/privacy.html,privacy
+Staff website,webapp/oauth_info/server.py,Serve only approved public information assets; no source or customer API.
+Staff website,webapp/oauth_info/usage.html,usage
+Staff website,webapp/overview.py,Management overview: package scorecard and area summary.
+Staff website,webapp/performance_targets.json,performance targets
+Staff website,webapp/planning.py,Read-only presentation of independently logged planning forecasts.
+Staff website,webapp/predictions.py,Experimental planning tools. No writes to the frozen v5 experiment.
+Staff website,webapp/README.md,Nomobug staff website
+Staff website,webapp/reporting.py,Aggregate-only reporting payload; all customer identity remains in the portal.
+Staff website,webapp/return_risk.py,Return-visit risk score (return_risk_v1): scoring and the weekly check-in plan.
+Staff website,webapp/server.py,Private management website; run with python -m webapp.server.
+Staff website,webapp/spatial.py,"Staff-only map payloads from checked runtime snapshots, without risk scores."
+Staff website,webapp/static/app.js,app
+Staff website,webapp/static/archivo-LICENSE.txt,archivo LICENSE
+Staff website,webapp/static/booking.js,booking
+Staff website,webapp/static/chivo-mono-LICENSE.txt,chivo mono LICENSE
+Staff website,webapp/static/guide.js,guide
+Staff website,webapp/static/index.html,index
+Staff website,webapp/static/instrument-sans-LICENSE.txt,instrument sans LICENSE
+Staff website,webapp/static/maps.css,maps
+Staff website,webapp/static/maps.html,maps
+Staff website,webapp/static/maps.js,maps
+Staff website,webapp/static/reports.html,reports
+Staff website,webapp/static/shell.js,shell
+Staff website,webapp/static/stages.js,stages
+Staff website,webapp/static/style.css,style
+Staff website,webapp/static/tools.js,tools
+Staff website,webapp/static/wix-madefor-LICENSE.txt,wix madefor LICENSE
+Staff website,webapp/static/workspace.js,workspace
+Staff website,webapp/storage.py,Private runtime snapshot delivery; no warehouse grants on the web identity.
+Staff website,webapp/warranty_risk.py,Property warranty-risk scoring (warranty_risk_v1). Read-only; no records change.
+Staff website,webapp/workspace.py,Decision support from published facts; no source edits or customer messaging.
+Evidence dashboard,dashboard/evidence.config.yaml,evidence.config
+Evidence dashboard,dashboard/package-lock.json,package lock
+Evidence dashboard,dashboard/package.json,package
+Evidence dashboard,dashboard/pages/+layout.svelte,+layout
+Evidence dashboard,dashboard/pages/bookings.md,bookings
+Evidence dashboard,dashboard/pages/follow-up.md,follow up
+Evidence dashboard,dashboard/pages/index.md,index
+Evidence dashboard,dashboard/pages/maps-and-patterns.md,maps and patterns
+Evidence dashboard,dashboard/pages/payments.md,payments
+Evidence dashboard,dashboard/pages/sales-and-areas.md,sales and areas
+Evidence dashboard,dashboard/pages/services-and-warranty.md,services and warranty
+Evidence dashboard,dashboard/publish.ps1,publish
+Evidence dashboard,dashboard/README.md,Nomobug management dashboard (Evidence)
+Evidence dashboard,dashboard/refresh/cloudbuild.yaml,cloudbuild
+Evidence dashboard,dashboard/refresh/Dockerfile,Dockerfile
+Evidence dashboard,dashboard/refresh/publish.sh,publish
+Evidence dashboard,dashboard/refresh/upload.mjs,upload
+Evidence dashboard,dashboard/sources/nomobug/area_sales.sql,area sales
+Evidence dashboard,dashboard/sources/nomobug/b2b_sales_linkage.sql,b2b sales linkage
+Evidence dashboard,dashboard/sources/nomobug/backtest.sql,backtest
+Evidence dashboard,dashboard/sources/nomobug/connection.yaml,connection
+Evidence dashboard,dashboard/sources/nomobug/contract_balances.sql,contract balances
+Evidence dashboard,dashboard/sources/nomobug/customer_segments.sql,customer segments
+Evidence dashboard,dashboard/sources/nomobug/difficulty.sql,difficulty
+Evidence dashboard,dashboard/sources/nomobug/forecast.sql,forecast
+Evidence dashboard,dashboard/sources/nomobug/freshness.sql,freshness
+Evidence dashboard,dashboard/sources/nomobug/headline.sql,headline
+Evidence dashboard,dashboard/sources/nomobug/model_eval.sql,model eval
+Evidence dashboard,dashboard/sources/nomobug/model_inputs.sql,model inputs
+Evidence dashboard,dashboard/sources/nomobug/package_fit.sql,package fit
+Evidence dashboard,dashboard/sources/nomobug/pest_groups.sql,pest groups
+Evidence dashboard,dashboard/sources/nomobug/prospects.sql,prospects
+Evidence dashboard,dashboard/sources/nomobug/recurrence.sql,recurrence
+Evidence dashboard,dashboard/sources/nomobug/refunds.sql,refunds
+Evidence dashboard,dashboard/sources/nomobug/reminders.sql,reminders
+Evidence dashboard,dashboard/sources/nomobug/risk_scores.sql,risk scores
+Evidence dashboard,dashboard/sources/nomobug/sales_detail.sql,sales detail
+Evidence dashboard,dashboard/sources/nomobug/sales_facts.sql,sales facts
+Evidence dashboard,dashboard/sources/nomobug/sales_monthly.sql,sales monthly
+Evidence dashboard,dashboard/sources/nomobug/scheduling.sql,scheduling
+Evidence dashboard,dashboard/sources/nomobug/service_monthly.sql,service monthly
+Evidence dashboard,dashboard/sources/nomobug/spatial_area.sql,spatial area
+Evidence dashboard,dashboard/sources/nomobug/staffing.sql,staffing
+Evidence dashboard,dashboard/sources/nomobug/team_weekly.sql,team weekly
+Evidence dashboard,dashboard/sources/nomobug/weather_monthly.sql,weather monthly
+Legacy reporting assets,frontend/dashboard/dashboard.css,dashboard
+Legacy reporting assets,frontend/dashboard/dashboard.js,dashboard
+Legacy reporting assets,frontend/dashboard/index.html,index
+Legacy reporting assets,frontend/dashboard/README.md,Business dashboard frontend
+Legacy reporting assets,frontend/dashboard/vercel.json,vercel
+Container builds,deploy/cloudbuild.collector.yaml,cloudbuild.collector
+Container builds,deploy/cloudbuild.oauth-info.yaml,cloudbuild.oauth info
+Container builds,deploy/cloudbuild.planning.yaml,cloudbuild.planning
+Container builds,deploy/cloudbuild.portal-web.yaml,cloudbuild.portal web
+Container builds,deploy/cloudbuild.reporting.yaml,cloudbuild.reporting
+Container builds,deploy/Dockerfile,Dockerfile
+Container builds,deploy/Dockerfile.collector,Dockerfile
+Container builds,deploy/Dockerfile.oauth-info,Dockerfile
+Container builds,deploy/Dockerfile.planning,Dockerfile
+Container builds,deploy/Dockerfile.web,Dockerfile
+Container builds,deploy/requirements-ci.txt,requirements ci
+Container builds,deploy/requirements-collector.txt,requirements collector
+Container builds,deploy/requirements-planning.txt,requirements planning
+Container builds,deploy/requirements-reporting.txt,requirements reporting
+Container builds,deploy/requirements-web.txt,requirements web
 Rules and protocols,config/callback_date_authority_review_v1.json,callback date authority review v1
 Rules and protocols,config/callback_quality_repairs_v5.json,callback quality repairs v5
 Rules and protocols,config/cp2_3x_final_target_research_20261017.json,cp2 3x final target research 20261017
@@ -425,6 +512,7 @@ Rules and protocols,config/warranty_risk_model_v1.json,warranty risk model v1
 Rules and protocols,config/warranty_risk_model_v2.json,warranty risk model v2
 Rules and protocols,config/warranty_risk_model_v3.json,warranty risk model v3
 Tests,tests/test_2026_training_comparison.py,test 2026 training comparison
+Tests,tests/test_access.py,test access
 Tests,tests/test_additional_model_research.py,Check time boundaries rather than whether a model fits its own output.
 Tests,tests/test_age_holiday_predictors.py,test age holiday predictors
 Tests,tests/test_ai_assistant_removed.py,test ai assistant removed
@@ -497,22 +585,29 @@ Tests,tests/test_open_meteo_weather.py,Offline safety tests for historical weath
 Tests,tests/test_open_meteo_weather_quality.py,Offline grain tests for the weather Quality loader.
 Tests,tests/test_operational_bronze.py,Mock-only loader checks: no Google access or credentials.
 Tests,tests/test_outcome_sample_screen.py,test outcome sample screen
+Tests,tests/test_overview.py,test overview
 Tests,tests/test_payment_date_serials.py,Date-sidecar lineage checks without API or warehouse calls.
 Tests,tests/test_planning_forecasts.py,Forecast receipts must reject late/mismatched evidence; UI cannot invent results.
 Tests,tests/test_planning_tools.py,test planning tools
-Tests,tests/test_portal.py,"Meaningful guards for historical evaluation, data access, auth and Ollama."
+Tests,tests/test_portal.py,"Meaningful guards for historical evaluation, data access and auth."
 Tests,tests/test_portal_followup.py,test portal followup
 Tests,tests/test_portal_iap.py,IAP-only access must verify signatures and ignore staff cookies.
+Tests,tests/test_portal_links.py,test portal links
 Tests,tests/test_portal_storage.py,Release consistency and last-good snapshot recovery at the storage boundary.
+Tests,tests/test_prediction_tables.py,test prediction tables
 Tests,tests/test_premise_classifier.py,test premise classifier
 Tests,tests/test_preview_prospects_2026_silver.py,Synthetic Bronze responses only. No real credentials or network calls.
 Tests,tests/test_probability_calibration.py,test probability calibration
 Tests,tests/test_programme_end_purchase.py,test programme end purchase
 Tests,tests/test_prospects_source_contract.py,test prospects source contract
+Tests,tests/test_publish_return_risk_predictors.py,"Operational scoring recovery uses a published release, never experiment logs."
 Tests,tests/test_quote_estimate.py,test quote estimate
 Tests,tests/test_recurring_payment_preview.py,Private tracker export and dependency expansion safeguards.
 Tests,tests/test_renew_google_access.py,Renewal checks use only synthetic private files and a mocked browser flow.
 Tests,tests/test_repeat_purchase_research.py,test repeat purchase research
+Tests,tests/test_reporting_dashboard.py,test reporting dashboard
+Tests,tests/test_reporting_release_inventory.py,Safety checks for the release catalogue and retired cleanup command.
+Tests,tests/test_return_risk.py,test return risk
 Tests,tests/test_sales_payment_rules.py,test sales payment rules
 Tests,tests/test_service_observation_features.py,test service observation features
 Tests,tests/test_service_programme_policy.py,test service programme policy
@@ -529,8 +624,11 @@ Tests,tests/test_warranty_risk_prospective.py,test warranty risk prospective
 Tests,tests/test_warranty_validation_splits.py,test warranty validation splits
 Tests,tests/test_workspace.py,test workspace
 Tests,tests/test_worldcover_context.py,Offline checks for bounded COG reading and land-cover missing-data semantics.
+Hosting,infra/alerts/README.md,Email alert when the daily reporting job fails
+Hosting,infra/alerts/reporting_job_alert_policy.json,reporting job alert policy
 Hosting,infra/bootstrap_cp2.ps1,bootstrap cp2
 Hosting,infra/CP2_CLOUD_RESOURCE_MAP.md,CP2 cloud resource map and cleanup record
+Hosting,infra/CP2_DASHBOARD_HOSTING.md,Dashboard hosting
 Hosting,infra/CP2_PROSPECTIVE_CLOUD.md,CP2 prospective cloud collector
 Hosting,infra/deploy_planning.ps1,deploy planning
 Hosting,infra/grant_bigquery_dataset_access.py,Grant only the existing CP2 datasets needed by the reporting job.
@@ -563,7 +661,7 @@ Specifications and dated records,planning/archive/model_evaluations/WARRANTY_LAB
 Specifications and dated records,planning/archive/model_evaluations/WARRANTY_REVIEW_FINDINGS.md,Warranty review findings — 27 September 2026
 Specifications and dated records,planning/archive/README.md,Preserved CP2 evidence
 Specifications and dated records,planning/BIGQUERY_START_HERE.md,Current warehouse catalogue · 25 October 2026
-Specifications and dated records,planning/CP2_REMAINING_TASKS_20261102.md,"Codex tasks from the Claude session, 2 November 2026"
+Specifications and dated records,planning/CODEX_TASKS_20261102.md,CODEX TASKS 20261102
 Specifications and dated records,planning/CP2_ADDITIONAL_MODEL_RESEARCH_20261015.md,Additional predictive models — research completed 15 October 2026
 Specifications and dated records,planning/CP2_AGE_HOLIDAY_RESEARCH_20261018.md,Settlement age and holiday follow-up — 18 October2026
 Specifications and dated records,planning/CP2_AI_ASSISTANT_REMOVAL_20261101.md,AI assistant removal — 1 November 2026
@@ -573,11 +671,13 @@ Specifications and dated records,planning/CP2_BROAD_MODEL_REVIEW.md,Broad model 
 Specifications and dated records,planning/CP2_BUSINESS_KPI_VALIDATION.md,CP2 business KPI validation — 28 September 2026
 Specifications and dated records,planning/CP2_CALENDAR_APPOINTMENT_POLICY.md,Calendar cancellations and temporary appointments
 Specifications and dated records,planning/CP2_CALLBACK_RECORDING_GUIDE.md,CP2: useful structured records for the next model
-Specifications and dated records,planning/CP2_PROJECT_HANDOVER_20261102.md,"Claude session handover, 2 November 2026"
+Specifications and dated records,planning/CP2_CHECKIN_PILOT_PROTOCOL_20261104.md,Check-in pilot protocol (checkin_pilot_v1)
+Specifications and dated records,planning/CP2_CLEANUP_NOTES_20261104.md,"Project clean-up notes, 4 November 2026"
 Specifications and dated records,planning/CP2_COLLECTION_AND_AI_RESOLUTION_20261015.md,Collection and assistant resolution — 15 October 2026
 Specifications and dated records,planning/CP2_COMPLETE_SYSTEM_DESIGN.md,"Complete system design — proposal, 14 October 2026"
 Specifications and dated records,planning/CP2_COMPLETION_STATUS.md,CP2 status
 Specifications and dated records,planning/CP2_CORRECTED_MODEL_CANDIDATES_V5.md,Corrected callback model comparison v5
+Specifications and dated records,planning/CP2_CURRENT_SYSTEM.md,Current system and coverage
 Specifications and dated records,planning/CP2_DAILY_GEOCODING.md,Daily address mapping
 Specifications and dated records,planning/CP2_DASHBOARD_BUILD_GUIDE.md,Nomobug dashboard — build guide
 Specifications and dated records,planning/CP2_DASHBOARD_FIELD_REFERENCE.md,Deployed dashboard field reference — 1 October 2026
@@ -585,6 +685,7 @@ Specifications and dated records,planning/CP2_DASHBOARD_HANDOFF.md,Current dashb
 Specifications and dated records,planning/CP2_DASHBOARD_MOCKUP_IMPLEMENTATION_20261015.md,Approved dashboard implementation — 15 October 2026
 Specifications and dated records,planning/CP2_DASHBOARD_USABILITY_TEST.md,Short management usability test
 Specifications and dated records,planning/CP2_DEMO_GUIDE.md,CP2 demonstration guide
+Specifications and dated records,planning/CP2_DOCUMENT_MAINTENANCE.md,CP2 document maintenance
 Specifications and dated records,planning/CP2_ENVIRONMENTAL_FEATURE_NOTES.md,"Environmental features: sources, coverage and timing"
 Specifications and dated records,planning/CP2_EXPANDED_MODEL_RESEARCH_20261018.md,Expanded model research — 18 October 2026
 Specifications and dated records,planning/CP2_FINAL_HANDOVER_20261016.md,CP2 handover — 16 October 2026
@@ -597,8 +698,10 @@ Specifications and dated records,planning/CP2_IMPLEMENTATION_STATUS_20261012.md,
 Specifications and dated records,planning/CP2_LARGER_SHORTLIST_20261018.md,Larger shortlist comparison — 18 October 2026
 Specifications and dated records,planning/CP2_LIVE_PIPELINE_OPERATIONS.md,CP2 local refresh and future evaluation
 Specifications and dated records,planning/CP2_MAIN_MODEL_REVIEW_20261028.md,Main model review — 28 October 2026
+Specifications and dated records,planning/CP2_MANAGEMENT_RELEASE_20261104.md,Management website release — 4 November 2026
 Specifications and dated records,planning/CP2_METRIC_DICTIONARY.md,CP2 metric dictionary — management meaning
 Specifications and dated records,planning/CP2_MODEL_EXPLAINED.md,CP2 model explained — 1 October 2026
+Specifications and dated records,planning/CP2_MODEL_PAGE_CLARITY_20261104.md,Model page clarity
 Specifications and dated records,planning/CP2_MODEL_SEARCH_20261021.md,Model research addendum — 21 October 2026
 Specifications and dated records,planning/CP2_MODEL_VALIDATION_NOTES.md,Model validation repair — 4 October 2026
 Specifications and dated records,planning/CP2_MODEL_YES_NO_EVALUATION_20261016.md,Predicting a recorded return within 30 days — evaluation update
@@ -615,15 +718,22 @@ Specifications and dated records,planning/CP2_PARTIAL_EVALUATION_20261101.md,Par
 Specifications and dated records,planning/CP2_PAYMENT_RECONCILIATION_REVIEW.md,"SALES, PAYMENTS and Recurring Payments reconciliation — 4 October 2026"
 Specifications and dated records,planning/CP2_PLANNING_FORECAST_OPERATIONS.md,Planning forecasts — 21 October 2026
 Specifications and dated records,planning/CP2_PORTAL_IMPLEMENTATION_STATUS_20261014.md,CP2 portal handoff — 14 October 2026
+Specifications and dated records,planning/CP2_PRESENTATION_STORY_20261103.md,"Presentation story: problem, decision, model, proof"
+Specifications and dated records,planning/CP2_PROJECT_HANDOVER_20261102.md,"Project handover, 2 November 2026"
 Specifications and dated records,planning/CP2_PROJECT_HISTORY.md,Nomobug CP2 — implementation history
 Specifications and dated records,planning/CP2_PROJECT_REVIEW_20261004.md,CP2 project review — 4 October 2026
+Specifications and dated records,planning/CP2_PROJECT_REVIEW_20261112.md,CP2 project review
 Specifications and dated records,planning/CP2_PROJECT_VALUE_PLAN_20261011.md,CP2: making the project useful and defensible
 Specifications and dated records,planning/CP2_RECURRING_PAYMENTS_DASHBOARD_GUIDE.md,Page 11 — Recurring payments and staff reminders
 Specifications and dated records,planning/CP2_RECURRING_PAYMENTS_REVIEW.md,Recurring payment tracking review
+Specifications and dated records,planning/CP2_REFRESH_REPAIR_20261104.md,Reporting refresh repair — 4 November 2026
 Specifications and dated records,planning/CP2_REMAINING_RESOLUTION_20261004.md,Remaining issues: resolution and evidence limits
+Specifications and dated records,planning/CP2_REMAINING_TASKS_20261102.md,"the development workspace tasks from the the separate development session session, 2 November 2026"
 Specifications and dated records,planning/CP2_REPAIR_STATUS_20261004.md,CP2 repair status — 4 October 2026
+Specifications and dated records,planning/CP2_RETURN_RISK_UPDATE_20261104.md,Return-visit risk update — 4 November 2026
 Specifications and dated records,planning/CP2_SCOPE_AND_DELIVERABLES.md,Nomobug CP2 scope and deliverables
 Specifications and dated records,planning/CP2_SERVICE_PROGRAMME_REPAIR.md,Linked service programme repair
+Specifications and dated records,planning/CP2_SERVICE_WORKFLOW_20261104.md,Service follow-up workspace
 Specifications and dated records,planning/CP2_SOURCE_REPAIR_20261004.md,Source formula repair — 4 October 2026
 Specifications and dated records,planning/CP2_SPLIT_COMPARISON_20261016.md,CP2 evaluation split comparison — 16 October 2026
 Specifications and dated records,planning/CP2_START_HERE.md,CP2: current model
@@ -632,11 +742,14 @@ Specifications and dated records,planning/CP2_THAS_PROGRAMME_REPAIR_20261011.md,
 Specifications and dated records,planning/CP2_UNRESOLVED_SOURCE_FACTS.md,Source facts that remain unknown
 Specifications and dated records,planning/CP2_VALIDATED_MODEL_COMPARISON_20261016.md,Validated historical model comparison — 16 October 2026
 Specifications and dated records,planning/CP2_VERIFICATION_20261017.md,CP2 verification — 17 October 2026
+Specifications and dated records,planning/CP2_WAREHOUSE_RELEASE_CATALOGUE.md,Warehouse release catalogue
 Specifications and dated records,planning/CP2_WEBSITE_ACCEPTANCE_20261015.md,"Website acceptance — 15 October, handover 16 October 2026"
 Specifications and dated records,planning/CP2_WEBSITE_ACCEPTANCE_20261018.md,Website acceptance — 18 October 2026
 Specifications and dated records,planning/CP2_WEBSITE_ACCESS.md,Website access — Google sign-in only
+Specifications and dated records,planning/CP2_WEBSITE_FEATURE_REVIEW_20261102.md,Website feature review — 2 November 2026
 Specifications and dated records,planning/CP2_WEBSITE_REFINEMENT_20261016.md,Website refinement — 16 October 2026
 Specifications and dated records,planning/CP2_WEBSITE_REPAIR_20261016.md,Website repair and assistant latency check — 16 October 2026
+Specifications and dated records,planning/CP2_WEBSITE_VISUAL_AND_DATA_AUDIT_20261102.md,Website visual and data audit — 2 November 2026
 Specifications and dated records,planning/CP2_WORK_QUEUE_LAYOUT.md,Work page layout
 Specifications and dated records,planning/CP2_WORKSPACE_DESIGN_20261016.md,Workspace design release — 16 October 2026
 Specifications and dated records,planning/CP2_WORKSPACE_PURPOSE.md,Nomobug decision workspace — 25 October 2026
@@ -649,7 +762,12 @@ Specifications and dated records,planning/README.md,CP2 model files
 Specifications and dated records,planning/WARRANTY_POLICY_RULES.md,Confirmed warranty policy rules
 Specifications and dated records,planning/WRITING_VOICE_GUIDE.md,Nomobug Writing Voice Guide
 File guides,project_guide/Cloud_Resources.md,Cloud resources
+File guides,project_guide/models/index.html,index
+File guides,project_guide/models/manifest.json,manifest
+File guides,project_guide/models/model_families.json,model families
+File guides,project_guide/models/README.md,Model guide
 File guides,project_guide/Project_Structure.md,Nomobug project structure
+Templates,templates/project_file_guide.html,project file guide
 Templates,templates/README.md,New evidence for future model improvements
 Templates,templates/spatial_preview.html,spatial preview
 Automation,.github/workflows/cp2-ci.yml,cp2 ci

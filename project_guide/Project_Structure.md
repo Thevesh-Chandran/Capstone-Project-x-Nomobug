@@ -60,7 +60,7 @@ Do not run the whole scripts folder. Some commands publish, request sign-in, dep
 
 ## Names and compatibility
 
-The refreshed [file guide](../FILE_GUIDE.html) groups the current source files by project area and links all eleven notebook chapters. [Folder_Sizes.csv](Folder_Sizes.csv) records storage usage. Rebuild navigation without retraining or notebook execution using `python -m scripts.refresh_project_file_guide`; add `--clean-caches` to remove only regenerable Python/test caches outside protected evidence folders.
+The refreshed [file guide](../FILE_GUIDE.html) groups the current source files by project area and links all eleven notebook chapters. [Folder_Sizes.csv](Folder_Sizes.csv) records storage usage in the checkout where it was generated. Rebuild navigation without retraining or notebook execution using `python -m scripts.refresh_project_file_guide`; add `--clean-caches` to remove only regenerable Python/test caches outside protected evidence folders.
 
 The hosted workspace uses the [Evidence dashboard](../dashboard/README.md). See [current system and coverage](../planning/CP2_CURRENT_SYSTEM.md) for deployment and reporting details.
 
