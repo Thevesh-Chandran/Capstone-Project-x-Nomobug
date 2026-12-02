@@ -23,3 +23,7 @@ webapp/models/checkin_pilot_v1.json -text
 
 # The dashboard publisher runs in a Linux container.
 dashboard/refresh/publish.sh text eol=lf
+
+# Browser integrity attributes hash the packaged dashboard bytes.
+frontend/dashboard/dashboard.js text eol=lf
+frontend/dashboard/dashboard.css text eol=lf
