@@ -273,6 +273,7 @@ def handler_for(portal):
             path=urlsplit(self.path).path
             if path=='/healthz':return self.respond(200,{'status':'ok'})
             if path=='/nomobug-logo.png':return self.respond(200,(STATIC/'nomobug-logo.png').read_bytes(),'image/png')
+            if path=='/favicon.ico':return self.respond(200,(STATIC/'favicon.ico').read_bytes(),'image/vnd.microsoft.icon')
             if path in ("/model-roc.png", "/model-precision-recall.png", "/model-threshold.png",
                         "/model-booking.png", "/model-hours.png", "/model-input-removal.png"):
                 return self.respond(200, (STATIC / path[1:]).read_bytes(), "image/png")
