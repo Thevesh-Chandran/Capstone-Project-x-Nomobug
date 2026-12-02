@@ -136,6 +136,12 @@
     }
   }
   build();
+  $('skip-to-content')?.addEventListener('click', event => {
+    event.preventDefault();
+    const main = $('main-content');
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  });
   $('page-charts-link')?.addEventListener('click', event => {
     const section = $(event.currentTarget.getAttribute('aria-controls'));
     const title = $(section.getAttribute('aria-labelledby'));
@@ -187,7 +193,7 @@
           .map(r => Date.parse(r.extracted_at_utc))
           .filter(Number.isFinite);
         if (d && t.length)
-          d.textContent = 'Source snapshot ' + new Date(Math.min(...t)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          d.textContent = 'Source snapshot ' + new Date(Math.min(...t)).toLocaleDateString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric' });
       })
       .catch(() => {});
     fetch('/api/access', { credentials: 'same-origin' })

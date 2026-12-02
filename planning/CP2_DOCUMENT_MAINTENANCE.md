@@ -13,7 +13,7 @@ The 6 November source documents were used for this checkpoint. The historical CP
 
 Automation: weekly-cp2-report-and-logbook-update, attached to CP2 REPORT AND LOGBOOK, Sundays at 21:00 Malaysia time. Semester Week 1 starts 29 September; seven-day weeks run Tuesday to Monday. A Sunday run records a partial academic week. Use the actual cutoff and saved dated evidence rather than implying work occurred on a weekend because a file was modified then.
 
-Start from the newest verified Word files, not old hardcoded builders. Retain CP1 formatting, Dr Nauman Ali Khan, the writing voice guide and the original Python graph files. All 18 report media assets were preserved byte-for-byte in this update. The user objected to explanatory diagrams, not the original research graphs. Use the current submission guide to locate the latest files.
+Start from the newest verified Word files, not old hardcoded builders. Retain the university cover format, the current supervisor shown on the submission files, the writing voice guide and the original Python graph files. All 18 report media assets were preserved byte-for-byte in this update. The user objected to explanatory diagrams, not the original research graphs. Use the current submission guide to locate the latest files.
 
 ## Catch-up included
 
@@ -90,3 +90,10 @@ The logbook includes the 30 November work in Week 9 and the 1 December work in a
 The signed-in [CP2 announcements](https://elearn.sunway.edu.my/ultra/courses/_74821_1/announcements) give 11 December 2026 at 11:59 pm for the poster completion form after supervisor approval, 24 December 2026 at 11:59 pm for the report and logbook, and 7 January 2027 for the SCAI SPARK poster presentation and demonstration. These replace conflicting local planning dates.
 
 No source data, deployment, frozen model, protocol or immutable receipt was changed by this maintenance. No model evaluation, prediction backfill, third-party detector check or external communication was performed. Prospective integrity and coverage requirements and unmeasured staff/business outcomes remain explicit.
+
+
+## 2 December closeout
+
+The active Word and PDF files are linked by the local submission index. The final report preserves the 30-entry literature matrix, compares project findings with prior research in Chapter 4, and includes the reproducibility check in evidence item E48. The logbook records the supervisor handover in Week 9 and the final review through 2 December in Week 10.
+
+Current submission requirements and sign-off are handled in eLearn. Superseded Word and PDF versions sit in Previous Versions inside the report and logbook folders.

@@ -1,6 +1,6 @@
 # Current system and coverage
 
-Reviewed 1 December 2026. Check Cloud Run and the workspace status page for current deployment and source freshness.
+Reviewed 2 December 2026. Check Cloud Run and the workspace status page for current deployment and source freshness.
 
 ## Hosting and refresh
 
@@ -39,11 +39,19 @@ The 30 November reruns completed their source and eligibility audits. All four c
 
 The 1 December collector revision reports an audited incomplete cohort as an evaluation outcome. Execution errors retain a failure status. The frozen model replay matched 5,695 saved scores within 3.89 × 10⁻¹⁶.
 
+The 2 December replay reproduced the historical 1,270-service ranking. The logistic score reached 62.0% of recorded returns in the highest-scored fifth, compared with 51.9% for the programme rule. The original frozen bundle again reproduced all 5,695 saved scores within 3.34 × 10⁻¹⁶. Booking and appointment-hours errors recomputed from the published assessment rows were 12.76 bookings and 8.97 hours MAE. The incomplete prospective cohorts supply no basis for promoting a different model.
+
 ## Warehouse navigation
 
 Use `gold` for reporting, `predictions` for published model results, `silver` for cleaned records, `bronze` for immutable source snapshots, `quality` for checks and `audit` for release receipts. `cp2r_*` datasets are release-specific implementations, not separate user dashboards.
 
 Do not rename referenced release datasets or delete them using an old inventory. Current view dependencies, saved rollback definitions, frozen references and configuration must be inventoried first. See [the warehouse catalogue](CP2_WAREHOUSE_RELEASE_CATALOGUE.md). Use `scripts/inventory_reporting_releases.py` to refresh the read-only inventory. An unreferenced release is a review candidate, not automatic permission to erase historical evidence.
+
+## Verification — 2 December closeout
+
+- Reporting job and Evidence dashboard refresh succeeded on schedule. All 16 independent KPI checks passed against published run `20261201220025e72b29`.
+- All 784 Python tests, both portal interaction checks, the dbt parse and the local static dashboard build passed.
+- Signed-in checks opened the eight main portal routes, including the embedded overview dashboard. Model performance, the maps and the overview fit at 390 pixels. The four one-time evaluation schedules remain paused.
 
 ## Verification — 6 November fixes
 

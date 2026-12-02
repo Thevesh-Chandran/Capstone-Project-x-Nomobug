@@ -49,7 +49,7 @@ function statusMessage(label, detail) {
 }
 const date = v =>
   v
-    ? new Date(v).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' })
+    ? new Date(v).toLocaleDateString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric' })
     : 'Unknown';
 function empty(target, message) {
   target.replaceChildren(el('p', message, 'empty'));
