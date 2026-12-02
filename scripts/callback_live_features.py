@@ -365,10 +365,15 @@ SELECT e.* FROM live_calendar_raw e WHERE NOT EXISTS (
             raise ValueError('Sheets source metadata differs')
         columns = [f'source_column_{i:03d}' for i in range(1, metadata['source_column_count'] + 1)]
         fields = ['source_sheet_row'] + columns
-        if any(set(row) != set(fields) for row in snapshot['records']):
+        records = snapshot['records']
+        if tab == 'SALES':
+            # Reporting's typed date is separate from the original cell pinned for the model.
+            records = [{key: value for key, value in row.items() if key != 'sale_close_cell_date'}
+                       for row in records]
+        if any(set(row) != set(fields) for row in records):
             raise ValueError('Sheets positional source schema differs')
         prefix = PREFIXES[tab]
-        for index, chunk in enumerate(source_chunks(snapshot['records'])):
+        for index, chunk in enumerate(source_chunks(records)):
             parameter = f'{prefix}_{index:03d}'
             params[parameter] = chunk
             verb = (f'CREATE TEMP TABLE live_{prefix}_raw AS SELECT ' if index == 0

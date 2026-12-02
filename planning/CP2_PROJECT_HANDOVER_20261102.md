@@ -1,5 +1,7 @@
 # Project handover, 2 November 2026
 
+The 1 December closeout is recorded in [the prospective evaluation notes](CP2_NOVEMBER30_FINISH.md). The live Model Performance page, final report and presentation now include the exploratory October recovery result. The historical evaluation remains the main model evidence.
+
 For anyone continuing the work. This covers the portal redesign, the new sign-in, the Recommendations and Performance pages, the model search, the new warranty-risk model and its forward test.
 
 ## Boundaries: what was NOT changed

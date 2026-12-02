@@ -84,7 +84,7 @@ function renderDesk(r) {
   });
   refresh.textContent = 'Refresh';
   const actions = el('div', undefined, 'desk-header-actions');
-  actions.append(refresh, deskLink('Team calendars', '#plan', 'secondary'));
+  actions.append(refresh, deskLink('Team calendar', '#bookings', 'secondary'));
   deskRoot.replaceChildren(deskHeader('Customer follow-up', '', actions));
   const source = el('div', undefined, 'desk-source');
   source.append(
@@ -193,18 +193,24 @@ function renderDeskTasks(r, list) {
     thead = el('thead'),
     heading = el('tr');
   table.setAttribute('aria-label', 'Customer payment follow-ups');
-  ['Customer', 'Check', 'Reminder', 'Contract balance', 'Progress', ''].forEach(title => {
+  const columns = ['Customer', 'Check', 'Reminder', 'Contract balance', 'Progress', 'Action'];
+  table.setAttribute('role', 'table');
+  thead.setAttribute('role', 'rowgroup');
+  heading.setAttribute('role', 'row');
+  columns.forEach(title => {
     const th = el('th', title);
     th.scope = 'col';
+    th.setAttribute('role', 'columnheader');
     heading.append(th);
   });
   thead.append(heading);
   table.append(thead);
   const body = el('tbody');
+  body.setAttribute('role', 'rowgroup');
   rows.slice(0, 40).forEach(t => {
     const row = el('tr', undefined, 'desk-task'),
       customer = el('td'),
-      name = deskButton(t.name, () => openDeskTask(t, r), 'desk-record-name');
+      name = deskButton(t.name, event => openDeskTask(t, r, event.currentTarget), 'desk-record-name');
     const identity = el('div', undefined, 'desk-customer-identity'),
       text = el('div');
     const initials = el(
@@ -246,8 +252,17 @@ function renderDeskTasks(r, list) {
     const progress = el('td');
     progress.append(el('span', deskStatus(t.status), 'desk-status ' + t.status));
     const action = el('td');
-    action.append(deskButton('Review', () => openDeskTask(t, r), 'desk-review-button'));
-    row.append(customer, reason, date, balance, progress, action);
+    action.append(deskButton('Review', event => openDeskTask(t, r, event.currentTarget), 'desk-review-button'));
+    row.setAttribute('role', 'row');
+    [customer, reason, date, balance, progress, action].forEach((cell, index) => {
+      cell.setAttribute('role', 'cell');
+      if (index > 0 && index < columns.length - 1) {
+        const label = el('span', columns[index], 'desk-mobile-label');
+        label.setAttribute('aria-hidden', 'true');
+        cell.prepend(label);
+      }
+      row.append(cell);
+    });
     body.append(row);
   });
   table.append(body);
@@ -269,19 +284,27 @@ function renderDeskTasks(r, list) {
     );
 }
 let deskDrawer;
-function closeDeskDrawer() {
-  if (deskDrawer) {
-    deskDrawer.remove();
-    deskDrawer = null;
-    document.body.classList.remove('desk-drawer-open');
+let deskDrawerTrigger;
+function closeDeskDrawer(restoreFocus = true) {
+  if (!deskDrawer) return;
+  deskDrawer.remove();
+  deskDrawer = null;
+  document.body.classList.remove('desk-drawer-open');
+  if (restoreFocus) {
+    const trigger = deskDrawerTrigger?.isConnected
+      ? deskDrawerTrigger
+      : deskRoot.querySelector('.desk-inbox-controls input');
+    trigger?.focus();
   }
+  deskDrawerTrigger = null;
 }
-function openDeskTask(t, r) {
-  closeDeskDrawer();
+function openDeskTask(t, r, trigger) {
+  closeDeskDrawer(false);
+  deskDrawerTrigger = trigger;
   selectedDeskTask = t;
   deskDrawer = el('div', undefined, 'desk-drawer-shell');
   const shade = deskButton('Close review', closeDeskDrawer, 'desk-drawer-shade');
-  shade.setAttribute('aria-label', 'Close review');
+  shade.tabIndex = -1;
   const panel = el('section', undefined, 'desk-drawer');
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
@@ -420,7 +443,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Tab' && deskDrawer) {
     const nodes = Array.from(
       deskDrawer.querySelector('.desk-drawer').querySelectorAll('button,input,select,textarea,a[href]'),
-    ).filter(n => !n.disabled);
+    ).filter(n => !n.disabled && n.getClientRects().length > 0);
     const first = nodes[0],
       last = nodes[nodes.length - 1];
     if (e.shiftKey && document.activeElement === first) {
@@ -513,8 +536,8 @@ function renderWeekPlan(r) {
   const root = $('week-planner');
   root.replaceChildren(
     deskHeader(
-      'Bookings & workload',
-      'How busy the coming weeks look, and the team Google Calendars.',
+      'Bookings & staffing',
+      '',
       deskButton('Refresh', async () => renderWeekPlan(await deskLoad(true))),
     ),
   );
@@ -535,7 +558,7 @@ function renderWeekPlan(r) {
   root.append(ribbon);
   const decision = el('article');
   renderPlanDecision(decision, r);
-  root.append(decision);
+
   const grid = el('div', undefined, 'desk-planner-grid'),
     main = el('div'),
     side = el('div');
@@ -599,6 +622,9 @@ function renderWeekPlan(r) {
     });
     heat.append(body);
     const wrap = el('div', undefined, 'desk-heatmap-wrap');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'Weekly bookings by team and day');
     wrap.append(heat);
     schedule.append(
       wrap,
@@ -625,7 +651,7 @@ function renderWeekPlan(r) {
     );
   }
   schedule.append(daySummary);
-  main.append(schedule);
+
   const forecast = deskPanel('Demand forecast', 'Experimental, saved before the week');
   const cards = el('div', undefined, 'desk-demand-grid');
   for (const model of r.planning.evidence.models) {
@@ -656,24 +682,6 @@ function renderWeekPlan(r) {
         ),
       );
     }
-    const evidence = el('details');
-    evidence.append(el('summary', 'Check historical evidence'));
-    evidence.append(
-      el(
-        'p',
-        model.test_windows +
-          ' windows, average error ' +
-          model.mae.toFixed(1) +
-          ' ' +
-          model.unit +
-          ' vs ' +
-          model.baseline_mae.toFixed(1) +
-          ' for the simple baseline.',
-        'desk-footnote',
-      ),
-    );
-    forecastTrend(evidence, model.history, model.title + ' historical comparison');
-    card.append(evidence);
     cards.append(card);
   }
   forecast.append(
@@ -684,7 +692,7 @@ function renderWeekPlan(r) {
       'desk-footnote',
     ),
   );
-  main.append(forecast);
+  main.append(decision, forecast);
   const capacity = deskPanel('Set the working plan', 'Staff assumptions');
   const form = el('form', undefined, 'desk-capacity-form');
   const input = el('input');
@@ -761,7 +769,7 @@ function renderWeekPlan(r) {
   capacity.append(form);
   side.append(capacity);
   grid.append(main, side);
-  root.append(grid, deskLink('Inspect all model evidence', '#status', 'desk-text-link'));
+  root.append(grid, schedule);
   if (window.attachBookingTools) attachBookingTools(root);
 }
 window.loadWorkspaceTools = async page => {
@@ -782,6 +790,6 @@ window.loadWorkspaceTools = async page => {
 if (state && window.cp2Page() === 'home') window.loadWorkspaceTools('home');
 
 window.addEventListener('hashchange', () => {
-  closeDeskDrawer();
+  closeDeskDrawer(false);
   window.scrollTo({ top: 0, behavior: 'instant' });
 });

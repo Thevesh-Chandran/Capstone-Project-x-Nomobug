@@ -224,6 +224,25 @@ def handler_for(portal):
             root=Path(os.environ.get('CP2_DASHBOARD_DIR','')).resolve() if os.environ.get('CP2_DASHBOARD_DIR') else None
             if not root or not root.is_dir():return self.respond(503,{'error':'Reports are not available right now'})
             rel=unquote(path[len('/dashboard'):]).lstrip('/')
+            if not rel.startswith('releases/'):
+                try:
+                    release = (root / 'current-release.txt').read_text(encoding='ascii').strip()
+                except FileNotFoundError:
+                    release = None
+                if release is not None:
+                    if len(release) != 32 or any(c not in '0123456789abcdef' for c in release):
+                        return self.respond(503, {'error': 'Reports are not available right now'})
+                    request = urlsplit(self.path)
+                    suffix = request.path[len('/dashboard'):].lstrip('/')
+                    target = f'/dashboard/releases/{release}/{suffix}'
+                    if request.query:
+                        target += '?' + request.query
+                    self.send_response(302)
+                    self.headers_secure(cache='private, no-store')
+                    self.send_header('Location', target)
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    return
             for cand in (rel, rel.rstrip('/')+'/index.html' if rel else 'index.html', rel.rstrip('/')+'.html'):
                 p=(root/cand).resolve()
                 if p.is_file() and (p==root or root in p.parents):break
@@ -254,6 +273,9 @@ def handler_for(portal):
             path=urlsplit(self.path).path
             if path=='/healthz':return self.respond(200,{'status':'ok'})
             if path=='/nomobug-logo.png':return self.respond(200,(STATIC/'nomobug-logo.png').read_bytes(),'image/png')
+            if path in ("/model-roc.png", "/model-precision-recall.png", "/model-threshold.png",
+                        "/model-booking.png", "/model-hours.png", "/model-input-removal.png"):
+                return self.respond(200, (STATIC / path[1:]).read_bytes(), "image/png")
             if path=='/tools.js':return self.respond(200,(STATIC/'tools.js').read_bytes(),'application/javascript; charset=utf-8')
             if path in ('/maps.js','/maps.css','/guide.js','/workspace.js','/booking.js','/stages.js','/shell.js'):
                 name=path.lstrip('/')

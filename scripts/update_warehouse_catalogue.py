@@ -22,6 +22,7 @@ ROLES={
  'analytics_ml':('04 - Model research','Historical model data and comparison outputs. Start with READ_ME. Current frozen pest model is governed by config/cp2_model_current.json; these table versions are not automatically active models.'),
  'audit':('05 - Run and collection records','Reporting run, release and experimental collection evidence. A missed prediction remains missing; do not backfill it as timely evidence.'),
  'quality':('06 - Data checks','Coverage, source and reconciliation checks. Results describe the named snapshots and checks, not guaranteed source correctness.'),
+ 'predictions':('07 - Published model evidence','Published model inputs, estimates, evaluation results, forecasts and staffing outputs used by the Nomobug workspace.'),
  'archived_reporting_releases':('Archive - Reporting recovery','Recovery snapshots retained from prior release cleanup. Not a management dashboard data source.'),
 }
 TITLES={

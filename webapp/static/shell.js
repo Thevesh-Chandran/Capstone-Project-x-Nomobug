@@ -21,36 +21,30 @@
     areas:
       '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
   };
-  // Report pages are dashboard pages shown inside the website (route -> dashboard page).
-  // Only the overview is a report on its own; every other page shows its dashboard section
-  // on top and the website's actions or predictions underneath (see CP2_PAGE_REPORT).
   window.CP2_REPORTS = { 'r-overview': '' };
   window.CP2_PAGE_REPORT = {
-    returns: 'follow-up',
-    home: 'payments',
-    plan: 'bookings',
-    customers: 'sales-and-areas',
-    models: 'services-and-warranty',
-    '/maps': 'maps-and-patterns',
+    returns: { slug: 'follow-up', title: 'Return visit charts' },
+    home: { slug: 'payments', title: 'Payment and refund charts' },
+    plan: { slug: 'bookings', title: 'Booking and workload charts' },
+    customers: { slug: 'sales-and-areas', title: 'Sales and customer charts' },
   };
-  // Operational tools stay prominent; source browsing and research are secondary.
   const NAV = [
     { label: '', views: [['r-overview', 'Overview', 'overview']] },
     {
       label: 'Daily work',
       views: [
         ['returns', 'Service follow-up'],
-        ['home', 'Payments'],
-        ['plan', 'Bookings & workload'],
-        ['customers', 'Sales & customers'],
+        ['home', 'Payment reminders'],
+        ['plan', 'Bookings & staffing'],
+        ['customers', 'Customer search'],
       ],
     },
-    { label: 'Areas', views: [['/maps', 'Maps & patterns', 'maps']] },
+    { label: 'Reports', views: [['/maps', 'Sales & pest maps', 'maps']] },
     {
-      label: 'Predictions',
+      label: 'System',
       views: [
-        ['models', 'Return-visit model'],
-        ['status', 'Technical evidence'],
+        ['models', 'Model performance'],
+        ['status', 'System status'],
       ],
     },
     // Shown only to the owner account (app.js unhides it when /api/access answers).
@@ -62,7 +56,6 @@
   Object.assign(
     TITLES,
     {
-      overview: 'Management overview',
       today: 'Workspace',
       plan: 'Bookings & workload',
       performance: 'Performance',
@@ -98,7 +91,7 @@
         const a = document.createElement('a');
         a.className = 'side-link';
         a.dataset.route = route;
-        const alias = Object.keys(window.CP2_ALIAS || {}).find(k => window.CP2_ALIAS[k] === route);
+        const alias = route === 'r-overview' ? 'overview' : Object.keys(window.CP2_ALIAS || {}).find(k => window.CP2_ALIAS[k] === route);
         a.href = route.startsWith('/') ? route : (isMaps ? '/#' : '#') + (alias || route);
         a.innerHTML = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[icon || route]}</svg>`;
         const sp = document.createElement('span');
@@ -121,17 +114,40 @@
         if (dd) dd.open = true;
       } else a.removeAttribute('aria-current');
     });
+    const nav = document.querySelector('.side-nav');
+    const selected = nav?.querySelector('[aria-current="page"]');
+    if (selected && nav.scrollWidth > nav.clientWidth) {
+      const bounds = nav.getBoundingClientRect();
+      const link = selected.getBoundingClientRect();
+      if (link.left < bounds.left + 3 || link.right > bounds.right - 3) {
+        nav.scrollLeft += link.left - bounds.left - 8;
+      }
+    }
     document.title = `${t}, Nomobug`;
     document.body.dataset.route = route.replace('/', '');
     const head = $('page-header');
     if (head) {
-      head.replaceChildren();
-      const h = document.createElement('h1');
+      let h = head.querySelector('h1');
+      if (!h) {
+        h = document.createElement('h1');
+        head.prepend(h);
+      }
       h.textContent = t;
-      head.append(h);
     }
   }
   build();
+  $('skip-to-content')?.addEventListener('click', event => {
+    event.preventDefault();
+    const main = $('main-content');
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  });
+  $('page-charts-link')?.addEventListener('click', event => {
+    const section = $(event.currentTarget.getAttribute('aria-controls'));
+    const title = $(section.getAttribute('aria-labelledby'));
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: 'start' });
+  });
   // Dashboard sections grow with their content so the page scrolls as one.
   setInterval(() => {
     document.querySelectorAll('.report-frame').forEach(f => {
@@ -140,7 +156,7 @@
         // Measure the content itself: scrollHeight never shrinks below the frame's own height.
         const kids = d && d.body ? [...d.body.children].filter(k => k.offsetHeight) : [];
         const h = kids.length ? Math.ceil(Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) + (d.defaultView.scrollY || 0)) : 0;
-        if (h && f.offsetParent && Math.abs(f.offsetHeight - h) > 4) f.style.height = h + 'px';
+        if (h && f.getClientRects().length && Math.abs(f.offsetHeight - h) > 4) f.style.height = h + 'px';
       } catch (e) {}
     });
   }, 400);
@@ -149,7 +165,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (ready && window.loadStage) window.loadStage(route === 'decisions' ? 'returns' : route);
   };
-  render(isMaps ? '/maps' : (window.cp2Page ? window.cp2Page() : location.hash.slice(1)) || 'returns');
+  render(isMaps ? '/maps' : (window.cp2Page ? window.cp2Page() : location.hash.slice(1)) || 'r-overview');
   if (isMaps) {
     const lo = $('logout');
     if (lo)
@@ -177,7 +193,7 @@
           .map(r => Date.parse(r.extracted_at_utc))
           .filter(Number.isFinite);
         if (d && t.length)
-          d.textContent = 'Source snapshot ' + new Date(Math.min(...t)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          d.textContent = 'Source snapshot ' + new Date(Math.min(...t)).toLocaleDateString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric' });
       })
       .catch(() => {});
     fetch('/api/access', { credentials: 'same-origin' })

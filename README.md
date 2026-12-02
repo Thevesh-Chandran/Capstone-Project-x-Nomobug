@@ -26,6 +26,15 @@ Built in collaboration with Nomobug, a Malaysian pest-control business, this cap
 
 *Service follow-up in the deployed workspace. This dated capture shows aggregate return-risk bands and recorded visits.*
 
+## Start here
+
+| To find | Open |
+| --- | --- |
+| The deployed system | [Management workspace](https://cp2-portal-fav22krh7q-as.a.run.app/) (Google staff sign-in) |
+| Project analysis and results | [Notebook 00](notebooks/00_Project_Overview.ipynb) · [Model evidence](#prediction-models) |
+| Where the data comes from | [Warehouse catalogue](planning/CP2_WAREHOUSE_RELEASE_CATALOGUE.md) · [Business measure definitions](BUSINESS_ANALYTICS.md) |
+| How to maintain the system | [Repository map](#repository-map) · [Current system](planning/CP2_CURRENT_SYSTEM.md) |
+
 ## What management can do
 
 | Area | What it provides |
@@ -72,7 +81,7 @@ Candidate reporting releases pass checks before the stable views are published. 
 
 The return-risk model remains **experimental**. Historical ranking results, classification results and future evaluation describe different assessments and must be read separately. AUC measures ranking ability; it is not classification accuracy. More evaluation records improve confidence in the measurement, not automatically the model's performance.
 
-Future results require timely predictions, complete outcome windows and coverage checks. Missed prediction windows remain recorded. See the [visual model guide](project_guide/models/index.html) and [current system record](planning/CP2_CURRENT_SYSTEM.md) for evidence and limitations.
+The 30 November prospective audit found incomplete coverage in all four cohorts. In the exploratory 97-service recovery subset, the challenger ranked two of three recorded warranty signals among its 20 highest-scored services. All three models missed every signal at their preset alert thresholds. The historical ranking remains the primary result. See the [visual model guide](project_guide/models/index.html) and [current system record](planning/CP2_CURRENT_SYSTEM.md) for evidence and limitations.
 
 ### Historical performance
 

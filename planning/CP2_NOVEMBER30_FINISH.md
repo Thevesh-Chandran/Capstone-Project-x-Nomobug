@@ -1,5 +1,13 @@
 # Finish the prospective test by 30 November 2026
 
+## Outcome recorded 30 November 2026
+
+The rebuilt collector reran all four evaluations. Each reached the final eligibility audit and found gaps between the saved prediction receipts and refreshed service records. The full prospective evaluations produced no accuracy metrics.
+
+The exploratory recovery analysis matched 97 services from 16–30 October to saved predictions and complete 30-day outcomes. Three services had a recorded warranty signal. ROC AUC was 0.660 for the reference, 0.798 for the challenger and 0.736 for the priority model. In their 20 highest-risk services, the challenger and priority models each captured two signals. All three missed every signal at their preset thresholds. The historical evaluation remains the primary evidence.
+
+The recovery audit found 22 eligible services without a saved prediction and six scored services absent from the refreshed extraction. For a future trial, verify prediction coverage on each service day and surface missed windows while there is time to investigate. Keep the model and thresholds fixed during collection.
+
 Owner-authorized amendment declared 9 October, before the 10 October collection
 start. Include eligible services from **10–30 October**. Observe recorded Calendar
 callbacks on days 1–30 after each service start date: the last window ends
@@ -45,6 +53,8 @@ The original October 10 cohort remains incomplete. A separately declared **16–
 
 
 ## After the results: pause the one-time schedules (added 5 November)
+
+On 1 December 2026, all four evaluation schedules below were paused after the eligibility audits were saved. Daily reporting and weekly planning remain enabled.
 
 Cloud Scheduler repeats these every year. After each has run and its result is saved, pause it so it does not run again in 2027:
 

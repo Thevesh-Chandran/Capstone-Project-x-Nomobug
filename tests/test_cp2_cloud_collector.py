@@ -1,12 +1,38 @@
 """Cloud collector must release its lease and preserve failed-tick evidence."""
 from datetime import datetime, timezone
+from io import BytesIO
 import json
 from hashlib import sha256
+from types import SimpleNamespace
 
 import pytest
 from google.api_core.exceptions import PreconditionFailed
 
 from scripts import cp2_cloud_collector as cloud
+
+
+@pytest.mark.parametrize("incomplete, status, outcome", [
+    (True, 200, "incomplete_coverage"),
+    (False, 500, "failed"),
+])
+def test_evaluation_reports_coverage_separately_from_execution_failure(monkeypatch, incomplete, status, outcome):
+    counts = {"logged_services": 103, "extracted_services": 119, "changed_services": 28}
+
+    def evaluate(**kwargs):
+        assert kwargs["final_evaluation"] and kwargs["recovery"]
+        if incomplete:
+            raise cloud.pipeline.IncompleteProspectiveCoverage({**counts, "private": ["never emit"]})
+        raise ValueError("private source error")
+
+    monkeypatch.setattr(cloud, "run_tick", evaluate)
+    codes = []
+    handler = SimpleNamespace(path="/evaluate-recovery", send_response=codes.append,
+        send_header=lambda *args: None, end_headers=lambda: None, wfile=BytesIO())
+    cloud.Handler.do_POST(handler)
+    assert codes == [status]
+    payload = json.loads(handler.wfile.getvalue())
+    assert payload == ({"status": outcome, **counts} if incomplete else
+                       {"status": outcome, "error_type": "ValueError"})
 
 
 def test_artifact_prefix_is_stable_across_json_line_endings(tmp_path, monkeypatch):

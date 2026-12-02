@@ -16,7 +16,7 @@ For Codex (needs GCP access):
 3. Declare the pilot before scoring: for two to four weeks, alternate weeks (or half of the plan by random draw) get calls; compare 30-day returns between called and not called. Check-in results in the action ledger carry `chance_at_save`, `day_of_window` and `model_version` for that analysis.
 4. Optional: a "high-risk job" flag on the booking calendar needs a link from a scheduled appointment to its sale; not available in the runtime files yet.
 
-The frozen pest-return experiment and the 30 November evaluation are unchanged.
+The 30 November reruns reached the final eligibility audit. All four frozen cohorts had incomplete coverage. The report, deck and Model Performance page now include the exploratory 97-service recovery analysis. See [the closeout](CP2_NOVEMBER30_FINISH.md).
 
 ## Deadline update (4 November): everything finishes on 30 November 2026
 
@@ -75,4 +75,4 @@ Built and tested (788 Python tests plus both UI checks pass on the full checkout
 - **Portal** revision `cp2-portal-design-1105c` serves 100% (overview wording, readable addresses `#workspace` `#follow-up` `#reminders` `#bookings`, sales chart removed from overview, loading text, AI assistant retired). Traffic now follows the latest revision.
 - **Model results in BigQuery** for Looker: dataset `predictions` (`return_risk_scores`, `return_risk_call_list` view with names, `booking_forecast`, `forecast_backtest`, `staffing_plan`). Written by `scripts/publish_prediction_tables.py`, called by the daily reporting job when `CP2_PREDICTION_TABLES=yes` (set). The reporting job account has WRITER on this dataset only. Reporting image `3a5b96a5`.
 - **Looker build plan**: `outputs/dashboard_design/20261105_looker_predictions/index.html` (5 pages, table and field per card).
-- **New inputs study**: team, job timing and sales context did not improve return_risk_v1. `outputs/model_validation/20261105_new_inputs/Summary.md`.
+- **New inputs study**: team, job timing and sales context did not improve return_risk_v1. `outputs/model_validation/20261105_new_inputs/Summary.md`. The archived Silver release from 4 November at 22:00 UTC reproduced the original results exactly. The later 5 November release selected timing inputs, so the release timestamp matters when reproducing the comparison.
