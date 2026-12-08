@@ -69,6 +69,15 @@ select day, sum(bookings) as bookings from ${workload} group by day, dow order b
   <BigValue data={area_kpi} value=return_share title="Return-visit share" fmt=pct1/>
 </div>
 
+<details class="metric-guide">
+  <summary>Area counts and return shares</summary>
+  <dl>
+    <div><dt>Coverage</dt><dd>Each marker represents an area. Headline counts use all mapped areas. The minimum-services filter affects the map and ranking.</dd></div>
+    <div><dt>Return-visit share</dt><dd>Recorded returns ÷ recorded services in the area. Check the service count beside each rate.</dd></div>
+    <div><dt>Bookings by weekday</dt><dd>Bookings ÷ observed days for that team and weekday in the reporting period.</dd></div>
+  </dl>
+</details>
+
 <div class="card">
   <h3>Service areas</h3>
 

@@ -89,6 +89,16 @@ group by 1 order by 2 desc
   <BigValue data={balance_kpi} value=with_balance title="Contracts with a balance"/>
 </div>
 
+<details class="metric-guide">
+  <summary>Balances and reminder windows</summary>
+  <dl>
+    <div><dt>Contract balance</dt><dd>Sum of positive balances recorded for the selected billing arrangements.</dd></div>
+    <div><dt>Paid share</dt><dd>Recorded paid amount ÷ recorded contract value for the same Sales records.</dd></div>
+    <div><dt>Reminder windows</dt><dd>Scheduled reminders from today through day 7, 30 or 90. The windows overlap.</dd></div>
+    <div><dt>Refunds</dt><dd>Shown separately. The recorded status comes from the refund entry. Confirm settlement with the bank.</dd></div>
+  </dl>
+</details>
+
 <div class="row2">
   <div class="card">
     <h3>Paid vs still to collect</h3>
@@ -114,9 +124,9 @@ group by 1 order by 2 desc
 </div>
 
 <div class="kpis">
-  <BigValue data={due} value=due_7 title="Due in the next 7 days"/>
-  <BigValue data={due} value=due_30 title="Due in the next 30 days"/>
-  <BigValue data={due} value=due_90 title="Due in the next 90 days"/>
+  <BigValue data={due} value=due_7 title="Reminders in the next 7 days"/>
+  <BigValue data={due} value=due_30 title="Reminders in the next 30 days"/>
+  <BigValue data={due} value=due_90 title="Reminders in the next 90 days"/>
   <BigValue data={due} value=arrangements title="Billing arrangements"/>
 </div>
 

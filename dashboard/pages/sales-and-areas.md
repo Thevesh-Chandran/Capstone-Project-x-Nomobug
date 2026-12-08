@@ -119,11 +119,20 @@ select segment, customer_groups, sales_rm, sales_rm / nullif(customer_groups, 0)
 </div>
 
 <div class="kpis">
-  <BigValue data={kpi} value=sales_rm title="Sales" fmt='"RM"#,##0'/>
+  <BigValue data={kpi} value=sales_rm title="Recorded package value" fmt='"RM"#,##0'/>
   <BigValue data={kpi} value=sales title="Packages sold" fmt="#,##0"/>
   <BigValue data={kpi} value=avg_sale title="Average sale" fmt='"RM"#,##0'/>
-  <BigValue data={kpi} value=residential_share title="Residential share of sales" fmt=pct0/>
+  <BigValue data={kpi} value=residential_share title="Residential share of sales value" fmt=pct0/>
 </div>
+
+<details class="metric-guide">
+  <summary>Sales and customer calculations</summary>
+  <dl>
+    <div><dt>Value and volume</dt><dd>Sales sums the selected package prices and counts packages sold. Payments shows recorded payments on recurring contracts.</dd></div>
+    <div><dt>Average and residential share</dt><dd>Average = package value ÷ packages sold. Residential share = residential value ÷ total value.</dd></div>
+    <div><dt>Filters</dt><dd>Area filters affect the headline totals and area breakdown. Rankings use verified districts. Customer type filters customer, billing and salesperson charts.</dd></div>
+  </dl>
+</details>
 
 <div class="card">
   <h3>Sales by month</h3>

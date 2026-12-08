@@ -9,6 +9,7 @@
 	import { onMount } from 'svelte';
 	// Buttons such as "Open the call list" open the matching website page (the part with the actions).
 	onMount(() => {
+		if (window.parent === window) document.documentElement.classList.add('report-standalone');
 		const go = (e) => {
 			const a = e.target.closest && e.target.closest('[data-to]');
 			if (!a || (e.type === 'keydown' && e.key !== 'Enter')) return;
@@ -148,14 +149,42 @@
 	:global(a.go:hover) { background: var(--color-shell-ink); }
 	:global(a.go:focus-visible) { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 	:global(.note) { font-size: 0.8rem; color: var(--color-muted); margin: 4px 2px 18px; }
+	:global(.metric-guide) {
+		margin: 0 0 18px; border: 1px solid var(--color-rule); border-radius: var(--radius-inner);
+		background: color-mix(in srgb, var(--color-signal) 8%, var(--color-card));
+	}
+	:global(.metric-guide > summary) {
+		cursor: pointer; color: var(--color-ink); font-weight: 650; padding: 12px 16px;
+	}
+	:global(.metric-guide > summary:focus-visible) { outline: 2px solid #5B63C9; outline-offset: 2px; }
+	:global(.metric-guide > dl) {
+		display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: 10px; padding: 0 12px 12px; margin: 0 !important;
+	}
+	:global(.metric-guide > dl > div) {
+		background: var(--color-card); border: 1px solid var(--color-rule); border-radius: 8px; padding: 10px 12px;
+	}
+	:global(.metric-guide dt) { font-size: .88rem; font-weight: 650; color: var(--color-ink); }
+	:global(.metric-guide dd) {
+		margin: 4px 0 0 !important; color: var(--color-muted); line-height: 1.5; font-size: .86rem;
+	}
 
 
 	:global(.embedded-report div:has(> main > article.markdown)) {
 		max-width: none !important;
 		padding-inline: 0 !important;
 	}
+	:global(.report-standalone .embedded-report) {
+		box-sizing: border-box; max-width: 1440px; margin-inline: auto;
+		padding: clamp(14px, 2.6vw, 36px);
+	}
 	:global(.embedded-report main:has(> article.markdown)) { margin-top: 0 !important; }
 	:global(.kpis > *) { background: color-mix(in srgb, var(--kpi-color) 10%, var(--color-card)); }
+	:global(.kpis > * > p) { line-height: 1.35 !important; color: var(--color-ink-2); }
+	:global(.kpis > * > div.text-xl) {
+		font-family: var(--font-display) !important; font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+		line-height: 1.15; letter-spacing: -0.025em; font-weight: 650;
+	}
 	:global(.report-split) { display: grid; gap: 16px; align-items: start; }
 	:global(.report-split > *) { min-width: 0; }
 	:global(.report-follow-up-charts) { display: grid; gap: 0; }
@@ -169,12 +198,16 @@
 	@media (max-width: 900px) {
 		:global(.kpis), :global(.kpis.three), :global(.row2), :global(.row3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (max-width: 760px) {
+	@media (min-width: 690px) and (max-width: 900px) {
+		:global(.overview-charts) { grid-template-columns: minmax(0, 1.55fr) minmax(242px, 1fr); }
+	}
+	@media (max-width: 689px) {
 		:global(.overview-charts) { grid-template-columns: minmax(0, 1fr); }
 	}
 	@media (max-width: 560px) {
 		:global(.row2), :global(.row3) { grid-template-columns: 1fr; }
 		:global(.kpis > *) { padding: 12px; }
+		:global(.card) { padding: 14px 12px 10px; }
 	}
 	@media (max-width: 329px) {
 		:global(.kpis), :global(.kpis.two), :global(.kpis.three) { grid-template-columns: 1fr; }

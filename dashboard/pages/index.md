@@ -67,9 +67,19 @@ group by 1 order by 2 desc limit 6
 <div class="kpis">
   <BigValue data={sales_kpi2} value=last_12m_rm title="Sales, last 12 months" fmt='"RM"#,##0' comparison=vs_prior comparisonFmt=pct0 comparisonTitle="vs previous 12 months" sparkline=month sparklineType=bar sparklineColor="#356E65"/>
   <BigValue data={headline} value=bookings_next_2_weeks title="Bookings expected, next 2 weeks" fmt="#,##0"/>
-  <BigValue data={headline} value=customers_to_call title="Higher-risk services"/>
+  <BigValue data={headline} value=customers_to_call title="Services in the first call group"/>
   <BigValue data={headline} value=staff_hours_next_week title="Staff hours to plan next week" fmt="#,##0"/>
 </div>
+
+<details class="metric-guide">
+  <summary>Sources and headline calculations</summary>
+  <dl>
+    <div><dt>Data flow</dt><dd>Google Sheets and Calendar feed BigQuery. The reporting job prepares the data and model outputs. Evidence charts read those tables.</dd></div>
+    <div><dt>Recorded sales</dt><dd>Package prices summed over 12 completed months. Year-on-year change = current total ÷ prior total − 1.</dd></div>
+    <div><dt>Bookings and staffing</dt><dd>Calendar feeds separate two-week booking and one-week hours forecasts. Staff hours add typical historical error to the hours forecast.</dd></div>
+    <div><dt>Service follow-up</dt><dd>Up to 10 recent services in the first call group, ranked by estimated 30-day return risk.</dd></div>
+  </dl>
+</details>
 
 <div class="row2 overview-charts">
   <div class="card">

@@ -61,14 +61,24 @@ select team, sum(bookings) as bookings from ${team_view} group by 1 order by 2 d
   <div class="card">
     <h3>Two-week forecast</h3>
     <p class="summary-value"><Value data={bookings} column=likely_low fmt="#,##0"/> to <Value data={bookings} column=likely_high fmt="#,##0"/> bookings</p>
-    <p>The range reflects typical forecast error. <Value data={bookings} column=already_booked fmt="#,##0"/> bookings were already in the calendar.</p>
+    <p><Value data={bookings} column=already_booked fmt="#,##0"/> already in the calendar.</p>
   </div>
   <div class="card">
-    <h3>Staffing plan</h3>
-    <p class="summary-value"><Value data={staffing} column=suggested_staff_hours fmt="#,##0"/> staff hours</p>
-    <p>Keep <strong><Value data={staffing} column=hours_to_keep_open fmt="#,##0"/> hours</strong> open for new bookings. The plan includes a buffer of <Value data={staffing} column=buffer_hours fmt="#,##0"/> hours.</p>
+    <h3>Staffing buffer</h3>
+    <p class="summary-value"><Value data={staffing} column=buffer_hours fmt="#,##0"/> hours</p>
+    <p>Typical error in the next-week hours forecast.</p>
   </div>
 </div>
+
+<details class="metric-guide">
+  <summary>Forecast and staffing calculations</summary>
+  <dl>
+    <div><dt>Two-week bookings</dt><dd>Extra Trees uses calendar history, bookings already visible and past regional weather. The range is the forecast ± <Value data={bookings} column=typical_error fmt="#,##0.0"/> bookings of typical historical error.</dd></div>
+    <div><dt>Next-week hours</dt><dd>Ridge regression forecasts the combined duration of next week's appointments. Check the team calendar for specific slots.</dd></div>
+    <div><dt>Staff hours to plan</dt><dd><Value data={staffing} column=expected_hours fmt="#,##0.0"/> forecast hours + <Value data={staffing} column=buffer_hours fmt="#,##0.0"/> hours of historical error = <Value data={staffing} column=suggested_staff_hours fmt="#,##0.0"/> hours. Headline cards round to whole hours.</dd></div>
+    <div><dt>Hours to keep open</dt><dd><Value data={staffing} column=expected_hours fmt="#,##0.0"/> forecast hours − <Value data={staffing} column=already_booked_hours fmt="#,##0.0"/> booked hours = <Value data={staffing} column=hours_to_keep_open fmt="#,##0.0"/> hours, with a minimum of zero.</dd></div>
+  </dl>
+</details>
 
 <div class="card filters">
 <Dropdown name=bk_team data={teams} value=team title="Team" multiple=true selectAllByDefault=true/>
@@ -78,6 +88,8 @@ select team, sum(bookings) as bookings from ${team_view} group by 1 order by 2 d
   <ButtonGroupItem valueLabel="26 weeks" value=26/>
 </ButtonGroup>
 </div>
+
+<p class="note">Filters apply to the team charts only.</p>
 
 <div class="row2">
   <div class="card">

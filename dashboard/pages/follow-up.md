@@ -34,7 +34,6 @@ select * from ${months_all} where month between '${inputs.fu_period.start}' and 
 
 <div class="hero">
   <h1>Customers needing closer attention</h1>
-  <p>Estimated return risk within 30 days</p>
 
 </div>
 
@@ -42,12 +41,21 @@ select * from ${months_all} where month between '${inputs.fu_period.start}' and 
 
 
 <div class="kpis">
-  <BigValue data={headline} value=customers_to_call title="Customers needing closer attention"/>
-  <BigValue data={headline} value=expected_returns_open title="Expected return visits" fmt="#,##0"/>
-  <BigValue data={headline} value=top_chance title="Highest chance" fmt=pct0/>
+  <BigValue data={headline} value=customers_to_call title="Services in the first call group"/>
+  <BigValue data={headline} value=expected_returns_open title="Estimated returns across recent services" fmt="#,##0.0"/>
+  <BigValue data={headline} value=top_chance title="Highest service estimate" fmt=pct0/>
   <BigValue data={headline} value=services_open title="Recent services tracked"/>
 </div>
 
+<details class="metric-guide">
+  <summary>Return risk and call order</summary>
+  <dl>
+    <div><dt>Service estimate</dt><dd>Logistic regression estimates a recorded return within 30 days for the same sale, using programme stage, premise, pest, price and service history.</dd></div>
+    <div><dt>Estimated total and highest score</dt><dd>Add the probabilities for the total. For example, 20% + 30% gives 0.5 expected returns. The highest score is the largest individual estimate.</dd></div>
+    <div><dt>First call group</dt><dd>Up to 10 services through day 20, highest risk first. See the staff portal for current eligibility, contact history and individual calculations.</dd></div>
+    <div><dt>Chart filters</dt><dd>Risk bands group recent estimates. Recorded returns count Calendar events in completed months. Each chart filters separately.</dd></div>
+  </dl>
+</details>
 
 <div class="report-follow-up-charts">
   <div class="card">

@@ -102,6 +102,15 @@ from ${difficulty}
   <BigValue data={kpi} value=hardest title="Highest return share (100+ visits)"/>
 </div>
 
+<details class="metric-guide">
+  <summary>Return-visit counts and shares</summary>
+  <dl>
+    <div><dt>Recorded returns</dt><dd>Calendar signals include warranty labels, visits after a programme sequence and owner-confirmed claims.</dd></div>
+    <div><dt>Return-visit share</dt><dd>Recorded returns ÷ service visits. Headline totals use pest groups with 30+ visits. The highest-share card requires 100+.</dd></div>
+    <div><dt>Filters and weather</dt><dd>Period filters monthly charts. Pest type filters package charts. Historical rainfall is matched to visits for context.</dd></div>
+  </dl>
+</details>
+
 <div class="row2 report-warranty-matrix">
   <div class="card">
     <h3>Recorded returns by pest</h3>
