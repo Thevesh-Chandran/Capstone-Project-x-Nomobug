@@ -35,7 +35,7 @@ The 1 December review compared all 2,994 reviewed appointments with their origin
 
 The current historical return-ranking assessment does not replace the original frozen 30-day experiment. AUC is ranking discrimination, not classification accuracy. A top-20% comparison is an evaluation benchmark, not a staffing restriction. Follow-up of every customer remains valid.
 
-The 30 November reruns completed their source and eligibility audits. All four cohorts had incomplete coverage. The exploratory recovery analysis matched 97 services and three warranty signals. The challenger achieved ROC AUC 0.798 and ranked two signals in its top 20. All three models missed all three signals at their preset thresholds. The four evaluation schedules are paused. See [the closeout record](CP2_NOVEMBER30_FINISH.md).
+The 30 November reruns completed their source and eligibility audits. All four cohorts had incomplete coverage. The exploratory recovery analysis matched 97 services and three warranty signals. The challenger achieved ROC AUC 0.798 and ranked two signals in its top 20. All three models missed all three signals at their preset thresholds. The four evaluation schedules and the collection schedule were removed on 8 December after their work finished. See [the closeout record](CP2_NOVEMBER30_FINISH.md).
 
 The 1 December collector revision reports an audited incomplete cohort as an evaluation outcome. Execution errors retain a failure status. The frozen model replay matched 5,695 saved scores within 3.89 × 10⁻¹⁶.
 
@@ -51,7 +51,7 @@ Do not rename referenced release datasets or delete them using an old inventory.
 
 - Reporting job and Evidence dashboard refresh succeeded on schedule. All 16 independent KPI checks passed against published run `20261201220025e72b29`.
 - All 784 Python tests, both portal interaction checks, the dbt parse and the local static dashboard build passed.
-- Signed-in checks opened the eight main portal routes, including the embedded overview dashboard. Model performance, the maps and the overview fit at 390 pixels. The four one-time evaluation schedules remain paused.
+- Signed-in checks opened the eight main portal routes, including the embedded overview dashboard. Model performance, the maps and the overview fit at 390 pixels.
 
 ## Verification — 6 November fixes
 
