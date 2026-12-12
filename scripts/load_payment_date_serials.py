@@ -18,6 +18,11 @@ from google.cloud import bigquery
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
+if __name__ == "__main__" and not __package__:
+    from operational_bronze_core import verify_snapshot_capacity
+else:
+    from scripts.operational_bronze_core import verify_snapshot_capacity
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_TABLE = "payments_edbb6850cf6e869051a3d067090e04c87b6c0167d7e2881de47f26d3706c21e4"
@@ -131,9 +136,8 @@ def main():
         dataset = client.get_dataset(f"{PROJECT}.bronze")
         if dataset.location.lower() != LOCATION or dataset.default_table_expiration_ms is not None:
             raise ValueError("Bronze dataset region/expiry mismatch")
-        existing = [table.table_id for table in client.list_tables(dataset)]
-        if table_name not in existing and sum(name.startswith("payments_date_serials_") for name in existing) >= 64:
-            raise ValueError("64 date sidecars already stored; retention review required")
+        existing = {table.table_id for table in client.list_tables(dataset)}
+        verify_snapshot_capacity(existing, "payments_date_serials", table_name)
         table_id = f"{PROJECT}.bronze.{table_name}"
         schema = [bigquery.SchemaField("source_sheet_row", "INTEGER", mode="REQUIRED")]
         schema += [bigquery.SchemaField(field, "STRING", mode="REQUIRED") for field in

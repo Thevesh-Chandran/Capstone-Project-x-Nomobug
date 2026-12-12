@@ -1,8 +1,18 @@
 """Small loader helpers, isolated so tests do not contact Google."""
 import hashlib
 import json
+import re
 from google.cloud import bigquery
 from google.api_core.exceptions import NotFound
+
+
+SNAPSHOT_LIMIT = 128  # Keep pinned release inputs and stop for a retention review at the limit.
+
+
+def verify_snapshot_capacity(existing, prefix, table_name):
+    family = re.compile(re.escape(prefix) + r"_[0-9a-f]{64}")
+    if table_name not in existing and sum(family.fullmatch(name) is not None for name in existing) >= SNAPSHOT_LIMIT:
+        raise ValueError(f"Snapshot retention review required for {prefix}")
 
 
 def prepare_snapshot(tab, df, header_map, lineage, expected_headers, prefix):

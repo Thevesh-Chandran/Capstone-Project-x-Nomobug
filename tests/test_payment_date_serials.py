@@ -3,10 +3,24 @@ import runpy
 from pathlib import Path
 
 import pytest
+from scripts.operational_bronze_core import SNAPSHOT_LIMIT
 
 
-prepare_rows = runpy.run_path(str(Path(__file__).resolve().parents[1] /
-    'scripts/load_payment_date_serials.py'))['prepare_rows']
+sidecar = runpy.run_path(str(Path(__file__).resolve().parents[1] /
+    'scripts/load_payment_date_serials.py'))
+prepare_rows = sidecar['prepare_rows']
+
+
+def test_sidecar_retention_accepts_a_new_snapshot_after_the_old_cap():
+    verify_capacity = sidecar["verify_snapshot_capacity"]
+    prefix = "payments_date_serials"
+    existing = {f"{prefix}_{n:064x}" for n in range(64)}
+    new = f"{prefix}_{SNAPSHOT_LIMIT:064x}"
+    verify_capacity(existing, prefix, new)
+    existing.update(f"{prefix}_{n:064x}" for n in range(64, SNAPSHOT_LIMIT))
+    with pytest.raises(ValueError, match=prefix):
+        verify_capacity(existing, prefix, new)
+    verify_capacity(existing, prefix, f"{prefix}_{0:064x}")
 
 
 def stored_rows():

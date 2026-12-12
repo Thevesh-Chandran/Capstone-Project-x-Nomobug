@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from scripts import cp2_reporting_release as release
+from scripts.operational_bronze_core import SNAPSHOT_LIMIT
 
 
 def test_snapshot_retention_counts_exact_source_not_payment_sidecars():
@@ -17,7 +18,7 @@ def test_snapshot_retention_counts_exact_source_not_payment_sidecars():
         list_tables=lambda _: [SimpleNamespace(table_id=name) for name in existing])
     item = {"prefix": "payments", "table_name": "payments_" + "f" * 64}
     release.snapshot_preflight(client, [item])
-    existing.extend(f"payments_{n:064x}" for n in range(32, release.SNAPSHOT_LIMIT))
+    existing.extend(f"payments_{n:064x}" for n in range(32, SNAPSHOT_LIMIT))
     with pytest.raises(ValueError, match="Snapshot retention review required for payments"):
         release.snapshot_preflight(client, [item])
     release.snapshot_preflight(client, [{"prefix": "payments", "table_name": existing[0]}])
