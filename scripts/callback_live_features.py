@@ -312,7 +312,7 @@ def build_stages(old, calendar_snapshot, sheet_snapshots, *, now, weather_record
     from scripts.cp2_collection_policy import load, sql_capture
     collection_protocol = load(b.ROOT)
     delta, replaced, invalid_geo, invalid_review, summary = calendar_delta(old, calendar_snapshot)
-    params = {'delta': delta, 'replaced': replaced, 'invalid_geocodes': invalid_geo,
+    params = {'replaced': replaced, 'invalid_geocodes': invalid_geo,
               'invalid_reviews': invalid_review, 'as_of': now,
               'snapshot_at': aware(calendar_snapshot['metadata']['extracted_at']),
               'appointment_reviews': load_policy()}
@@ -329,20 +329,26 @@ def build_stages(old, calendar_snapshot, sheet_snapshots, *, now, weather_record
         available = availability('SAFE_CAST(start_raw AS TIMESTAMP)', 'SAFE_CAST(end_raw AS TIMESTAMP)')
         delta_available = availability("SAFE_CAST(JSON_VALUE(item,'$.start_raw') AS TIMESTAMP)",
             "SAFE_CAST(JSON_VALUE(item,'$.end_raw') AS TIMESTAMP)")
-    raw = (f'CREATE TEMP TABLE live_calendar_raw AS SELECT {",".join(FIELDS)} '
+    baseline_sql = (f'CREATE TEMP TABLE live_calendar_raw AS SELECT {",".join(FIELDS)} '
            f'FROM `{b.PROJECT}.bronze.{replay.OLD_TABLE}` '
            'WHERE calendar_event_row NOT IN UNNEST(@replaced) '
            f'AND {available} '
            'AND (SAFE_CAST(created_raw AS TIMESTAMP) IS NULL '
-           'OR SAFE_CAST(created_raw AS TIMESTAMP) <= @as_of) UNION ALL SELECT '
-           + _projection(FIELDS, ('calendar_event_row',), ('is_all_day',))
-           + ' FROM UNNEST(JSON_QUERY_ARRAY(@delta)) AS item '
-           f"WHERE {delta_available} "
-           "AND (SAFE_CAST(JSON_VALUE(item,'$.created_raw') AS TIMESTAMP) IS NULL "
-           "OR SAFE_CAST(JSON_VALUE(item,'$.created_raw') AS TIMESTAMP) <= @as_of)")
+           'OR SAFE_CAST(created_raw AS TIMESTAMP) <= @as_of)')
     # Future scheduled appointments are excluded even from matching, so neither
     # matched-sale selection nor duplicate-session counts can see future dates.
-    stages.append(('calendar_raw', raw))
+    projection = _projection(FIELDS, ('calendar_event_row',), ('is_all_day',))
+    for index, chunk in enumerate(source_chunks(delta)):
+        parameter = f'delta_{index:03d}' if index else 'delta'
+        params[parameter] = chunk
+        delta_sql = (f'SELECT {projection} FROM UNNEST(JSON_QUERY_ARRAY(@{parameter})) AS item '
+            f'WHERE {delta_available} '
+            "AND (SAFE_CAST(JSON_VALUE(item,'$.created_raw') AS TIMESTAMP) IS NULL "
+            "OR SAFE_CAST(JSON_VALUE(item,'$.created_raw') AS TIMESTAMP) <= @as_of)")
+        if index:
+            stages.append((f'calendar_raw_{index:03d}', 'INSERT INTO live_calendar_raw ' + delta_sql))
+        else:
+            stages.append(('calendar_raw', baseline_sql + ' UNION ALL ' + delta_sql))
     stages.append(('calendar_observed', '''CREATE TEMP TABLE live_calendar_observed AS
 SELECT e.* FROM live_calendar_raw e WHERE NOT EXISTS (
     SELECT 1 FROM UNNEST(JSON_QUERY_ARRAY(@appointment_reviews)) p

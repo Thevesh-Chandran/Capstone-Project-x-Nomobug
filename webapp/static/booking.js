@@ -37,7 +37,9 @@ function attachBookingTools(root) {
     if (bookingView === 'google') renderGoogleCalendar(googleRoot);
     buttons.forEach(([key, b]) => b.setAttribute('aria-pressed', String(key === bookingView)));
   }
-  root.append(tabs, googleRoot, demand);
+  const toolbar = el('div', undefined, 'booking-toolbar');
+  toolbar.append(tabs, children[0]);
+  root.append(toolbar, googleRoot, demand);
   sync();
 }
 // Plain explanation at the top of the page: what it does and what it does not do.
@@ -72,7 +74,7 @@ function renderGoogleCalendar(root) {
   const url = typeof state !== 'undefined' && state ? state.google_calendar_url : null;
   const head = el('div', undefined, 'google-calendar-head');
   head.append(
-    el('p', 'Create or change bookings in Google Calendar.', 'desk-muted'),
+    el('p', 'Recorded appointments from Google Calendar. Make booking changes there.', 'desk-muted'),
   );
   const open = el('a', 'Open Google Calendar', 'secondary');
   open.href = 'https://calendar.google.com/calendar/r/week';

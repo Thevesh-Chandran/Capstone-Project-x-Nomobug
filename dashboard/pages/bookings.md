@@ -3,6 +3,16 @@ title: Bookings & staffing
 sidebar_position: 3
 ---
 
+```sql forecast_dates
+select
+  max(case when forecast_id = 'booking_entries_h2' then
+    'Bookings ' || strftime(period_start, '%-d %b') || ' – ' || strftime(period_end - interval 1 day, '%-d %b %Y') end) as booking_dates,
+  max(case when forecast_id = 'booked_hours_h1' then
+    case when period_end <= current_date then 'Past staffing plan ' else 'Staffing ' end ||
+    strftime(period_start, '%-d %b') || ' – ' || strftime(period_end - interval 1 day, '%-d %b %Y') end) as staff_dates
+from nomobug.forecast
+```
+
 ```sql bookings
 select * from nomobug.forecast where forecast_id = 'booking_entries_h2'
 ```
@@ -12,11 +22,11 @@ select * from nomobug.forecast where forecast_id = 'booked_hours_h1'
 ```
 
 ```sql staffing
-select * from nomobug.staffing
+select * replace (week_end - interval 1 day as week_end) from nomobug.staffing
 ```
 
 ```sql forecast
-select * from nomobug.forecast
+select * replace (period_end - interval 1 day as period_end) from nomobug.forecast
 ```
 
 ```sql team_weekly
@@ -42,13 +52,14 @@ select team, sum(bookings) as bookings from ${team_view} group by 1 order by 2 d
 
 <div class="hero">
   <h1>Bookings & staffing</h1>
+  <div class="forecast-dates"><span class="chip"><Value data={forecast_dates} column=booking_dates/></span> <span class="chip"><Value data={forecast_dates} column=staff_dates/></span></div>
 </div>
 
 <div class="kpis">
-  <BigValue data={bookings} value=prediction title="Bookings, next 2 weeks" fmt="#,##0"/>
-  <BigValue data={hours} value=prediction title="Appointment hours, next week" fmt="#,##0"/>
-  <BigValue data={staffing} value=suggested_staff_hours title="Staff hours to plan" fmt="#,##0"/>
-  <BigValue data={staffing} value=hours_to_keep_open title="Hours to keep open" fmt="#,##0"/>
+  <BigValue data={bookings} value=prediction title="Two-week booking forecast" fmt="#,##0"/>
+  <BigValue data={hours} value=prediction title="Weekly appointment hours" fmt="#,##0"/>
+  <BigValue data={staffing} value=suggested_staff_hours title="Planned staff hours" fmt="#,##0"/>
+  <BigValue data={staffing} value=hours_to_keep_open title="Hours held open" fmt="#,##0"/>
 </div>
 
 <div class="booking-summary">
@@ -74,9 +85,9 @@ select team, sum(bookings) as bookings from ${team_view} group by 1 order by 2 d
   <summary>Forecast and staffing calculations</summary>
   <dl>
     <div><dt>Two-week bookings</dt><dd>Extra Trees uses calendar history, bookings already visible and past regional weather. The range is the forecast ± <Value data={bookings} column=typical_error fmt="#,##0.0"/> bookings of typical historical error.</dd></div>
-    <div><dt>Next-week hours</dt><dd>Ridge regression forecasts the combined duration of next week's appointments. Check the team calendar for specific slots.</dd></div>
-    <div><dt>Staff hours to plan</dt><dd><Value data={staffing} column=expected_hours fmt="#,##0.0"/> forecast hours + <Value data={staffing} column=buffer_hours fmt="#,##0.0"/> hours of historical error = <Value data={staffing} column=suggested_staff_hours fmt="#,##0.0"/> hours. Headline cards round to whole hours.</dd></div>
-    <div><dt>Hours to keep open</dt><dd><Value data={staffing} column=expected_hours fmt="#,##0.0"/> forecast hours − <Value data={staffing} column=already_booked_hours fmt="#,##0.0"/> booked hours = <Value data={staffing} column=hours_to_keep_open fmt="#,##0.0"/> hours, with a minimum of zero.</dd></div>
+    <div><dt>Weekly hours</dt><dd>Ridge regression forecasts the combined duration of appointments in the staffing window. Check the team calendar for specific slots.</dd></div>
+    <div><dt>Planned staff hours</dt><dd><Value data={staffing} column=expected_hours fmt="#,##0.0"/> forecast hours + <Value data={staffing} column=buffer_hours fmt="#,##0.0"/> hours of historical error = <Value data={staffing} column=suggested_staff_hours fmt="#,##0.0"/> hours. Headline cards round to whole hours.</dd></div>
+    <div><dt>Hours held open</dt><dd><Value data={staffing} column=expected_hours fmt="#,##0.0"/> forecast hours − <Value data={staffing} column=already_booked_hours fmt="#,##0.0"/> booked hours = <Value data={staffing} column=hours_to_keep_open fmt="#,##0.0"/> hours, with a minimum of zero.</dd></div>
   </dl>
 </details>
 
@@ -113,6 +124,6 @@ select team, sum(bookings) as bookings from ${team_view} group by 1 order by 2 d
     <Column id=prediction title="Expected" fmt="#,##0.0"/>
     <Column id=likely_low title="Low" fmt="#,##0"/>
     <Column id=likely_high title="High" fmt="#,##0"/>
-    <Column id=already_booked title="Booked so far" fmt="#,##0"/>
+    <Column id=already_booked title="Booked at forecast" fmt="#,##0"/>
   </DataTable>
 </div>

@@ -89,6 +89,7 @@
 	:global(.hero) { padding: 4px 0 4px; margin: 0 0 22px; }
 	:global(.hero h1) { font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 650; letter-spacing: -0.022em; line-height: 1.05; margin: 0 0 8px; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
 	:global(.hero p) { margin: 0; color: var(--color-muted); max-width: 62ch; line-height: 1.55; font-size: 1rem; }
+	:global(.forecast-dates) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 	:global(.hero .chip) {
 		display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px;
 		background: var(--color-card); border: 1px solid var(--color-rule); color: var(--color-ink-2); font-size: 0.8rem; font-weight: 500;

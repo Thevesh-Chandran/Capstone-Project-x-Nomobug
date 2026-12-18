@@ -126,7 +126,6 @@ Processing and model code,scripts/operational_bronze_core.py,"Small loader helpe
 Processing and model code,scripts/operational_source_contracts.py,"Observed positional headers; whitespace is cosmetic, positions are not."
 Processing and model code,scripts/organize_project.py,Remove regenerable caches and produce a path-preserving project inventory.
 Processing and model code,scripts/package_additional_research_candidates.py,Package reproducible research candidates; does not activate or deploy them.
-Processing and model code,scripts/package_current_submission.py,"Curated handover only: no credentials, raw sources or customer-linked exports."
 Processing and model code,scripts/pilot_geoapify_calendar.py,Plan or run private Geoapify geocoding for historical Calendar visit addresses.
 Processing and model code,scripts/planning_engine.py,Selected planning engine. Formulas ported from corrected research v2.
 Processing and model code,scripts/prepare_portal_areas.py,Prepare aggregate district evaluation from saved historical predictions.

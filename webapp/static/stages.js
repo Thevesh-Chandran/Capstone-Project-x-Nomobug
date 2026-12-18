@@ -470,7 +470,7 @@
           sub: `${c.sale_id}, service ${c.service}, serviced ${day(c.serviced)}${c.why.length ? ', ' + c.why.join(', ') : ''}`,
           value: pct(c.chance) + ' chance',
           href: '#customers',
-          mark: ring(Math.min(1, c.chance / 0.4), pct(c.chance), { size: 38, stroke: 4 }),
+          mark: ring(c.chance, pct(c.chance), { size: 38, stroke: 4 }),
           chip: [due <= 0 ? 'Call today' : 'Call ' + weekday(c.call_on), due <= 0 ? 'dark' : ''],
         };
       }),
@@ -515,8 +515,9 @@
             'chip ' + (due <= 0 ? 'dark' : ''),
           ),
         );
-      top.append(av, main, ring(Math.min(1, c.chance / 0.4), pct(c.chance), { size: 38, stroke: 4 }), side);
+      top.append(av, main, side);
       li.append(top);
+      if (c.calculation) li.append(riskCalculation(c.calculation, c.chance, 'View calculation'));
       if (!p.log_available) {
         ul.append(li);
         return;
@@ -1035,20 +1036,90 @@
     ['final_residential', 'Final service of a residential programme'],
     ['residential', 'Residential customer'],
     ['three_service_programme', '3-service programme'],
-    ['property_claims_90d', 'Each return at this address in the last 90 days'],
-    ['programme_past_claims', 'Each earlier return in the same programme'],
+    ['property_claims_90d', 'Earlier returns at this address in the last 90 days (up to three)'],
+    ['property_past_claims', 'Each earlier return at this address (up to four)'],
+    ['programme_past_claims', 'Earlier returns in the same programme (up to three)'],
     ['final_service', 'Final service of any programme'],
     ['cockroach_only', 'Cockroach-only treatment'],
-    ['log_sale_rm', 'Higher package price (per step up)'],
+    ['log_sale_rm', 'Package price on the model scale (ln(1 + RM))'],
     ['includes_rodent', 'Programme includes rodents'],
-    ['gap_missing', 'No earlier service recorded'],
+    ['gap_missing', 'Time since the previous service is missing'],
+    ['gap_days_capped', 'Days since the previous service (up to 120)'],
     ['first_service', 'First service of a programme'],
   ];
+  const factorName = new Map(FACTORS);
+  const scoreNumber = v => Number(v).toFixed(4);
+  const scoreChange = v => (v >= 0 ? '+' : '−') + scoreNumber(Math.abs(v));
+
+  function metricNotes(entries) {
+    const grid = mk('dl', undefined, 'metric-notes');
+    entries.forEach(([name, meaning]) => {
+      const item = mk('div');
+      item.append(mk('dt', name), mk('dd', meaning));
+      grid.append(item);
+    });
+    return grid;
+  }
+
+  function metricDisclosure(heading, entries) {
+    const details = mk('details', undefined, 'compact-note');
+    details.append(mk('summary', heading), metricNotes(entries));
+    return details;
+  }
+
+  function riskCalculation(calc, displayed, heading, explanation) {
+    const details = mk('details', undefined, 'score-calculation');
+    const summary = mk('summary');
+    summary.append(mk('span', heading));
+    if (explanation) summary.append(mk('strong', pct(displayed)));
+    details.append(summary);
+    const body = mk('div', undefined, 'score-calculation-body');
+    if (explanation) body.append(explanation);
+    body.append(
+      metricNotes([
+        ['Starting score', scoreNumber(calc.intercept) + ' · learned intercept'],
+        ['Adjusted score', scoreNumber(calc.log_odds) + ' · intercept + 13 contributions'],
+        ['Displayed estimate', pct(calc.probability, 4) + ' → ' + pct(displayed)],
+      ]),
+      mk('p', 'Contribution = weight × (value − training average) ÷ standard deviation.'),
+      mk('p', 'Probability = 1 ÷ (1 + exp(−adjusted score)). Yes/no inputs use 1 or 0. The table shows caps and rounded values.'),
+    );
+    details.append(body);
+    details.addEventListener('toggle', () => {
+      if (!details.open || body.querySelector('table')) return;
+      body.append(performanceTable(
+        ['Model input', 'Service value', 'Training average', 'Std. deviation', 'Weight', 'Contribution'],
+        calc.inputs.map(i => [
+          factorName.get(i.feature) || i.feature.replaceAll('_', ' '),
+          scoreNumber(i.value), scoreNumber(i.mean), scoreNumber(i.scale), scoreNumber(i.weight),
+          scoreChange(i.contribution),
+        ]),
+        'Return-risk calculation by input',
+      ));
+    });
+    return details;
+  }
+
+  function workedRiskExample(risk, showCallRules = false) {
+    const calc = risk.worked_example;
+    if (!calc) return null;
+    const explanation = mk('div');
+    if (showCallRules) {
+      explanation.append(metricNotes([
+        ['Inputs', 'Sales and Calendar supply programme stage, premise, pest, package price and service history.'],
+        ['Call order', 'Highest score first. Check-ins are suggested from day 10. Services stay eligible through day 20 and logged contacts update the list.'],
+      ]));
+    }
+    explanation.append(mk('p', 'Example: final visit of a three-service home cockroach programme, RM700. The previous visit was 30 days ago. One earlier return was at this address in the same programme, with none in the last 90 days.'));
+    return riskCalculation(calc, Number(calc.probability.toFixed(4)), 'How risk is calculated · worked example', explanation);
+  }
+
   function renderReturns(root) {
     root.replaceChildren();
-    const pl = block("Service call list", {
-      note: 'All eligible services are shown by default. Use the score as context while staff continue their normal customer follow-up.',
-    });
+    const pl = block('Service call list');
+    pl.append(mk('p', 'Estimated chance of a corrective visit within 30 days for the same sale. Highest first.', 'metric-caption'));
+    const example = workedRiskExample(data.return_risk || {}, true);
+    if (example) pl.append(example);
     const ctl = mk('div', undefined, 'plan-ctl');
     const lab = mk('label', undefined, 'plan-calls');
     lab.append(mk('span', 'Show services'));
@@ -1130,22 +1201,23 @@
     const rule = cmp['Rule: final residential service'];
     const rnd = cmp['Random order'];
     const b1 = block('How many returns each approach finds', {
-      note: `Tested on ${nf.format(E.services)} services from ${E.period} (${E.returns} recorded returns). This assesses ranking, not a requirement to contact only some clients. Read across: if staff check this share of services, this share of returns is caught.`,
+      note: `Historical test on ${nf.format(E.services)} services from ${E.period} (${E.returns} recorded returns). For each share of services reviewed, the chart shows the share of recorded returns found.`,
     });
-    b1.append(
-      legend([
-        ['Return-risk score', C.blue],
-        ['Rule: final residential service', C.amber, true],
-        ['Random order', C.grey],
-      ]),
-    );
+    const curve = E.capture_curve;
+    const methods = [
+      ['Return-risk score (chosen)', 'Return-risk score', C.blue, false],
+      ['Complex model (random forest, all inputs)', 'Random Forest', C.teal, false],
+      ['Rule: final residential service', 'Final residential service rule', C.amber, true],
+      ['Random order', 'Random order', C.grey, true],
+    ].filter(([key]) => Array.isArray(curve?.[key]));
+    b1.append(legend(methods.map(([, label, color, dashed]) => [label, color, dashed])));
     const h1 = mk('div', undefined, 'chart-host');
     b1.append(h1);
     root.append(b1);
     const two = mk('div', undefined, 'cols');
     root.append(two);
     const b2 = block('What raises or lowers the risk', {
-      note: 'How much each factor multiplies the odds of a return, other things equal',
+      note: 'All 13 inputs. Each multiplier changes the odds if the other inputs stay fixed. Doubling the odds turns a 10% probability into about 18%.',
     });
     const fl = mk('ul', undefined, 'factors');
     const u = R.per_unit_log_odds || {};
@@ -1154,7 +1226,8 @@
       .sort((a, b) => b[1] - a[1])
       .forEach(([l, x]) => {
         const li = mk('li', undefined, x >= 1 ? 'up' : 'down');
-        li.append(mk('span', l), mk('b', (x >= 1 ? '×' : '×') + x.toFixed(1)));
+        const digits = x !== 1 && Math.abs(x - 1) < 0.05 ? 2 : 1;
+        li.append(mk('span', l), mk('b', '×' + x.toFixed(digits)));
         fl.append(li);
       });
     b2.append(fl);
@@ -1162,7 +1235,7 @@
     const exp = E.monthly.reduce((a, r) => a + r.expected, 0),
       act = E.monthly.reduce((a, r) => a + r.actual, 0);
     const b4 = block('Expected and actual returns by month of service', {
-      note: `The score expected ${nf.format(exp)} returns and ${nf.format(act)} were recorded, so it runs about ${pct(1 - exp / act)} low. Future calibration and any operational benefit still need verification.`,
+      note: `Adding up the probabilities gives ${nf.format(exp)} expected returns. Calendar recorded ${nf.format(act)} returns in the same test. The monthly comparison helps show how closely the estimates matched the observed totals.`,
     });
     b4.append(
       legend([
@@ -1187,7 +1260,7 @@
       ],
       [
         'Choices',
-        `Inputs and settings were chosen on November 2025 to March 2026 only. The final model was frozen before the test months were scored, with 30-day gaps and no sale appearing in two partitions.`,
+        'The logistic regression configuration with the highest validation average precision was selected on November 2025 to March 2026. The final model was frozen before the test months were scored, with 30-day gaps and no sale appearing in two partitions.',
       ],
       [
         'Compared with',
@@ -1201,30 +1274,11 @@
     d.append(dl);
     root.append(d);
     later(() => {
-      const cc = E.capture_curve;
-      const lab = cc.review_share_pct.map(v => v + '%');
-      lineChart(h1, {
-        labels: lab,
-        series: [
-          {
-            label: 'Return-risk score',
-            values: cc['Return-risk score (chosen)'].map(v => v * 100),
-            color: C.blue,
-            area: true,
-          },
-          {
-            label: 'Rule',
-            values: cc['Rule: final residential service'].map(v => v * 100),
-            color: C.amber,
-            dashed: true,
-          },
-          {
-            label: 'Random order',
-            values: cc['Random order'].map(v => v * 100),
-            color: C.grey,
-            dashed: true,
-          },
-        ],
+      if (methods.length) lineChart(h1, {
+        labels: curve.review_share_pct.map(v => v + '%'),
+        series: methods.map(([key, label, color, dashed], i) => ({
+          label, color, dashed, area: i === 0, values: curve[key].map(v => v * 100),
+        })),
         format: v => Math.round(v) + '%',
         tipTitle: l => 'Checking ' + l + ' of services',
         height: 260,
@@ -1265,7 +1319,8 @@
   }
   function performancePanel(label, description) {
     const details = mk('details', undefined, 'model-evidence performance-panel');
-    details.append(mk('summary', label), mk('p', description));
+    details.append(mk('summary', label));
+    if (description) details.append(mk('p', description));
     return details;
   }
 
@@ -1299,18 +1354,42 @@
   }
 
   function returnPerformance(evaluation) {
-    const panel = performancePanel('Historical ranking comparison', 'ROC AUC compares ranking quality on the same services.');
+    const panel = performancePanel('Historical ranking comparison');
     if (evaluation?.compare) {
-      const methods = Object.entries(evaluation.compare).filter(([, result]) => Number.isFinite(result.auc));
-      panel.append(mk('p', nf.format(evaluation.services) + ' services · ' + nf.format(evaluation.returns) + ' recorded returns'));
-      panel.append(compareBars(methods.map(([name, result], index) => [
-        name, result.auc, [C.blue, C.amber, C.grey][index % 3], result.auc.toFixed(2),
+      const selected = evaluation.compare['Return-risk score (chosen)'];
+      const methods = [
+        ['Return-risk score (chosen)', 'Logistic regression', C.blue],
+        ['Complex model (random forest, all inputs)', 'Random Forest', C.teal],
+        ['Rule: final residential service', 'Final home visit rule', C.amber],
+        ['Random order', 'Random order', C.grey],
+      ].map(([key, label, color]) => [label, evaluation.compare[key], color])
+        .filter(([, result]) => Number.isFinite(result?.auc));
+      panel.append(mk('p', nf.format(evaluation.services) + ' test services · ' + nf.format(evaluation.returns) + ' recorded returns'));
+      if (selected) {
+        const summary = metricNotes([
+          ['ROC AUC', selected.auc.toFixed(2)],
+          ['Average precision', Number.isFinite(selected.ap) ? selected.ap.toFixed(3) : '—'],
+          ['Returns in top fifth', pct(selected.capture_20)],
+        ]);
+        summary.className = 'ranking-summary';
+        panel.append(summary);
+      }
+      panel.append(mk('h3', 'ROC AUC by approach'));
+      panel.append(compareBars(methods.map(([name, result, color]) => [
+        name, result.auc, color, result.auc.toFixed(2),
       ]), 1));
-      panel.append(performanceTable(['Method', 'ROC AUC', 'Average precision', 'Returns in top 20%'],
+      const table = mk('details', undefined, 'compact-note');
+      table.append(mk('summary', 'View comparison table'), performanceTable(['Method', 'ROC AUC', 'Average precision', 'Returns in top 20%'],
         methods.map(([name, result]) => [
           name, result.auc.toFixed(2), Number.isFinite(result.ap) ? result.ap.toFixed(3) : '—',
           Number.isFinite(result.capture_20) ? pct(result.capture_20) : '—',
         ])));
+      panel.append(table);
+      panel.append(metricDisclosure('What the metrics mean', [
+        ['ROC AUC', 'How often a randomly selected return scores above a non-return. 0.5 is random ordering.'],
+        ['Average precision', 'Averages precision across the ranked list, weighted by how many additional returns each step finds. Higher is better.'],
+        ['Returns in top 20%', 'Recorded returns in the highest-ranked fifth ÷ all recorded returns in the test.'],
+      ]));
     }
     return panel;
   }
@@ -1322,6 +1401,10 @@
     panel.append(performanceTable(['Method', 'Mean absolute error'], [
       ['Selected forecast', Number(forecast.mae).toFixed(2) + ' ' + unit],
       ['Simple average', Number(forecast.baseline_mae).toFixed(2) + ' ' + unit],
+    ]));
+    panel.append(metricDisclosure('How the forecast was selected', [
+      ['Selection', 'Lowest mean absolute error on earlier forecast dates for this target and window.'],
+      ['Mean absolute error', 'Average of |forecast − actual|. For example, 145 forecast hours and 150 recorded hours contribute 5 hours of error.'],
     ]));
     return panel;
   }
@@ -1340,6 +1423,10 @@
       ['Precision / recall / F1', '40% / 40% / 40%'],
       ['True / false positives', '2 / 3'], ['True / false negatives', '92 / 3'],
     ], 'Historical ExtraTrees holdout results'));
+    panel.append(metricDisclosure('What the metrics mean', [
+      ['Accuracy', 'Correct classifications ÷ all services. With only five returns, always predicting no return was correct 95 times out of 100.'],
+      ['Precision, recall and F1', 'Precision is correct alerts ÷ all alerts. Recall is correct alerts ÷ all returns. F1 is twice the product of precision and recall, divided by their sum.'],
+    ]));
     panel.append(
       mk('h3', 'October recovery cohort'),
       mk('p', 'The full evaluation did not pass prediction coverage checks. Of 119 eligible services in the refreshed records, 97 had saved predictions and matched 30-day outcomes. Three had a recorded warranty signal.', 'block-note'),
@@ -1383,7 +1470,15 @@
       if (id === 'ranking' && R.evaluation) {
         panel = returnPerformance(R.evaluation);
         card.append(panel);
-        renderRankingDetails(evidence, R);
+        const example = workedRiskExample(R);
+        if (example) card.append(example);
+        const more = mk('details', undefined, 'compact-note');
+        const results = mk('div', undefined, 'model-evidence-detail');
+        more.append(mk('summary', 'More evidence · ranking chart, inputs and test design'), results);
+        more.addEventListener('toggle', () => {
+          if (more.open && !results.hasChildNodes()) renderRankingDetails(results, R);
+        });
+        card.append(more);
       } else if (id === 'frozen') {
         panel = originalModelPerformance();
         card.append(panel);

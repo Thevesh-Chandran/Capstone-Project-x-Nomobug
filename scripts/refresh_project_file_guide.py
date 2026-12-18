@@ -44,7 +44,6 @@ AREAS = {
     "docs": "Report documents",
     "outputs": "Results and evidence",
     "data": "Private data",
-    "archive": "Retired material",
     "project_guide": "File guides",
     "templates": "Templates",
     ".github": "Automation",

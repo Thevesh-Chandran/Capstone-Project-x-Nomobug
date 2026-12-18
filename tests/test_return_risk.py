@@ -60,6 +60,11 @@ def test_plan_ranks_open_windows_and_respects_capacity():
     assert out['check_ins'][0]['call_on'] == '2026-11-04'
     assert 'recent return at this address' in out['check_ins'][0]['why']
     assert out['expected_returns_reached'] <= out['expected_returns_open']
+    calc = out['check_ins'][0]['calculation']
+    assert len(calc['inputs']) == 13
+    assert calc['log_odds'] == pytest.approx(calc['intercept'] + sum(i['contribution'] for i in calc['inputs']))
+    assert calc['probability'] == pytest.approx(1 / (1 + math.exp(-calc['log_odds'])))
+    assert round(calc['probability'], 4) == out['check_ins'][0]['chance']
 
 
 def test_validate_refuses_outcome_columns():

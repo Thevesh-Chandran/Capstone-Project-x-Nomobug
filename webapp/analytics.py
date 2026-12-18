@@ -497,11 +497,19 @@ RETURN_RISK_FILE = Path(__file__).parent / 'models' / 'return_risk_v1.json'
 
 def return_risk_evidence(desc):
     """Frozen evidence for the return-visit risk score plus the size of the problem it addresses."""
+    from webapp.return_risk import score_details
+
     try:
         ev = json.loads(RETURN_RISK_FILE.read_text(encoding='utf-8'))
     except (FileNotFoundError, ValueError):
         return {'status': 'unavailable'}
     k = desc.get('kpis', {})
+    ev['worked_example'] = score_details({
+        'service_number': 3, 'package_sessions_recorded': 3, 'premise_type': 'RESIDENTIAL',
+        'pest_category': 'Lipas', 'sale_total_rm': 700, 'days_since_previous_service': 30,
+        'prior_property_warranty_claims': 1, 'prior_package_warranty_claims': 1,
+        'prior_property_claims_90d': 0,
+    }, ev['model'])
     appts, rate = k.get('appointments_12m'), k.get('warranty_rate_12m')
     ev['problem'] = {'appointments_12m': appts, 'return_share_12m': rate,
                      'return_visits_per_month': round(appts * rate / 12, 1) if appts and rate is not None else None}

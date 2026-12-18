@@ -466,6 +466,7 @@ function renderPlanDecision(
   const f = r.current_forecasts.find(v => v.id === 'booked_hours_h1');
   const cap = capacity == null || capacity === '' ? null : Number(capacity),
     extra = Number(buffer || 0);
+  let gap;
   let title = r.plan_summary.title,
     action = r.plan_summary.action,
     status = r.plan_summary.status;
@@ -478,7 +479,7 @@ function renderPlanDecision(
     extra >= 0 &&
     extra <= 500;
   if (f && !r.source_stale && valid) {
-    const gap = Number(f.prediction) + extra - cap;
+    gap = Number(f.prediction) + extra - cap;
     status = gap > 0 ? 'shortfall' : 'within_plan';
     title =
       gap > 0
@@ -530,6 +531,12 @@ function renderPlanDecision(
         deskDecimal(cap),
     );
     target.append(chart);
+    const calculation = el('details', undefined, 'compact-note');
+    calculation.append(
+      el('summary', 'Show the hours calculation'),
+      el('p', `${deskDecimal(f.prediction)} h forecast + ${deskDecimal(extra)} h staff buffer − ${deskDecimal(cap)} h available = ${deskDecimal(Math.abs(gap))} h ${gap > 0 ? 'short' : 'left'}.`, 'metric-caption'),
+    );
+    target.append(calculation);
   }
 }
 function renderWeekPlan(r) {

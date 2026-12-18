@@ -24,13 +24,12 @@
 <section data-view="performance" hidden class="stage-view" id="view-performance"><div class="st-loading"><span></span><span></span><span></span></div></section>
 <section data-view="home" hidden><div hidden><div id="work-queue-counts"></div><div id="work-queue"></div><p id="work-queue-notice"></p></div></section>
 <section data-view="plan" id="week-planner" hidden></section><section data-view="access" hidden><article class="panel access-panel"><p class="side-text access-intro">The owner can manage which Google accounts can sign in.</p><div class="access-layout"><form id="access-form" class="access-form"><label>Google account email<input id="access-email" type="email" required autocomplete="off" placeholder="name@gmail.com"></label><button class="primary" type="submit">Give access</button><p id="access-note" class="side-text" role="status"></p></form><div class="access-directory"><h2>Current access</h2><div id="access-list" class="table-wrap"></div></div></div></article></section><section data-view="report" hidden class="report-view">
-  <aside class="overview-actions"><h2>Daily work</h2>
+  <aside class="overview-actions"><h2>Quick actions</h2>
   <nav class="overview-tools" aria-label="Daily work shortcuts">
     <a href="#follow-up">Service follow-up</a>
     <a href="#reminders">Payment reminders</a>
     <a href="#bookings">Team calendar</a>
     <a href="#staffing">Weekly staffing</a>
-    <a href="#customers">Customer search</a>
   </nav></aside>
   <iframe id="report-frame" class="report-frame" title="Business performance" loading="eager"></iframe>
 </section><section data-view="dashboard" hidden><div class="page-head"><div class="title-row"><h1>Business dashboard</h1><span class="help-wrap"><button type="button" class="help" aria-label="About the dashboard" aria-describedby="dashboard-help" aria-expanded="false">i</button><span class="tooltip" id="dashboard-help" role="tooltip">Descriptive charts live in the business dashboard: sales, services, pests, packages and payment reminders. The website keeps only model and planning charts. The dashboard has its own sign-in and sharing permissions.</span></span></div><a id="dashboard-link" class="primary" target="_blank" rel="noopener">Open the dashboard</a></div><p id="dashboard-note" class="side-text" hidden>The dashboard opens in a new tab. It holds the sales, visits, payments and return-visit charts, with date and area filters.</p><div class="panel embed-panel"><iframe id="dashboard-frame" title="Nomobug Looker Studio dashboard" loading="eager" allowfullscreen></iframe></div></section>

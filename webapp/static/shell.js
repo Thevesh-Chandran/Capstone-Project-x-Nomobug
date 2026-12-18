@@ -148,18 +148,30 @@
     title.focus({ preventScroll: true });
     title.scrollIntoView({ block: 'start' });
   });
-  // Dashboard sections grow with their content so the page scrolls as one.
-  setInterval(() => {
-    document.querySelectorAll('.report-frame').forEach(f => {
+  // Include the report's trailing spacing so only the portal page needs to scroll.
+  document.querySelectorAll('.report-frame').forEach(frame => {
+    let observer;
+    const watch = () => {
+      observer?.disconnect();
       try {
-        const d = f.contentDocument;
-        // Measure the content itself: scrollHeight never shrinks below the frame's own height.
-        const kids = d && d.body ? [...d.body.children].filter(k => k.offsetHeight) : [];
-        const h = kids.length ? Math.ceil(Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) + (d.defaultView.scrollY || 0)) : 0;
-        if (h && f.getClientRects().length && Math.abs(f.offsetHeight - h) > 4) f.style.height = h + 'px';
-      } catch (e) {}
-    });
-  }, 400);
+        const doc = frame.contentDocument;
+        const report = doc?.querySelector('article.markdown')?.closest('main');
+        if (!report) return;
+        const resize = () => {
+          if (!frame.getClientRects().length) return;
+          const bounds = report.getBoundingClientRect();
+          if (!bounds.height) return;
+          const height = Math.ceil(bounds.bottom + doc.defaultView.scrollY);
+          if (frame.offsetHeight !== height) frame.style.height = height + 'px';
+        };
+        resize();
+        observer = new ResizeObserver(resize);
+        observer.observe(report);
+      } catch { /* Cross-origin sign-in pages use the fixed initial size. */ }
+    };
+    frame.addEventListener('load', watch);
+    watch();
+  });
   window.onRoute = (route, ready) => {
     render(route);
     window.scrollTo({ top: 0, behavior: 'instant' });

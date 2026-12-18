@@ -10,12 +10,32 @@ Protocol (fixed before fitting):
 Comparisons on identical test services: random order, the business rule "final residential service", and a random forest on all inputs.
 The original frozen pest-return experiment and its receipts are not touched.
 
-  python scripts/research_return_risk_20261103.py --data <dataset_input.json> --out outputs/model_validation/20261103_return_risk
+Run without arguments to replay the saved study into a new temporary folder.
+To choose the dataset and output folder, pass --data <dataset_input.json> --out <new_folder>.
 """
-import argparse,os,sys
-ap=argparse.ArgumentParser();ap.add_argument('--data',required=True);ap.add_argument('--out',required=True);A=ap.parse_args()
+import argparse
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+ap = argparse.ArgumentParser(
+    usage='%(prog)s [--data DATA --out OUT]',
+    description='Replay the saved return-risk study, or supply a dataset and output folder.',
+)
+ap.add_argument('--data', required=True)
+ap.add_argument('--out', required=True)
+args = sys.argv[1:]
+if not args:
+    root = Path(__file__).resolve().parents[1]
+    dataset = root / 'outputs/project_audit/20261101_outcome_repair/features/mature_labels/dataset_input.json'
+    if not dataset.is_file():
+        ap.error('Saved study data is missing. Provide --data <dataset_input.json> and --out <new_folder>.')
+    args = ['--data', str(dataset), '--out', tempfile.mkdtemp(prefix='nomobug-return-')]
+A = ap.parse_args(args)
 DATA=os.path.abspath(A.data);os.makedirs(A.out,exist_ok=True)
 if os.path.exists(os.path.join(A.out,'return_risk_v1.json')):raise SystemExit('Completed study exists; never overwrite it')
+print(f'Results will be saved in {Path(A.out).resolve()}', flush=True)
 os.chdir(A.out)
 import json,pandas as pd,numpy as np
 Y='warranty_signal_within_30d'
@@ -139,4 +159,4 @@ unit=pd.Series(m[-1].coef_[0]/m[0].scale_,index=cols)
 R=json.load(open('test_results.json'));R['capture_curve']={'review_share_pct':list(range(5,101,5)),**curve};R['per_unit_log_odds']=unit.round(4).to_dict()
 R['base_rates']={'all_services':float(df[Y].mean()),'final_residential':float(df[Y][df.res_final==1].mean()),'first_service':float(df[Y][df.service_number==1].mean())}
 json.dump(R,open('test_results.json','w'),indent=1,default=float)
-print('saved capture curve')
+print(f'Saved selection.json, test_results.json and return_risk_v1.json in {Path.cwd()}')

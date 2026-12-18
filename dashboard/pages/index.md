@@ -3,6 +3,16 @@ title: Overview
 sidebar_position: 1
 ---
 
+```sql forecast_dates
+select
+  max(case when forecast_id = 'booking_entries_h2' then
+    'Bookings ' || strftime(period_start, '%-d %b') || ' – ' || strftime(period_end - interval 1 day, '%-d %b %Y') end) as booking_dates,
+  max(case when forecast_id = 'booked_hours_h1' then
+    case when period_end <= current_date then 'Past staffing plan ' else 'Staffing ' end ||
+    strftime(period_start, '%-d %b') || ' – ' || strftime(period_end - interval 1 day, '%-d %b %Y') end) as staff_dates
+from nomobug.forecast
+```
+
 ```sql headline
 select * from nomobug.headline
 ```
@@ -57,6 +67,7 @@ group by 1 order by 2 desc limit 6
   <div class="hero">
     <h1>Business performance</h1>
     <span class="chip">Data as of <Value data={headline} column=as_of fmt="d mmm yyyy"/></span>
+    <div class="forecast-dates"><span class="chip"><Value data={forecast_dates} column=booking_dates/></span> <span class="chip"><Value data={forecast_dates} column=staff_dates/></span></div>
   </div>
 
   <div class="card filters">
@@ -66,9 +77,9 @@ group by 1 order by 2 desc limit 6
 
 <div class="kpis">
   <BigValue data={sales_kpi2} value=last_12m_rm title="Sales, last 12 months" fmt='"RM"#,##0' comparison=vs_prior comparisonFmt=pct0 comparisonTitle="vs previous 12 months" sparkline=month sparklineType=bar sparklineColor="#356E65"/>
-  <BigValue data={headline} value=bookings_next_2_weeks title="Bookings expected, next 2 weeks" fmt="#,##0"/>
+  <BigValue data={headline} value=bookings_next_2_weeks title="Two-week booking forecast" fmt="#,##0"/>
   <BigValue data={headline} value=customers_to_call title="Services in the first call group"/>
-  <BigValue data={headline} value=staff_hours_next_week title="Staff hours to plan next week" fmt="#,##0"/>
+  <BigValue data={headline} value=staff_hours_next_week title="Weekly staffing plan (hours)" fmt="#,##0"/>
 </div>
 
 <details class="metric-guide">

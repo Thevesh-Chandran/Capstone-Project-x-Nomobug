@@ -1,6 +1,6 @@
 # Start here
 
-Open the [Nomobug management workspace](https://cp2-portal-fav22krh7q-as.a.run.app/) or start with the [project README](README.md). The workspace uses Google sign-in and embeds Evidence.dev reports alongside staff tools for follow-up, bookings, payments and maps.
+From the local project folder, open [OPEN_PROJECT.html](OPEN_PROJECT.html) to find the final submission, supervisor walkthrough, model results and source folders. Open the [Nomobug management workspace](https://cp2-portal-964813222593.asia-southeast1.run.app/#overview) or start with the [project README](README.md). The workspace uses Google sign-in and embeds Evidence.dev reports alongside staff tools for follow-up, bookings, payments and maps.
 
 | To find | Open |
 | --- | --- |

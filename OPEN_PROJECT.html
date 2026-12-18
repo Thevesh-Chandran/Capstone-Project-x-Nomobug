@@ -3,31 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nomobug Capstone Project</title>
+  <title>Nomobug Capstone Project — Open project</title>
   <style>
-    body { font: 1rem/1.6 system-ui, sans-serif; color: #182333; background: #f5f7fa; margin: 0; }
-    main { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
-    h1 { line-height: 1.2; }
-    ul { padding: 0; list-style: none; }
-    li { background: white; padding: .8rem 1rem; margin: .6rem 0; border: 1px solid #dae0e7; border-radius: .5rem; }
-    a { color: #23477c; text-underline-offset: .2em; }
-    li > a:first-child { font-weight: 650; }
-    small { display: block; color: #4d5c6e; }
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f5f7fa; color: #182333; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 68rem; margin: 3rem auto; padding: 0 1.25rem 2rem; }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    h2 { margin: 0 0 .65rem; font-size: 1.23rem; }
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
+    section { padding: 1.1rem 1.25rem; border: 1px solid #dae0e7; border-radius: .65rem; background: #fff; }
+    .submission { background: #edf5ff; border-color: #c1d6f0; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li + li { margin-top: .65rem; }
+    a { color: #204d82; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #204d82; outline-offset: .2em; }
+    .formats { color: #4d5c6e; margin-left: .25rem; white-space: nowrap; font-size: .89rem; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Nomobug Capstone Project</h1>
-    <h2>Project files</h2>
-    <ul>
-      <li><a href="README.md">Project overview and model results</a></li>
-      <li><a href="project_guide/models/index.html">Explore the model evidence</a></li>
-      <li id="submission" hidden><a href="outputs/submission/Submission%20files.html">Report, logbook, presentation and poster</a><small>Local submission folder</small></li>
-    </ul>
-    <script>
-      if (location.protocol === 'file:') document.getElementById('submission').hidden = false;
-    </script>
-    <p><a href="notebooks/README.md">Model and data notebooks</a> · <a href="FILE_GUIDE.html">Search all project files</a></p>
-  </main>
+<main>
+  <h1>Nomobug Capstone Project</h1>
+  <div class="groups">
+    <section class="submission" data-local hidden>
+      <h2>Submission</h2>
+      <ul>
+        <li><a href="outputs/submission/Submission%20files.html">Final report, logbook and submission checklist</a></li>
+        <li><a href="outputs/submission/Nomobug%20CP2%20Poster%20A1%20Print.pdf">Poster print PDF</a></li>
+        <li>Presentation <span class="formats"><a href="outputs/submission/Nomobug%20Final%20Presentation%2020261116%20Refined.pptx">PowerPoint</a> · <a href="outputs/submission/Nomobug%20Final%20Presentation%2020261116%20Refined.pdf">PDF</a></span></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Project walkthrough</h2>
+      <ul>
+        <li data-local hidden><a href="docs/6%20Simplified%20Project%20Walkthrough/Simplified%20Project%20Walkthrough.code-workspace">Open Simplified Project Walkthrough in VS Code</a>. Use <strong>Tasks: Run Task</strong> to run model comparisons, open saved charts, or start the local portal and Evidence dashboard.</li>
+        <li data-local hidden><a href="docs/6%20Simplified%20Project%20Walkthrough/Full%20Project%20Source.code-workspace">Open Full Project Source in VS Code</a></li>
+        <li><a href="https://cp2-portal-964813222593.asia-southeast1.run.app/#overview">Live project portal</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Models and evidence</h2>
+      <ul>
+        <li><a href="project_guide/models/index.html">Model results and inputs</a></li>
+        <li><a href="notebooks/README.md">Data and model notebooks</a></li>
+        <li data-local hidden><a href="docs/2%20Final%20Report/CP2%20Detailed%20Evidence%20Register.md">Report evidence register</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>System and code</h2>
+      <ul>
+        <li><a href="README.md">Project overview and architecture</a></li>
+        <li><a href="planning/CP2_CURRENT_SYSTEM.md">Current system and data flow</a></li>
+        <li><a href="dashboard/README.md">Evidence dashboard</a></li>
+        <li><a href="project_guide/Project_Structure.md">Folder map</a> · <a href="FILE_GUIDE.html">Search project files</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+  if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('[data-local]')) link.hidden = false;
+  }
+</script>
 </body>
 </html>

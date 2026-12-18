@@ -64,13 +64,24 @@ def features(row: dict) -> dict:
     }
 
 
-def score(row: dict, model: dict | None = None) -> float:
+def score_details(row: dict, model: dict | None = None) -> dict:
+    """Expose the exact arithmetic behind the score shown to signed-in staff."""
     m = model or load_model()
-    f = features(row)
-    z = m['intercept']
-    for name, mean, scale, coef in zip(m['features'], m['scaler_mean'], m['scaler_scale'], m['coef']):
-        z += coef * (f[name] - mean) / (scale or 1.0)
-    return 1.0 / (1.0 + math.exp(-z))
+    values = features(row)
+    total = intercept = m['intercept']
+    inputs = []
+    for name, mean, scale, weight in zip(m['features'], m['scaler_mean'], m['scaler_scale'], m['coef']):
+        scale = scale or 1.0
+        contribution = weight * (values[name] - mean) / scale
+        total += contribution
+        inputs.append({'feature': name, 'value': values[name], 'mean': mean, 'scale': scale,
+                       'weight': weight, 'contribution': contribution})
+    return {'inputs': inputs, 'intercept': intercept, 'log_odds': total,
+            'probability': 1.0 / (1.0 + math.exp(-total))}
+
+
+def score(row: dict, model: dict | None = None) -> float:
+    return score_details(row, model)['probability']
 
 
 def reasons(row: dict, model: dict | None = None, top: int = 2) -> list[str]:
@@ -152,13 +163,15 @@ def plan(rows: list[dict], as_of: date, calls: int = DEFAULT_CALLS, names: dict 
         age = (as_of - served).days
         if age < 0 or age >= WINDOW_DAYS:
             continue
-        p = score(r, m)
+        calculation = score_details(r, m)
+        p = calculation['probability']
         open_rows.append({'sale_id': r.get('sales_record_id'), 'name': names.get(r.get('sales_record_id')) or r.get('sales_record_id'),
                           'serviced': served.isoformat(), 'days_since': age,
                           'call_on': max(as_of, served + timedelta(days=CHECK_IN_DAY)).isoformat(),
                           'window_ends': (served + timedelta(days=WINDOW_DAYS)).isoformat(),
                           'chance': round(p, 4), 'service': f"{int(_num(r.get('service_number')))} of {int(_num(r.get('package_sessions_recorded')))}",
-                          'premise': (r.get('premise_type') or '').title(), 'why': reasons(r, m)})
+                          'premise': (r.get('premise_type') or '').title(), 'why': reasons(r, m),
+                          'calculation': calculation})
         row = open_rows[-1]
         row['key'] = checkin_key(row['sale_id'], row['serviced'])
         rec = saved.get(row['key'])

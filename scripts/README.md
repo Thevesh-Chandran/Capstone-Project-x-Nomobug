@@ -39,9 +39,3 @@ Use `.venv/Scripts/python.exe` from the project root. Check the selected command
 See the [2 November handover](../planning/CP2_PROJECT_HANDOVER_20261102.md). These are separate from the original frozen pest-return experiment. Research output is not automatically deployment approval or a validated future result.
 
 Other modules are shared dependencies, tested model research, source rules or support utilities. Many files are retained because the live collector imports feature preparation, preprocessing and evaluation helpers; deleting every older-named module would break that chain. The [file catalogue](../FILE_GUIDE.html) identifies their role and purpose.
-
-## Retired code
-
-67 standalone old reports, prototypes, one-off repairs and comparisons were moved to [archive/retired_scripts](../archive/retired_scripts/README.md). They are outside the working scripts folder and container build context. The manifest preserves original paths and hashes. No byte-identical duplicate scripts were found.
-
-Do not run all scripts as a batch. Historical code is not a second active workflow. Original source-profiling notebooks are under `notebooks/source_profiles`.

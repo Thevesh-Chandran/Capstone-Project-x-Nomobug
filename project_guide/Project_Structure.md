@@ -30,7 +30,8 @@ The notebooks replay pinned evidence. They do not claim new training, fresh sour
 | `data` | Private source and derived data | Local reproduction |
 | `secrets`, `.env` | Credentials | Private; never share |
 | `.venv` | Python environment | Runtime |
-| `docs` | Original documents and CP2 report copies | Report writing |
+| `outputs/submission` | Current CP2 report, logbook, poster and presentation | Submission and presentation |
+| `docs` | CP1 documents, CP2 evidence register and supervisor walkthrough | Report evidence and meeting preparation |
 | `tmp` | Temporary working files | Local troubleshooting |
 
 ## Main executable files
@@ -71,7 +72,3 @@ BigQuery has numbered dataset display names and object descriptions; SQL IDs sti
 ## Sharing
 
 The project notebook ZIP contains notebooks, HTML copies, aggregate evidence and selected SQL/code excerpts. It excludes source customer rows, addresses, identifiers, credentials, full private inputs and model binaries. It contains business research results: share with approved project reviewers, not a public repository.
-
-## Retired code
-
-67 unreferenced standalone historical scripts were moved out of `scripts` to `archive/retired_scripts`. The archive manifest records original paths and byte hashes; archived files are not part of container builds. No exact duplicate scripts were found. Remaining scripts include dependencies used by the live system and tests, not just user-facing commands. See `scripts/README.md` for the current entry points.
