@@ -85,7 +85,8 @@ function renderDesk(r) {
   refresh.textContent = 'Refresh';
   const actions = el('div', undefined, 'desk-header-actions');
   actions.append(refresh, deskLink('Team calendar', '#bookings', 'secondary'));
-  deskRoot.replaceChildren(deskHeader('Customer follow-up', '', actions));
+  const header = deskHeader('Customer follow-up', '', actions);
+  deskRoot.replaceChildren(header);
   const source = el('div', undefined, 'desk-source');
   source.append(
     el(
@@ -104,7 +105,7 @@ function renderDesk(r) {
         : 'Freshness unavailable',
     ),
   );
-  deskRoot.append(source);
+  header.append(source);
   if (!r.log_available)
     deskRoot.append(
       el(
@@ -140,7 +141,9 @@ function renderDesk(r) {
     const title = el('span', label);
     title.append(el('strong', number(count)));
     b.title = detail;
-    b.append(title);
+    b.setAttribute('data-filter', key);
+    const icon = { all: 'sheet', upcoming: 'clock', details: 'review', reviewed: 'people' }[key];
+    b.append(title, workIcon(icon));
     rail.append(b);
   });
   const inbox = el('article', undefined, 'desk-queue-panel');
@@ -235,7 +238,7 @@ function renderDeskTasks(r, list) {
             unknown: 'Check amount',
             status: 'Check contract',
           }[t.review_kind] || 'Review details';
-    const badge = el('span', kind, 'desk-reason ' + t.review_kind);
+    const badge = el('span', kind, 'desk-reason ' + (t.source_changed ? 'changed' : t.review_kind));
     badge.title = t.source_changed ? 'Source facts changed; review again' : t.review_reason;
     reason.append(badge);
     const date = el(
@@ -279,7 +282,7 @@ function renderDeskTasks(r, list) {
       el(
         'p',
         number(rows.length) + ' matching records. Search by customer or sale to narrow the list.',
-        'desk-footnote',
+        'desk-list-count',
       ),
     );
 }

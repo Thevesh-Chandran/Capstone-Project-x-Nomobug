@@ -19,8 +19,6 @@ Start with [the current model guide](../CP2_START_HERE.md). Files here retain da
 | [Warranty label validation](model_evaluations/WARRANTY_LABEL_VALIDATION.md) | Review workbook and validation procedure |
 | [Warranty review findings](model_evaluations/WARRANTY_REVIEW_FINDINGS.md) | Historical review outcomes and decision provenance |
 
-## Implementation history
+## Source preparation and record linkage
 
-`implementation/` holds the older start guide, implementation schedules, migration decision, completed Bronze/Silver batches, Calendar matching, location validation, and source mapping notes. The original guide is preserved as `CP2_IMPLEMENTATION_GUIDE_20260903.md`; `CP2_START_HERE.md` now serves as the short current entry point.
-
-During the September 2026 cleanup, 22 documents moved into this archive and the old guide was preserved. One dashboard specification moved to `planning/deferred/`. Internal links were updated. No model contract, owner-review seed, operational script, source snapshot, saved model or customer record was removed. These documents are unique evidence, so they are archived rather than discarded as duplicates.
+The [implementation notes](implementation/) document source mapping, matching, location validation and the Bronze and Silver transformations. For the deployed system, use [the current system guide](../CP2_CURRENT_SYSTEM.md).

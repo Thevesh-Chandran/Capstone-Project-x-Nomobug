@@ -3,14 +3,14 @@
 4 October 2026. Dashboard construction and viewer setup are outside this repair.
 
 The deployed source/reporting/collector repairs are verified in
-[the repair record](CP2_REPAIR_STATUS_20261004.md). The further source search
+[the repair record](../CP2_REPAIR_STATUS_20261004.md). The further source search
 initially did not establish the two missing financial amounts, the original enquiry
 phone, or a sale link for the refund-needed receipt. The owner subsequently resolved
 the financial cases: exclude CUST527 and record CUST1982 fully paid RM520 through
 Atome, once. Live source readback confirmed both corrections and RM0 remaining
 for CUST1982. Only the phone and refund-needed receipt linkage remain explicit
 quality exceptions. Their absence does not produce invented money.
-See [the source evidence disposition](CP2_UNRESOLVED_SOURCE_FACTS.md).
+See [the source evidence disposition](../definitions/CP2_UNRESOLVED_SOURCE_FACTS.md).
 
 ## Model decision
 

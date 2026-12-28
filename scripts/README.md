@@ -36,6 +36,6 @@ Use `.venv/Scripts/python.exe` from the project root. Check the selected command
 | Package the separate risk model | `train_warranty_risk.py` |
 | Separate risk-test ledger | `warranty_risk_prospective.py` |
 
-See the [2 November handover](../planning/CP2_PROJECT_HANDOVER_20261102.md). These are separate from the original frozen pest-return experiment. Research output is not automatically deployment approval or a validated future result.
+See the [current system guide](../planning/CP2_CURRENT_SYSTEM.md). These are separate from the original frozen pest-return experiment. Research output is not automatically deployment approval or a validated future result.
 
 Other modules are shared dependencies, tested model research, source rules or support utilities. Many files are retained because the live collector imports feature preparation, preprocessing and evaluation helpers; deleting every older-named module would break that chain. The [file catalogue](../FILE_GUIDE.html) identifies their role and purpose.

@@ -1,9 +1,9 @@
+> This October design specified an earlier Looker Studio report. The [Evidence project](../../dashboard/README.md) contains the current dashboard source.
+
 # Nomobug dashboard — build guide
 
 Updated 15 October 2026. This replaces the earlier build instructions in this file. Build in the existing Looker Studio report, using the approved Data Bloo-inspired mockup as the layout reference. Mockup numbers are illustrative; live charts must use BigQuery.
 
-- Live report: https://datastudio.google.com/reporting/590914e8-066b-4671-a130-7a62a3af435a
-- Complete mockup: ../outputs/dashboard_design/20261014_complete_system/index.html
 - Exact field reference: CP2_DASHBOARD_FIELD_REFERENCE.md
 - Recurring-payment definitions: CP2_RECURRING_PAYMENTS_DASHBOARD_GUIDE.md
 

@@ -131,6 +131,27 @@ function svgNode(tag, attrs = {}, text) {
   if (text !== undefined) n.textContent = text;
   return n;
 }
+// Shared line icons use the same stroke and sizing as the navigation.
+function workIcon(key) {
+  const paths = {
+    people: 'M15 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0 M16 4a3.5 3.5 0 0 1 0 6.5 M17 14a5 5 0 0 1 5 5v1',
+    sales: 'M3 5h18v14H3z M3 10h18 M7 15h3',
+    repeat: 'M3 10V9a4 4 0 0 1 4-4h13l-3-3 M20 5l-3 3 M21 14v1a4 4 0 0 1-4 4H4l3 3 M4 19l3-3',
+    review: 'M12 3 2 21h20z M12 10v4 M12 17v.2',
+    screen: 'M3 4h18v13H3z M12 17v4 M8 21h8',
+    db: 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0',
+    clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2',
+    sheet: 'M3 4h18v16H3z M3 9h18 M3 14h18 M9 9v11',
+    chart: 'M4 3v17h17 M8 15v-4 M13 15V5 M18 15V8',
+    lock: 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+    phone: 'M5 3h4l1 5-3 2a17 17 0 0 0 7 7l2-3 5 1v4q0 3-4 2C10 20 4 14 3 7Q2 3 5 3z',
+  };
+  const icon = svgNode('svg', {class: 'work-icon', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+    'stroke-width': 1.75, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': true});
+  icon.append(svgNode('path', {d: paths[key]}));
+  return icon;
+}
+
 function showArea(d) {
   $('area-title').textContent = d.district || 'All evaluated services';
   if (d.status === 'insufficient_services' || !d.services) {
@@ -268,6 +289,26 @@ function render() {
     ['Business data', s.status === 'connected' ? 'Connected' : 'Not connected'],
     ['Last data fetch', s.fetched_at_utc ? date(s.fetched_at_utc) : 'Unknown'],
   ]);
+  const connected = s.status === 'connected';
+  Array.from($('system-cards').children).forEach((card, i) => {
+    card.prepend(workIcon(['screen', 'db', 'clock'][i]));
+    card.classList.toggle('offline', i === 1 && !connected);
+  });
+  const sources = { sales: 'Sales', calendar: 'Calendar', recurring_payments: 'Recurring payments' };
+  const sourceList = $('source-timing');
+  sourceList.replaceChildren();
+  for (const [key, label] of Object.entries(sources)) {
+    const record = (rows.freshness || []).find(r => r.source_name === key);
+    const time = Date.parse(record?.extracted_at_utc);
+    const known = connected && Number.isFinite(time) && time <= Date.now();
+    const current = known && Date.now() - time <= 36 * 3600000;
+    const status = !known ? 'Unknown' : current ? 'Within 36 hours' : 'Over 36 hours';
+    const row = el('li');
+    row.append(el('strong', label), el('span', known ? new Date(time).toLocaleString('en-MY', {
+      timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short',
+    }) : 'Time unavailable'), el('span', status, 'work-badge ' + (current ? 'good' : 'check')));
+    sourceList.append(row);
+  }
   const sourceDates = (rows.freshness || [])
     .filter(r => ['sales', 'calendar', 'recurring_payments'].includes(r.source_name))
     .map(r => (r.extracted_at_utc ? Date.parse(r.extracted_at_utc) : NaN));
@@ -342,13 +383,16 @@ function drawAccess(v) {
   const owners = new Set((v.owners || []).map(x => x.toLowerCase()));
   const t = el('table');
   const head = el('tr');
-  ['Google account', ''].forEach(h => head.append(el('th', h)));
+  ['Google account', 'Role', 'Action'].forEach(h => head.append(el('th', h)));
   t.append(head);
   (v.members || []).forEach(m => {
     const tr = el('tr');
-    tr.append(el('td', m + (owners.has(m.toLowerCase()) ? ' (owner)' : '')));
+    const owner = owners.has(m.toLowerCase());
+    const role = el('td');
+    role.append(el('span', owner ? 'Owner' : 'Member', 'work-badge ' + (owner ? 'info' : 'neutral')));
+    tr.append(el('td', m), role);
     const td = el('td');
-    if (!owners.has(m.toLowerCase())) {
+    if (!owner) {
       const b = el('button', 'Remove', 'secondary');
       b.type = 'button';
       b.addEventListener('click', async () => {
@@ -380,6 +424,9 @@ async function loadAccess() {
   }
 }
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.system-layout .pipeline > span').forEach((node, i) =>
+    node.prepend(workIcon(['sheet', 'db', 'chart'][i])));
+  document.querySelector('.access-intro').prepend(workIcon('lock'));
   const form = $('access-form');
   if (!form) return;
   form.addEventListener('submit', async ev => {
@@ -588,9 +635,12 @@ async function loadBusiness() {
     $('business-coverage').textContent = e.message;
   }
 }
+let customerRequest = 0;
 async function loadCustomers() {
+  const request = ++customerRequest;
   try {
     const r = await jsonPost('/api/customers', Object.fromEntries(new FormData($('customer-search'))));
+    if (request !== customerRequest) return;
     const summary = $('customer-summary');
     if (!r.matching_groups) {
       summary.textContent = 'No customers match. Try another search or change the filter.';
@@ -607,9 +657,9 @@ async function loadCustomers() {
         [money(sm.sales_rm), 'recorded sales'],
         [number(sm.repeat), 'repeat customers'],
         [number(sm.needs_review), 'need an identity check'],
-      ].map(([v, l]) => {
+      ].map(([v, l], i) => {
         const t = el('div', undefined, 'customer-stat');
-        t.append(el('strong', v), el('span', l));
+        t.append(workIcon(['people', 'sales', 'repeat', 'review'][i]), el('span', l), el('strong', v));
         return t;
       }),
     );
@@ -630,6 +680,12 @@ async function loadCustomers() {
                 : 'Single programme',
           ),
         );
+        const initials = el('span', ((c.name || '').match(/[\p{L}\p{N}]+/gu) || ['?']).slice(0, 2)
+          .map(part => part[0]).join('').toUpperCase(), 'profile-mark');
+        initials.setAttribute('aria-hidden', 'true');
+        summary.firstElementChild.prepend(initials);
+        summary.lastElementChild.className = 'work-badge ' + (c.repeat_customer ? 'good'
+          : c.identity_status === 'needs_review' ? 'check' : 'neutral');
         d.append(summary);
         const programmeLabels = new Map();
         c.sales.forEach(s => {
@@ -650,7 +706,9 @@ async function loadCustomers() {
           ].forEach(x => row.append(el('td', x)));
           t.append(row);
         });
-        d.append(t);
+        const history = el('div', undefined, 'purchase-history');
+        history.append(t);
+        d.append(history);
         if (c.appointment_count !== undefined)
           d.append(el('p', number(c.appointment_count) + ' linked appointments', 'sub'));
         for (const contract of c.contracts || []) {
@@ -669,6 +727,9 @@ async function loadCustomers() {
     );
     $('customer-results').prepend(customerHeading);
   } catch (e) {
+    if (request !== customerRequest) return;
+    $('customer-stats').replaceChildren();
+    $('customer-results').replaceChildren();
     $('customer-summary').textContent = e.message;
   }
 }
@@ -680,6 +741,7 @@ $('business-filter').addEventListener('submit', e => {
 $('customer-search')
   .querySelectorAll('select')
   .forEach(sel => sel.addEventListener('change', () => $('customer-search').requestSubmit()));
+$('customer-search').addEventListener('reset', () => setTimeout(loadCustomers, 0));
 $('customer-search').addEventListener('submit', e => {
   e.preventDefault();
   loadCustomers();

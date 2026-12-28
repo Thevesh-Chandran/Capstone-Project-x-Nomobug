@@ -35,4 +35,4 @@ Calendar CANCELLED labels mean the original appointment was postponed and do not
 
 ## Next refresh
 
-Refresh immutable Bronze snapshots after these edits, rebuild candidate Silver/Gold, and run source-to-Gold reconciliation before publishing. Keep the unknown phone and unlinked refund-needed receipt explicitly represented in the quality record. Do not overwrite historical source evidence or the frozen model's declared training snapshots. The remaining exact cells and resolved financial cases are listed in `CP2_UNRESOLVED_SOURCE_FACTS.md`.
+Refresh immutable Bronze snapshots after these edits, rebuild candidate Silver/Gold, and run source-to-Gold reconciliation before publishing. Keep the unknown phone and unlinked refund-needed receipt explicitly represented in the quality record. Do not overwrite historical source evidence or the frozen model's declared training snapshots. The remaining exact cells and resolved financial cases are listed in [the source review](../definitions/CP2_UNRESOLVED_SOURCE_FACTS.md).

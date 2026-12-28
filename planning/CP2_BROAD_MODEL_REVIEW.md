@@ -30,7 +30,7 @@ Review capacity is exactly `ceil(20% of services)` for every contract, with cano
 | ExtraTrees with recency weighting | 0.2341 | 48.8% |
 | ExtraTrees plus land cover | 0.2236 | 45.2% |
 
-These are means of three fold-level metrics, not pooled percentages or fresh test accuracy. Full aggregate results for all 37 contracts are in [the result record](../config/cp2_broad_challenger_results_v1.json). The first-service expert and all other contracts found zero first-service positives at this global review budget in these folds. Earlier fixed review reservations found some first-service positives at the cost of overall recall; see [the focused comparison](CP2_FIRST_SERVICE_CHALLENGER.md).
+These are means of three fold-level metrics, not pooled percentages or fresh test accuracy. Full aggregate results for all 37 contracts are in [the result record](../config/cp2_broad_challenger_results_v1.json). The first-service expert and all other contracts found zero first-service positives at this global review budget in these folds. Earlier fixed review reservations found some first-service positives at the cost of overall recall; see [the focused comparison](validation/CP2_FIRST_SERVICE_CHALLENGER.md).
 
 The blend with the highest AP loses about 6.8 percentage points of callback recall compared with v5 at the declared review capacity. The history-only variant gains about 0.5 points of recall but loses AP. There is no single winner across these objectives. Neither selection rule accepted a replacement. Do not describe the AP-only improvement as an overall model improvement.
 

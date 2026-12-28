@@ -12,17 +12,17 @@
     {
       "sha256": "07a44ff83c068be558038247adfd17d1b810f672a899c40ae20ecb188843c5f8",
       "source": "profound-keel-500007-s4.analytics_ml.warranty_fixed_horizon_dataset",
-      "path": "C:\\Users\\theve\\OneDrive\\Desktop\\CAPSTONE PROJECT\\outputs\\cp2-v2\\model_benchmark_components\\dataset_input.json"
+      "path": "outputs/cp2-v2/model_benchmark_components/dataset_input.json"
     },
     {
       "sha256": "464bb51386c1bcce9744f74f61b4d0b4265be4a4631c1ede97063b62346914d9",
       "source": "profound-keel-500007-s4.analytics_ml.warranty_callback_fixed_horizon_dataset",
-      "path": "C:\\Users\\theve\\OneDrive\\Desktop\\CAPSTONE PROJECT\\outputs\\cp2-v2\\model_callback_components\\dataset_input.json"
+      "path": "outputs/cp2-v2/model_callback_components/dataset_input.json"
     },
     {
       "sha256": "464bb51386c1bcce9744f74f61b4d0b4265be4a4631c1ede97063b62346914d9",
       "source": "profound-keel-500007-s4.analytics_ml.warranty_callback_fixed_horizon_dataset",
-      "path": "C:\\Users\\theve\\OneDrive\\Desktop\\CAPSTONE PROJECT\\outputs\\cp2-v2\\model_callback_normalized_pest\\dataset_input.json"
+      "path": "outputs/cp2-v2/model_callback_normalized_pest/dataset_input.json"
     }
   ],
   "candidate_evaluations": 271,
@@ -90,7 +90,7 @@
         "majority_class_accuracy": 0.7419354838709677,
         "ap_lift_over_prevalence": 1.0963789089716807
       },
-      "model_artifact": "C:\\Users\\theve\\OneDrive\\Desktop\\CAPSTONE PROJECT\\outputs\\cp2-v2\\model_benchmark_components\\residential_3x_final_30d_selected_model.joblib",
+      "model_artifact": "outputs/cp2-v2/model_benchmark_components/residential_3x_final_30d_selected_model.joblib",
       "dataset_input_sha256": "07a44ff83c068be558038247adfd17d1b810f672a899c40ae20ecb188843c5f8"
     },
     {
@@ -196,7 +196,7 @@
         "majority_class_accuracy": 0.9473684210526316,
         "ap_lift_over_prevalence": 1.506920950437252
       },
-      "model_artifact": "C:\\Users\\theve\\OneDrive\\Desktop\\CAPSTONE PROJECT\\outputs\\cp2-v2\\model_benchmark_components\\residential_4x_6x_12x_after_service_30d_selected_model.joblib",
+      "model_artifact": "outputs/cp2-v2/model_benchmark_components/residential_4x_6x_12x_after_service_30d_selected_model.joblib",
       "dataset_input_sha256": "07a44ff83c068be558038247adfd17d1b810f672a899c40ae20ecb188843c5f8"
     },
     {
@@ -314,7 +314,7 @@
         "majority_class_accuracy": 0.909367088607595,
         "ap_lift_over_prevalence": 2.740116006201949
       },
-      "model_artifact": "C:\\Users\\theve\\OneDrive\\Desktop\\CAPSTONE PROJECT\\outputs\\cp2-v2\\model_callback_normalized_pest\\matched_packages_recorded_callback_30d_selected_model.joblib",
+      "model_artifact": "outputs/cp2-v2/model_callback_normalized_pest/matched_packages_recorded_callback_30d_selected_model.joblib",
       "dataset_input_sha256": "464bb51386c1bcce9744f74f61b4d0b4265be4a4631c1ede97063b62346914d9"
     }
   ]

@@ -1,7 +1,7 @@
 # CP2 goal coverage audit
 
 Reviewed against the CP1 proposal `Thevesh AL Chandran_24017717_proposal.pdf`,
-the current `planning/CP2_SCOPE_AND_DELIVERABLES.md`, and the deployed dbt/Python structure on
+the current `planning/definitions/CP2_SCOPE_AND_DELIVERABLES.md`, and the deployed dbt/Python structure on
 15 September 2026. The proposal is historical context; the current scope and
 owner-confirmed operating rules take precedence. Current updates were reviewed
 on 28 September 2026; old dated evidence below remains historical context.
@@ -84,7 +84,7 @@ Recurring-payment models/page instructions are prepared locally, not published t
    reference (AUC 0.891 versus 0.813). The interval includes no gain. A local
    live feed now scores recent services; the first run produced 205 private
    scores but zero prospective logs. Complete future outcomes and reliable
-   first-service detection have not been established. [Current guide](CP2_START_HERE.md).
+   first-service detection have not been established. [Current guide](../CP2_START_HERE.md).
 7. **Recommendation log:** no management-action log has been published yet.
    Future rules must store the reason, evidence, confidence/review label, action
    and later outcome instead of embedding unexplained text in a chart.
@@ -102,7 +102,7 @@ Recurring-payment models/page instructions are prepared locally, not published t
     separate GDACS regional flood reports now enrich the experimental callback
     dataset. Their 35 comparisons did not improve development selection; only
     37 anchors have reliable GFM observations and none contains detected flooding.
-    See [the flood evaluation](archive/model_evaluations/CP2_FLOOD_MODEL_EVALUATION.md). No live warning
+    See [the flood evaluation](../archive/model_evaluations/CP2_FLOOD_MODEL_EVALUATION.md). No live warning
     feed or confirmed property flood indicator is implemented. Rainfall fields
     remain distinct from flood observations.
 

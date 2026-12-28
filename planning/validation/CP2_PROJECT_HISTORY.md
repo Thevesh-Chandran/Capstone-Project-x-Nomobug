@@ -1,8 +1,8 @@
 # Nomobug CP2 — implementation history
 
-**Current October delivery record:** [CP2_OCTOBER_SUBMISSION.md](CP2_OCTOBER_SUBMISSION.md). The reporting release was refreshed and published on 28 September; Cloud Run and its first actual 06:00 MYT scheduled release passed on 29 September. The seven-page management report exists, and the owner is finishing dashboard editing. The older checkpoints below remain historical evidence, including their former statements that hosting, fresh Gold and dashboard work were open.
+**October delivery record** [CP2_OCTOBER_SUBMISSION.md](../CP2_OCTOBER_SUBMISSION.md). The reporting release was refreshed and published on 28 September; Cloud Run and its first actual 06:00 MYT scheduled release passed on 29 September. The seven-page management report exists, and the owner is finishing dashboard editing. The older checkpoints below remain historical evidence, including their former statements that hosting, fresh Gold and dashboard work were open.
 
-Use [the model guide](CP2_START_HERE.md) and [corrected v5 report](CP2_CORRECTED_MODEL_CANDIDATES_V5.md) for the current model. This file retains detailed implementation checkpoints; earlier recommendations and source-refresh failures below are historical.
+Use [the model guide](../CP2_START_HERE.md) and [corrected v5 report](../CP2_CORRECTED_MODEL_CANDIDATES_V5.md) for the original classifier. This file retains detailed implementation checkpoints; earlier recommendations and source-refresh failures below are historical.
 
 The current primary is ExtraTrees depth 10. On 100 newer services it captured four of five positive service windows in 20 reviews, versus three for the corrected reference; AUC was 0.891 versus 0.813. Only five positives prevent a reliable improvement claim. The frozen future refit uses all 5,695 mature services, including 2,075 from 2026. No future accuracy has been measured.
 
@@ -18,8 +18,8 @@ ExtraTrees control, including 10/20 mixed-pest positives versus zero. First-serv
 capture remains 0/11. Overall AP is slightly lower and uncertainty includes no
 overall gain; freeze the focused candidate as an experimental challenger while
 retaining governing v4. All 260 tests pass; five artifacts replay all 1,975 scores.
-See [the blind-spot evaluation](archive/model_evaluations/CP2_BLIND_SPOT_EVALUATION.md) and
-[`warranty_blind_spot_experiment_v1.json`](../config/warranty_blind_spot_experiment_v1.json).
+See [the blind-spot evaluation](../archive/model_evaluations/CP2_BLIND_SPOT_EVALUATION.md) and
+[`warranty_blind_spot_experiment_v1.json`](../../config/warranty_blind_spot_experiment_v1.json).
 
 Latest callback evidence work on 27 September 2026: all 5,598 frozen targets
 reconcile with source records. The claim-date audit separates request/record
@@ -31,9 +31,9 @@ were tested across eight candidate contracts on identical eligible cohorts.
 At 374 reviews, the refitted baseline captures 94 callbacks versus 91 with new
 fields; no reliable ranking gain is established. Retain v4 as experimental.
 All 250 tests pass; three artifacts replay all 1,869 diagnostic probabilities.
-See [the evidence reconciliation](archive/model_evaluations/CP2_CALLBACK_EVIDENCE_RECONCILIATION.md),
-[the proposed recording guide](CP2_CALLBACK_RECORDING_GUIDE.md) and
-[`warranty_callback_description_experiment_v1.json`](../config/warranty_callback_description_experiment_v1.json).
+See [the evidence reconciliation](../archive/model_evaluations/CP2_CALLBACK_EVIDENCE_RECONCILIATION.md),
+[the proposed recording guide](../CP2_CALLBACK_RECORDING_GUIDE.md) and
+[`warranty_callback_description_experiment_v1.json`](../../config/warranty_callback_description_experiment_v1.json).
 No operational sources, confirmed labels or governing model contract changed.
 
 Latest training-period comparison on 27 September 2026: earlier-2026 training
@@ -42,8 +42,8 @@ was tested on the same 392 July–14 August services with 35 callbacks. At a fix
 callbacks; updated all-history captures 22. Neither regime establishes improved
 ranking over frozen v4, and paired intervals are wide. Thirty development-only
 candidate contracts were tested; the current recommendation remains unchanged.
-See [the 2026 training evaluation](archive/model_evaluations/CP2_2026_TRAINING_EVALUATION.md) and
-[`warranty_2026_training_experiment_v1.json`](../config/warranty_2026_training_experiment_v1.json).
+See [the 2026 training evaluation](../archive/model_evaluations/CP2_2026_TRAINING_EVALUATION.md) and
+[`warranty_2026_training_experiment_v1.json`](../../config/warranty_2026_training_experiment_v1.json).
 All 231 local tests passed and five saved artifacts reproduced all 392 later-period
 probabilities in fresh processes. This is an exploratory comparison on previously
 inspected 2026 records, not a new independent test.
@@ -56,8 +56,8 @@ did not improve pre-2026 selection: baseline AP 0.2380 versus best GFM candidate
 ExtraTrees with weather/history and normalized pest context. GFM provides only
 37 reliably observed anchors and no detected flood exposure; GDACS has no
 matched report in the development evaluation quarters or 2026 diagnostic period.
-See [the flood evaluation](archive/model_evaluations/CP2_FLOOD_MODEL_EVALUATION.md) and
-[`warranty_flood_experiment_v1.json`](../config/warranty_flood_experiment_v1.json).
+See [the flood evaluation](../archive/model_evaluations/CP2_FLOOD_MODEL_EVALUATION.md) and
+[`warranty_flood_experiment_v1.json`](../../config/warranty_flood_experiment_v1.json).
 Verification passed 27/27 scoped warehouse nodes and 228 local tests; all five
 saved comparison models reproduced their 1,975 diagnostic probabilities in
 fresh processes. Flood data remains experimental; dashboard work is deferred.
@@ -67,7 +67,7 @@ applied with event provenance, with two unresolved records kept unknown.
 Prediction timing and validation were repaired before comparing fixed 30-day
 targets, model families, antecedent weather and historical land cover. The latest
 contract is `warranty_fixed_30d_reviewed_v4`, marked diagnostic only. See
-[`CP2_MODEL_IMPROVEMENT.md`](archive/model_evaluations/CP2_MODEL_IMPROVEMENT.md) for the final comparisons,
+[`CP2_MODEL_IMPROVEMENT.md`](../archive/model_evaluations/CP2_MODEL_IMPROVEMENT.md) for the final comparisons,
 target definitions, baseline performance and recommendation. Recorded corrective
 callback planning is a separate experimental goal from contractual eligibility;
 commercial clients still have no contractual warranty. Previously selected v3
@@ -92,7 +92,7 @@ implemented evidence from planned work and superseded proposal options.
 The earlier residential 4x/6x/12x repeated-coverage evaluation used 364
 mature service intervals across 146 packages. It retains multiple claims and
 shows only exploratory model value; see
-[`WARRANTY_COVERAGE_MODEL_EVALUATION.md`](archive/model_evaluations/WARRANTY_COVERAGE_MODEL_EVALUATION.md).
+[`WARRANTY_COVERAGE_MODEL_EVALUATION.md`](../archive/model_evaluations/WARRANTY_COVERAGE_MODEL_EVALUATION.md).
 The pinned 9 September 2026 HOTOSM Malaysia waterways snapshot now supplies
 reproducible drainage, flowing-water and standing-water proximity features. Its
 initial temporal gain did not survive package-grouped validation. The current
@@ -412,7 +412,7 @@ the current pinned snapshot and does not join enquiries to sales.
    wiring plus validation of
    business-approved finance, refund, conversion and proxy-score definitions.
    The objective-by-objective gap list is in
-   `planning/CP2_GOAL_COVERAGE_AUDIT.md`.
+   `planning/validation/CP2_GOAL_COVERAGE_AUDIT.md`.
 6. **ML + spatial analysis:** 60-day target/label feasibility, pre-2026
    walk-forward model selection, prediction-safe feature controls and
    property-level DBSCAN sensitivity are DONE for the narrow three-session
@@ -429,7 +429,7 @@ Looker checkpoint (15 September 2026): five privacy-safe release views now cover
 aggregate recurrence, geohash-area mapping, DBSCAN sensitivity clusters, monthly
 weather associations and held-out ML evaluation. Exact event coordinates and
 individual prediction rows are excluded. The focused Looker build completed 21
-dbt steps successfully; `planning/deferred/LOOKER_STUDIO_BUILD_SPEC.md` records the page,
+dbt steps successfully. The September design specified the page,
 field, denominator and privacy contract. The Looker Studio report itself, viewer
 access and rendered usability checks are still pending.
 The signed-in Looker Studio account setup is open at its final email-preference
@@ -467,11 +467,11 @@ No command is required for this checklist checkpoint. Read the status page first
 
 ## 27 September: all-mature-data prospective setup
 
-Both frozen experimental models now use all 5,598 mature services (1,975 from 2026). Predictor-only scoring preserves pending outcomes. All 269 tests pass; no prospective accuracy is available and the live feature feed is not connected. The 28 September–27 October cohort cannot be finally evaluated before 27 November. A read-only Calendar refresh failed because Google sign-in expired or was revoked; newer source availability remains unknown. See [the protocol](archive/model_evaluations/CP2_PROSPECTIVE_MODEL_TEST.md). Governing v4 remains unchanged.
+Both frozen experimental models now use all 5,598 mature services (1,975 from 2026). Predictor-only scoring preserves pending outcomes. All 269 tests pass; no prospective accuracy is available and the live feature feed is not connected. The 28 September–27 October cohort cannot be finally evaluated before 27 November. A read-only Calendar refresh failed because Google sign-in expired or was revoked; newer source availability remains unknown. See [the protocol](../archive/model_evaluations/CP2_PROSPECTIVE_MODEL_TEST.md). Governing v4 remains unchanged.
 
 
 ## Current checkpoint: corrected v5
 
-Use [the corrected v5 report](CP2_CORRECTED_MODEL_CANDIDATES_V5.md) and [the current model pointer](../config/cp2_model_current.json). The earlier reference recommendation and frozen v1 setup above are historical. The renewed read-only Calendar refresh succeeded. History availability, complete-day outcome maturity and paired score alignment are repaired, and fourteen fixed candidates were tested.
+Use [the corrected v5 report](../CP2_CORRECTED_MODEL_CANDIDATES_V5.md) and [the current model pointer](../../config/cp2_model_current.json). The earlier reference recommendation and frozen v1 setup above are historical. The renewed read-only Calendar refresh succeeded. History availability, complete-day outcome maturity and paired score alignment are repaired, and fourteen fixed candidates were tested.
 
 The primary ExtraTrees depth 10 was selected from development evidence before the newer outcomes were accessed. On 100 newer services it caught four of five positive service windows in 20 reviews; the corrected reference caught three. Five positives are insufficient to establish a dependable improvement. The final future refit trains on 5,695 mature services, including 2,075 from 2026. Live extraction remains unconnected and no future accuracy is measured.

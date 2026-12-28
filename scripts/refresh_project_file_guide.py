@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import shutil
 import stat
+import subprocess
 from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,15 +36,13 @@ AREAS = {
     "dbt": "Warehouse SQL",
     "webapp": "Staff website",
     "dashboard": "Evidence dashboard",
-    "frontend": "Legacy reporting assets",
+    "frontend": "Static report assets",
     "deploy": "Container builds",
     "config": "Rules and protocols",
     "tests": "Tests",
     "infra": "Hosting",
     "planning": "Specifications and dated records",
-    "docs": "Report documents",
-    "outputs": "Results and evidence",
-    "data": "Private data",
+    "data": "Data handling guide",
     "project_guide": "File guides",
     "templates": "Templates",
     ".github": "Automation",
@@ -113,25 +112,29 @@ def main():
                         function(filename)
 
                     shutil.rmtree(resolved, onexc=clear_readonly)
-    sizes = []
-    for p in sorted(ROOT.iterdir()):
-        if p.name in {".git", "secrets", ".env"}:
+    # A regenerated public catalogue must never index private local files.
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
+    by_area = {}
+    for item in tracked:
+        if not item:
             continue
-        fs = list(walk(p)) if p.is_dir() else [p]
-        sizes.append(
-            {
-                "Folder": p.name,
-                "Files": len(fs),
-                "Bytes": sum(f.stat().st_size for f in fs),
-            }
-        )
-    ignored = CACHES | {"target", "logs", "dbt_packages", "node_modules", "build", ".svelte-kit", ".evidence"}
+        path = Path(item.decode("utf-8"))
+        if path.parts[0] in PROTECTED or path.parts[0] in {"docs", ".env"}:
+            continue
+        source = ROOT / path
+        if source.is_file() and not source.is_symlink():
+            by_area.setdefault(path.parts[0], []).append(source)
+    sizes = []
+    for folder, files in sorted(by_area.items()):
+        sizes.append({
+            "Folder": folder,
+            "Files": len(files),
+            "Bytes": sum(source.stat().st_size for source in files),
+        })
     rows = []
     hashes = {}
     for folder, label in AREAS.items():
-        if folder in {"outputs", "data", "docs", "archive"}:
-            continue
-        for p in sorted(walk(ROOT / folder, ignored)):
+        for p in sorted(by_area.get(folder, [])):
             if "evidence" in p.parts:
                 continue
             if p.name.split(".", 1)[0] != "Dockerfile" and p.suffix.lower() not in {
@@ -142,6 +145,7 @@ def main():
                 ".yml",
                 ".json",
                 ".ps1",
+                ".cjs",
                 ".js",
                 ".mjs",
                 ".svelte",
@@ -172,7 +176,7 @@ def main():
     e = html.escape
     cards = "".join(
         f'<a class="card" href="{e(folder)}/"><b>{e(label)}</b><code>{e(folder)}/</code></a>'
-        for folder, label in AREAS.items()
+        for folder, label in AREAS.items() if folder in by_area
     )
     books = "".join(
         f'<li><a href="{p.relative_to(ROOT).as_posix()}">{e(p.stem.replace("_", " "))}</a> · <a href="{p.with_suffix(".ipynb").relative_to(ROOT).as_posix()}">Jupyter</a></li>'
@@ -201,11 +205,13 @@ def main():
         "catalogued_files": len(rows),
         "protected": "Source, data, models, protocols, receipts, dbt target and cloud resources unchanged.",
     }
-    audit = ROOT / "outputs/project_audit/20261102_folder_cleanup"
-    audit.mkdir(parents=True, exist_ok=True)
-    (
-        audit / ("cleanup_" + datetime.now(timezone.utc).strftime("%H%M%S") + ".json")
-    ).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if removed:
+        stamp = datetime.now(timezone.utc)
+        audit = ROOT / "outputs/project_audit" / stamp.strftime("%Y%m%d_folder_cleanup")
+        audit.mkdir(parents=True, exist_ok=True)
+        (audit / stamp.strftime("cleanup_%H%M%S.json")).write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )
     print(
         json.dumps(
             {k: v for k, v in report.items() if k not in {"folders", "removed_caches"}},

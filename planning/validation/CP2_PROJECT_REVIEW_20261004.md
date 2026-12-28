@@ -1,6 +1,6 @@
 # CP2 project review — 4 October 2026
 
-The audit below is the original checkpoint. Later source edits, programme corrections, cloud deployment and verification are recorded in [the current repair status](CP2_REPAIR_STATUS_20261004.md); its status supersedes the original proposed-fix list.
+The audit below is the original checkpoint. Later source edits, programme corrections, cloud deployment and verification are recorded in [the current repair status](../CP2_REPAIR_STATUS_20261004.md); its status supersedes the original proposed-fix list.
 
 **Needs revision. Review coverage: Partial.** The reporting pipeline and frozen model run, but the project is not fully ready. High-impact source, prospective-evaluation and deployment gaps remain. Verified local fixes were made; no cloud deployment, source edits, model refit, future evaluation or client messaging occurred.
 

@@ -1,6 +1,6 @@
 # CP2 evaluation split comparison — 16 October 2026
 
-A new six-period, three-model comparison has now been run. See [the completed comparison](CP2_VALIDATED_MODEL_COMPARISON_20261016.md). The counts below describe the earlier stored experiment, not the newly executed folds.
+A new six-period, three-model comparison has now been run. See [the completed comparison](../CP2_VALIDATED_MODEL_COMPARISON_20261016.md). The counts below describe the earlier stored experiment, not the newly executed folds.
 
 ## What the 100-service result means
 

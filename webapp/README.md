@@ -1,6 +1,6 @@
 # Nomobug staff website
 
-See [current system and coverage](../planning/CP2_CURRENT_SYSTEM.md).
+[Interface and source files](DESIGN.md) · [Current system and coverage](../planning/CP2_CURRENT_SYSTEM.md)
 
 ## Live system
 

@@ -28,9 +28,9 @@ The main CP2 prediction target is a recorded corrective Calendar callback within
 30 days after a paid service. Callback planning includes recorded discretionary
 commercial returns without granting contractual warranty. The fixed prediction
 horizon does not shorten the entitlement periods above. See [the model
-guide](CP2_START_HERE.md) for the active model roles.
+guide](../CP2_START_HERE.md) for the active model roles.
 
 Coverage records must retain repeated 4x/6x/12x claims throughout the service
-programme. The [historical interval experiment](archive/model_evaluations/WARRANTY_COVERAGE_MODEL_EVALUATION.md)
+programme. The [historical interval experiment](../archive/model_evaluations/WARRANTY_COVERAGE_MODEL_EVALUATION.md)
 preserves that separate modelling investigation. A single post-final-service
 binary label would discard valid in-programme claims.

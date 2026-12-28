@@ -1,6 +1,6 @@
 # Deployed dashboard field reference — 1 October 2026
 
-Metadata-only schema read from the stable Gold views at 2026-09-30T16:22:30.167855+00:00. No customer records are reproduced here. Read the [build guide](CP2_DASHBOARD_BUILD_GUIDE.md), [finance/customer dictionary](CP2_METRIC_DICTIONARY.md), [operations dictionary](CP2_OPERATIONS_METRIC_DICTIONARY.md) and [model explanation](CP2_MODEL_EXPLAINED.md) for meanings, aggregation and limitations.
+Metadata-only schema read from the stable Gold views at 2026-09-30T16:22:30.167855+00:00. No customer records are reproduced here. Read the [build guide](CP2_DASHBOARD_BUILD_GUIDE.md), [finance/customer dictionary](../definitions/CP2_METRIC_DICTIONARY.md), [operations dictionary](../definitions/CP2_OPERATIONS_METRIC_DICTIONARY.md) and [model explanation](../CP2_MODEL_EXPLAINED.md) for meanings, aggregation and limitations.
 
 INTEGER/FLOAT/NUMERIC fields can contain counts, amounts, ratios or coordinates; choose aggregation by meaning, not by type alone. STRING fields are labels/metadata, DATE fields are reporting dates, TIMESTAMP fields record time, and BOOLEAN fields are yes/no. BigQuery mode NULLABLE means missing values are permitted.
 

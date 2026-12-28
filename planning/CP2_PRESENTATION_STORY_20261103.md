@@ -1,64 +1,34 @@
-> Review note, 12 November: this is a dated talk track, not the current operating policy. See CP2_PROJECT_REVIEW_20261112.md for corrected claims. Staff follow up with all customers; recorded returns are not automatically free warranty claims.
+# Return-visit ranking
 
-# Presentation story: problem, decision, model, proof
+Reviewing 254 of 1,270 services in descending score order reached **67 of the 108 recorded returns**. Reviewing the same number using the final-residential-service rule reached **56**. That is 11 additional returns in the review group, or about 10 percentage points more of all recorded returns.
 
-A talk track for the CP2 presentation. One problem runs through it; every part of the system appears only where it serves that problem.
+## How the models compared
 
-## 1. The problem (1 minute)
+The assessment covered services from 1 May to 1 October 2026. Each service had a complete 30-day outcome window. Every method ranked the same services, and each review group contained the highest-ranked fifth.
 
-- Working part-time at Nomobug, I kept seeing jobs marked as done come back as complaints and return visits.
-- The records confirm it: in the last 12 months about **18% of appointments, roughly 57 a month, were return visits** for work already done. Each one is unpaid team time, a disrupted schedule and a customer who trusts us less.
-- Management could sense where problems came from but could not prove it: sales, bookings, warranty visits and payments sat in separate Sheets tabs and six Calendars.
+| Method | Returns in the group | Share of all 108 returns | ROC AUC | Average precision |
+| --- | ---: | ---: | ---: | ---: |
+| Logistic regression | 67 | 62.0% | 0.811 | 0.277 |
+| Random forest | 67 | 62.0% | 0.788 | 0.219 |
+| Final residential service rule | 56 | 51.9% | 0.728 | 0.194 |
+| Random order, fixed seed | 23 | 21.3% | 0.502 | 0.088 |
 
-## 2. What I built to see the problem (1 minute)
+The logistic model and the random forest tied at the 20% review workload. The logistic model had higher average precision across the ranked list and a higher ROC AUC. Its 13 inputs also allow a reviewer to trace each contribution to a score. The estimated 95% interval for the gain over the rule was about 2 to 17 percentage points at this workload.
 
-- A checked pipeline: Sheets and Calendar, immutable snapshots, BigQuery, tests and reconciliation, then the dashboard and the staff portal.
-- This is the foundation, not the headline. It is what makes it possible to link every return visit to the sale and service it came from.
+## How a score is calculated
 
-## 3. What the data showed (1 minute)
+The [study script](../scripts/research_return_risk_20261103.py) selected the logistic configuration using validation average precision, then fitted it on 3,784 development and validation services through 31 March 2026. Sales in the assessment were excluded from fitting. The [saved model](../webapp/models/return_risk_v1.json) contains the parameters and the comparison table under `evaluation.compare`.
 
-- Returns are not random. After the **first service of a programme only 2%** come back. After the **final service of a residential programme, 20%** do, because that is when the 30-day warranty window opens and the customer is judging the result.
-- Earlier returns at the same address or in the same programme roughly double the odds again.
-- Weather and area, which the proposal expected to matter, did not improve the predictions. That is a finding in itself.
+1. [features](../webapp/return_risk.py) derives 13 values from programme position, premise type, price, prior returns, time since the previous service and pest group.
+2. `score_details` subtracts the fitted mean from each value, divides by the fitted scale and multiplies by its coefficient.
+3. The intercept plus those contributions gives the log odds, `z`. The estimated probability is `1 / (1 + exp(-z))`. An illustrative `z` of −1 gives 26.9%, displayed as 27%.
 
-## 4. The model (2 minutes)
+The review position depends on the resulting score. A service can keep the same probability while its position changes as other services enter the list.
 
-- **Return-visit risk score:** for every paid service, the chance that the same customer needs a return visit within 30 days.
-- A logistic regression on 13 inputs known before the visit (programme position, premise, package, earlier returns, gap since the last service, pest group). It is chosen because it is explainable: each factor has a clear multiplier staff can understand, and it beat a 90-input random forest anyway.
-- Built properly: inputs and settings chosen on November 2025 to March 2026 only, model frozen, then assessed on May to October 2026, held out from this model fitting, with 30-day gaps and no sale in two periods.
+## What the result supports
 
-## 5. Proof (2 minutes): the one chart to show
+The top group had an average predicted probability of 21.3%. Its observed return rate was 67 out of 254, or 26.4%. The 62.0% figure above uses a different denominator, all 108 recorded returns. It measures how many of those returns the group included.
 
-"If staff can check only 1 in 5 services, how many future returns do they reach?"
+The prototype can help order routine follow-up. A recorded return alone cannot establish entitlement to free treatment or prove that an earlier call would prevent a return. Nomobug has not adopted the system for daily work. The [prospective audit](CP2_NOVEMBER30_FINISH.md) explains why the project reports historical performance separately.
 
-| Approach | Returns caught by checking 20% of services |
-|---|---:|
-| Random | 21% |
-| Simple rule (final residential service) | 52% |
-| **Return-risk score** | **62%** (78% at 30%) |
-
-- AUC 0.81 (95% range 0.77 to 0.85) on 1,270 services and 108 returns.
-- Why not "accuracy": predicting "no return" every time is already 91% accurate and catches nothing. The question that matters is how many returns the team can reach with limited effort.
-- Calibration remains limited: the top fifth predicted 21% and recorded 26%. It undercounted total returns by about 17%, so predicted totals must not be used as a reliable staffing forecast.
-
-## 6. How Nomobug uses it (1 minute)
-
-1. **Before the visit:** high-risk jobs on tomorrow's schedule get a note for the technician (extra time, check harbourage areas, clear aftercare advice).
-2. **Day 10 check-in:** a short call or WhatsApp to the highest-risk customers, before most return calls arrive (most calls come in the third and fourth week).
-3. **Capacity:** the sum of the chances is the expected number of return visits, so the booking calendar keeps room for them.
-
-The other portal tools support these actions: Follow-ups for the check-ins, the Booking calendar for capacity, the maps to see where returns cluster, and Customer history to look up a flagged customer.
-
-## 7. Honest limits and next step (1 minute)
-
-- A recorded return visit is not proof the pests came back.
-- The score ranks risk; it has not yet been shown that early check-ins reduce returns. The next step is a small pilot: check in with half of the high-risk customers and compare return rates.
-- The 30 November check found incomplete coverage in every prospective cohort. In the exploratory recovery subset, the challenger ranked two of three recorded warranty signals among its 20 highest-risk services. The subset covered 97 services.
-
-## Likely questions
-
-- *Why is the historical ranking the main result?* It was tested on 1,270 services and 108 returns after selection on a separate validation period. The October recovery subset had three warranty signals, and the challenger missed all three at its preset alert threshold.
-- *Isn't the rule almost as good?* The rule is a strong baseline, which is why it is shown. The score adds 10 percentage points at the same effort (95% range +2 to +17) and also ranks the services the rule ignores.
-- *Could you get higher?* The random forest on every available input, including weather, flood and land-cover data, did not beat the simple score, and earlier studies of gradient boosting and pest-specific models found the same range. The limit is what the records capture (no treatment detail, no confirmed pest on the return visit), not the algorithm.
-
-Evidence: `outputs/model_validation/20261103_return_risk/Summary.md`. Portal page: Return-visit risk.
+[Demo guide](CP2_DEMO_GUIDE.md) · [All three models](CP2_START_HERE.md) · [Scoring tests](../tests/test_return_risk.py)

@@ -3,65 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nomobug Capstone Project — Open project</title>
+  <title>Nomobug · Capstone project</title>
+  <link rel="icon" href="webapp/static/favicon.ico">
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0; background: #f5f7fa; color: #182333; font: 1rem/1.55 system-ui, sans-serif; }
-    main { max-width: 68rem; margin: 3rem auto; padding: 0 1.25rem 2rem; }
-    h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
-    h2 { margin: 0 0 .65rem; font-size: 1.23rem; }
-    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
-    section { padding: 1.1rem 1.25rem; border: 1px solid #dae0e7; border-radius: .65rem; background: #fff; }
-    .submission { background: #edf5ff; border-color: #c1d6f0; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li + li { margin-top: .65rem; }
-    a { color: #204d82; text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid #204d82; outline-offset: .2em; }
-    .formats { color: #4d5c6e; margin-left: .25rem; white-space: nowrap; font-size: .89rem; }
+    @font-face{font-family:Madefor;src:url("webapp/static/wix-madefor-text.woff2") format("woff2");font-display:swap}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:#f5f7fb;color:#182943;font:1rem/1.5 Madefor,system-ui,sans-serif}
+    main{max-width:66rem;margin:auto;padding:clamp(18px,5vw,64px) 20px}
+    header,nav,li{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+    header,li{justify-content:space-between}
+    header{border-bottom:1px solid #dce3ee;padding-bottom:22px;margin-bottom:24px}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.2;letter-spacing:-.035em}
+    h2{font-size:1.18rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+    h2 span{font-size:.8rem;letter-spacing:.06em;color:#4056ae;background:#edf1ff;padding:5px 9px;border-radius:7px}
+    p{margin-top:6px;font-size:.94rem;color:#546783}
+    a{color:#394fa5;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+    a:hover{color:#182f8c}
+    a:focus-visible{outline:3px solid #6179dc;outline-offset:3px}
+    nav a,li span a{display:inline-block;text-decoration:none;border:1px solid #ced8ea;background:#fff;border-radius:8px;font-size:.9rem;padding:9px 13px}
+    nav a:hover,li span a:hover{background:#edf2ff}
+    nav a:first-child{background:#4057b5;color:white;border-color:#4057b5}
+    nav a:first-child:hover{background:#30459e}
+    .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:18px}
+    section{padding:22px;border:1px solid #dce3ee;border-radius:15px;background:#fff;box-shadow:0 4px 12px #29477e05}
+    ul{list-style:none;padding:0;margin:15px 0 0}
+    li{border-top:1px solid #e7ecf4;min-height:49px;padding:9px 0}
+    li:last-child{padding-bottom:0}
+    li span{display:flex;gap:6px}
+    li span a{font-size:.86rem;padding:5px 10px}
+    footer{margin-top:22px;font-size:.92rem;color:#4a607e}
   </style>
 </head>
 <body>
 <main>
-  <h1>Nomobug Capstone Project</h1>
+  <header>
+    <div><h1>Nomobug Capstone</h1><p>Service follow-up, bookings and staffing</p></div>
+    <nav aria-label="Project links">
+      <a href="https://cp2-portal-fav22krh7q-as.a.run.app/#overview">Open portal ↗</a>
+      <a href="https://github.com/Thevesh-Chandran/Capstone-Project-x-Nomobug">GitHub ↗</a>
+      <a href="FILE_GUIDE.html">Find a file</a>
+    </nav>
+  </header>
   <div class="groups">
-    <section class="submission" data-local hidden>
-      <h2>Submission</h2>
+    <section data-local hidden>
+      <h2><span>01</span> Submission</h2>
       <ul>
-        <li><a href="outputs/submission/Submission%20files.html">Final report, logbook and submission checklist</a></li>
-        <li><a href="outputs/submission/Nomobug%20CP2%20Poster%20A1%20Print.pdf">Poster print PDF</a></li>
-        <li>Presentation <span class="formats"><a href="outputs/submission/Nomobug%20Final%20Presentation%2020261116%20Refined.pptx">PowerPoint</a> · <a href="outputs/submission/Nomobug%20Final%20Presentation%2020261116%20Refined.pdf">PDF</a></span></li>
+        <li>Final report <span><a href="docs/01%20Submission/FR_24017717.pdf" aria-label="Final report PDF">PDF</a><a href="docs/01%20Submission/FR_24017717.docx" aria-label="Final report Word">Word</a></span></li>
+        <li>Signed logbook <span><a href="docs/01%20Submission/LG_24017717.pdf" aria-label="Signed logbook PDF">PDF</a><a href="docs/01%20Submission/LG_24017717.docx" aria-label="Signed logbook Word">Word</a></span></li>
+        <li>Final poster <span><a href="docs/01%20Submission/Nomobug%20CP2%20Poster%20A1%20Print.pdf">A1 print PDF</a></span></li>
       </ul>
     </section>
     <section>
-      <h2>Project walkthrough</h2>
+      <h2><span>02</span> SPARK presentation</h2>
       <ul>
-        <li data-local hidden><a href="docs/6%20Simplified%20Project%20Walkthrough/Simplified%20Project%20Walkthrough.code-workspace">Open Simplified Project Walkthrough in VS Code</a>. Use <strong>Tasks: Run Task</strong> to run model comparisons, open saved charts, or start the local portal and Evidence dashboard.</li>
-        <li data-local hidden><a href="docs/6%20Simplified%20Project%20Walkthrough/Full%20Project%20Source.code-workspace">Open Full Project Source in VS Code</a></li>
-        <li><a href="https://cp2-portal-964813222593.asia-southeast1.run.app/#overview">Live project portal</a></li>
+        <li data-local hidden>Rehearsal script <span><a href="docs/02%20SPARK%20presentation/SPARK%20rehearsal.html">Open</a><a href="docs/02%20SPARK%20presentation/SPARK%20rehearsal.pdf">PDF</a></span></li>
+        <li><a href="planning/CP2_DEMO_GUIDE.md">Live demo guide</a></li>
+        <li>Offline views <span><a href="project_guide/readme/overview.jpg">Overview</a><a href="project_guide/readme/bookings-staffing.jpg">Staffing</a><a href="project_guide/readme/sales-maps.jpg">Map</a></span></li>
       </ul>
     </section>
     <section>
-      <h2>Models and evidence</h2>
+      <h2><span>03</span> Code walkthrough</h2>
       <ul>
-        <li><a href="project_guide/models/index.html">Model results and inputs</a></li>
-        <li><a href="notebooks/README.md">Data and model notebooks</a></li>
-        <li data-local hidden><a href="docs/2%20Final%20Report/CP2%20Detailed%20Evidence%20Register.md">Report evidence register</a></li>
+        <li data-local hidden>VS Code <span><a href="docs/03%20Code%20walkthrough/Simplified%20Project%20Walkthrough.code-workspace">Simplified</a><a href="docs/03%20Code%20walkthrough/Full%20Project%20Source.code-workspace">Full project</a></span></li>
+        <li>Data and models <span><a href="dbt/models/">SQL</a><a href="scripts/">Python</a><a href="notebooks/">Notebooks</a></span></li>
+        <li>Interface <span><a href="webapp/static/">Staff portal</a><a href="dashboard/pages/">Evidence pages</a></span></li>
       </ul>
     </section>
     <section>
-      <h2>System and code</h2>
+      <h2><span>04</span> Results and evidence</h2>
       <ul>
-        <li><a href="README.md">Project overview and architecture</a></li>
-        <li><a href="planning/CP2_CURRENT_SYSTEM.md">Current system and data flow</a></li>
-        <li><a href="dashboard/README.md">Evidence dashboard</a></li>
-        <li><a href="project_guide/Project_Structure.md">Folder map</a> · <a href="FILE_GUIDE.html">Search project files</a></li>
+        <li><a href="project_guide/models/index.html">Model inputs and comparisons</a></li>
+        <li><a href="planning/CP2_CURRENT_SYSTEM.md">System architecture and refresh schedule</a></li>
+        <li data-local hidden><a href="docs/04%20Project%20evidence/CP2%20Detailed%20Evidence%20Register.md">Report evidence register</a><a href="docs/05%20CP1/">CP1 files</a></li>
       </ul>
     </section>
   </div>
+  <footer>Use aggregate views for the demo. Customer records and credentials stay private.</footer>
 </main>
 <script>
   if (location.protocol === 'file:') {
-    for (const link of document.querySelectorAll('[data-local]')) link.hidden = false;
+    for (const item of document.querySelectorAll('[data-local]')) item.hidden = false;
   }
 </script>
 </body>

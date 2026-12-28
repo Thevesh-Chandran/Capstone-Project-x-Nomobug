@@ -30,9 +30,11 @@ The notebooks replay pinned evidence. They do not claim new training, fresh sour
 | `data` | Private source and derived data | Local reproduction |
 | `secrets`, `.env` | Credentials | Private; never share |
 | `.venv` | Python environment | Runtime |
-| `outputs/submission` | Current CP2 report, logbook, poster and presentation | Submission and presentation |
-| `docs` | CP1 documents, CP2 evidence register and supervisor walkthrough | Report evidence and meeting preparation |
-| `tmp` | Temporary working files | Local troubleshooting |
+| `docs/01 Submission` | Final report, signed logbook and poster | Private submission files |
+| `docs/02 SPARK presentation` | Rehearsal script in HTML and PDF | Poster and laptop demo |
+| `docs/03 Code walkthrough` | Two VS Code workspaces and links to original files | Source walkthrough |
+| `docs/04 Project evidence` | Register, supporting notes and project plan | Academic evidence |
+| `docs/05 CP1` | Original proposal and logbook | First project phase |
 
 ## Main executable files
 
@@ -61,7 +63,7 @@ Do not run the whole scripts folder. Some commands publish, request sign-in, dep
 
 ## Names and compatibility
 
-The refreshed [file guide](../FILE_GUIDE.html) groups the current source files by project area and links all eleven notebook chapters. [Folder_Sizes.csv](Folder_Sizes.csv) records storage usage in the checkout where it was generated. Rebuild navigation without retraining or notebook execution using `python -m scripts.refresh_project_file_guide`; add `--clean-caches` to remove only regenerable Python/test caches outside protected evidence folders.
+The refreshed [file guide](../FILE_GUIDE.html) groups the current source files by project area and links all eleven notebook chapters. [Folder_Sizes.csv](Folder_Sizes.csv) summarises the tracked project files. Local data, credentials and generated caches are excluded. Rebuild navigation without retraining or notebook execution using `python -m scripts.refresh_project_file_guide`; add `--clean-caches` to remove only regenerable Python/test caches outside protected evidence folders.
 
 The hosted workspace uses the [Evidence dashboard](../dashboard/README.md). See [current system and coverage](../planning/CP2_CURRENT_SYSTEM.md) for deployment and reporting details.
 

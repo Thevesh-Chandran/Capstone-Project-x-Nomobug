@@ -359,7 +359,7 @@ Staff website,webapp/analytics.py,"Business-intelligence summary: descriptive, p
 Staff website,webapp/booking.py,Calendar-fit booking options. No Calendar writes or learned accuracy claims.
 Staff website,webapp/business.py,"Business reporting at sale, programme and appointment grains."
 Staff website,webapp/data.py,"Fixed, bounded reads from approved aggregate Gold views."
-Staff website,webapp/DESIGN.md,Interface design
+Staff website,webapp/DESIGN.md,Nomobug interface
 Staff website,webapp/followup.py,Read-only staff review queue from recorded contract facts.
 Staff website,webapp/geography.py,Server-side geographic evaluation of saved historical predictions.
 Staff website,webapp/LUCIDE_LICENSE.txt,LUCIDE LICENSE
@@ -448,11 +448,11 @@ Evidence dashboard,dashboard/sources/nomobug/spatial_area.sql,spatial area
 Evidence dashboard,dashboard/sources/nomobug/staffing.sql,staffing
 Evidence dashboard,dashboard/sources/nomobug/team_weekly.sql,team weekly
 Evidence dashboard,dashboard/sources/nomobug/weather_monthly.sql,weather monthly
-Legacy reporting assets,frontend/dashboard/dashboard.css,dashboard
-Legacy reporting assets,frontend/dashboard/dashboard.js,dashboard
-Legacy reporting assets,frontend/dashboard/index.html,index
-Legacy reporting assets,frontend/dashboard/README.md,Business dashboard frontend
-Legacy reporting assets,frontend/dashboard/vercel.json,vercel
+Static report assets,frontend/dashboard/dashboard.css,dashboard
+Static report assets,frontend/dashboard/dashboard.js,dashboard
+Static report assets,frontend/dashboard/index.html,index
+Static report assets,frontend/dashboard/README.md,Business dashboard frontend
+Static report assets,frontend/dashboard/vercel.json,vercel
 Container builds,deploy/cloudbuild.collector.yaml,cloudbuild.collector
 Container builds,deploy/cloudbuild.oauth-info.yaml,cloudbuild.oauth info
 Container builds,deploy/cloudbuild.planning.yaml,cloudbuild.planning
@@ -510,6 +510,7 @@ Rules and protocols,config/warranty_prospective_experiment_v2.json,warranty pros
 Rules and protocols,config/warranty_risk_model_v1.json,warranty risk model v1
 Rules and protocols,config/warranty_risk_model_v2.json,warranty risk model v2
 Rules and protocols,config/warranty_risk_model_v3.json,warranty risk model v3
+Tests,tests/booking_calendar_ui.cjs,booking calendar ui
 Tests,tests/test_2026_training_comparison.py,test 2026 training comparison
 Tests,tests/test_access.py,test access
 Tests,tests/test_additional_model_research.py,Check time boundaries rather than whether a model fits its own output.
@@ -623,6 +624,7 @@ Tests,tests/test_warranty_risk_prospective.py,test warranty risk prospective
 Tests,tests/test_warranty_validation_splits.py,test warranty validation splits
 Tests,tests/test_workspace.py,test workspace
 Tests,tests/test_worldcover_context.py,Offline checks for bounded COG reading and land-cover missing-data semantics.
+Tests,tests/workspace_ui.cjs,workspace ui
 Hosting,infra/alerts/README.md,Email alert when the daily reporting job fails
 Hosting,infra/alerts/reporting_job_alert_policy.json,reporting job alert policy
 Hosting,infra/bootstrap_cp2.ps1,bootstrap cp2
@@ -638,9 +640,6 @@ Hosting,infra/setup_portal.ps1,setup portal
 Specifications and dated records,planning/archive/implementation/B2B_SALES_PAYMENTS_MAPPING.md,B2B / Sales / Payments: live profiling checkpoint
 Specifications and dated records,planning/archive/implementation/bigquery_migration.md,BigQuery primary; Neon retained
 Specifications and dated records,planning/archive/implementation/CALENDAR_MATCHING_RULES.md,Calendar-to-customer matching rules
-Specifications and dated records,planning/archive/implementation/CP2_IMPLEMENTATION_GUIDE_20260903.md,CP2 Implementation Guide
-Specifications and dated records,planning/archive/implementation/cp2_plan_before_zero_cost_revision.md,Historical CP2 Plan — Superseded 3 September 2026
-Specifications and dated records,planning/archive/implementation/CP2_SEP_NOV_IMPLEMENTATION_PLAN.md,Nomobug CP2: Active Implementation Plan
 Specifications and dated records,planning/archive/implementation/LOCATION_VALIDATION.md,Calendar location validation gate
 Specifications and dated records,planning/archive/implementation/OPERATIONAL_BRONZE_BATCH.md,Complete operational Bronze batch
 Specifications and dated records,planning/archive/implementation/OPERATIONAL_SILVER_BATCH.md,Operational Silver: complete source snapshot batch
@@ -660,106 +659,78 @@ Specifications and dated records,planning/archive/model_evaluations/WARRANTY_LAB
 Specifications and dated records,planning/archive/model_evaluations/WARRANTY_REVIEW_FINDINGS.md,Warranty review findings — 27 September 2026
 Specifications and dated records,planning/archive/README.md,Preserved CP2 evidence
 Specifications and dated records,planning/BIGQUERY_START_HERE.md,Current warehouse catalogue · 25 October 2026
-Specifications and dated records,planning/CODEX_TASKS_20261102.md,CODEX TASKS 20261102
 Specifications and dated records,planning/CP2_ADDITIONAL_MODEL_RESEARCH_20261015.md,Additional predictive models — research completed 15 October 2026
 Specifications and dated records,planning/CP2_AGE_HOLIDAY_RESEARCH_20261018.md,Settlement age and holiday follow-up — 18 October2026
 Specifications and dated records,planning/CP2_AI_ASSISTANT_REMOVAL_20261101.md,AI assistant removal — 1 November 2026
-Specifications and dated records,planning/CP2_APPROVED_THEME_20261016.md,"Approved black, white and blue website theme"
 Specifications and dated records,planning/CP2_ASSISTANT_SPEED_20261016.md,Assistant speed release — 16 October 2026
 Specifications and dated records,planning/CP2_BROAD_MODEL_REVIEW.md,Broad model improvement review — 1 October 2026
-Specifications and dated records,planning/CP2_BUSINESS_KPI_VALIDATION.md,CP2 business KPI validation — 28 September 2026
 Specifications and dated records,planning/CP2_CALENDAR_APPOINTMENT_POLICY.md,Calendar cancellations and temporary appointments
 Specifications and dated records,planning/CP2_CALLBACK_RECORDING_GUIDE.md,CP2: useful structured records for the next model
 Specifications and dated records,planning/CP2_CHECKIN_PILOT_PROTOCOL_20261104.md,Check-in pilot protocol (checkin_pilot_v1)
-Specifications and dated records,planning/CP2_CLEANUP_NOTES_20261104.md,"Project clean-up notes, 4 November 2026"
 Specifications and dated records,planning/CP2_COLLECTION_AND_AI_RESOLUTION_20261015.md,Collection and assistant resolution — 15 October 2026
 Specifications and dated records,planning/CP2_COMPLETE_SYSTEM_DESIGN.md,"Complete system design — proposal, 14 October 2026"
 Specifications and dated records,planning/CP2_COMPLETION_STATUS.md,CP2 status
 Specifications and dated records,planning/CP2_CORRECTED_MODEL_CANDIDATES_V5.md,Corrected callback model comparison v5
 Specifications and dated records,planning/CP2_CURRENT_SYSTEM.md,Current system and coverage
 Specifications and dated records,planning/CP2_DAILY_GEOCODING.md,Daily address mapping
-Specifications and dated records,planning/CP2_DASHBOARD_BUILD_GUIDE.md,Nomobug dashboard — build guide
-Specifications and dated records,planning/CP2_DASHBOARD_FIELD_REFERENCE.md,Deployed dashboard field reference — 1 October 2026
 Specifications and dated records,planning/CP2_DASHBOARD_HANDOFF.md,Current dashboard handoff — 14 October 2026
 Specifications and dated records,planning/CP2_DASHBOARD_MOCKUP_IMPLEMENTATION_20261015.md,Approved dashboard implementation — 15 October 2026
-Specifications and dated records,planning/CP2_DASHBOARD_USABILITY_TEST.md,Short management usability test
 Specifications and dated records,planning/CP2_DEMO_GUIDE.md,CP2 demonstration guide
-Specifications and dated records,planning/CP2_DOCUMENT_MAINTENANCE.md,CP2 document maintenance
 Specifications and dated records,planning/CP2_ENVIRONMENTAL_FEATURE_NOTES.md,"Environmental features: sources, coverage and timing"
 Specifications and dated records,planning/CP2_EXPANDED_MODEL_RESEARCH_20261018.md,Expanded model research — 18 October 2026
-Specifications and dated records,planning/CP2_FINAL_HANDOVER_20261016.md,CP2 handover — 16 October 2026
-Specifications and dated records,planning/CP2_FINAL_REPORT_DRAFT.md,Nomobug management and decision-support system
-Specifications and dated records,planning/CP2_FIRST_SERVICE_CHALLENGER.md,First-service challenger: completed exploratory comparison
-Specifications and dated records,planning/CP2_FOLDER_CLEANUP.md,Project folder cleanup — 4 October 2026
-Specifications and dated records,planning/CP2_GOAL_COVERAGE_AUDIT.md,CP2 goal coverage audit
-Specifications and dated records,planning/CP2_IMPLEMENTATION_STATUS_20261011.md,CP2 decision-support implementation — 11 October 2026
-Specifications and dated records,planning/CP2_IMPLEMENTATION_STATUS_20261012.md,CP2 status â€” 12 October 2026
 Specifications and dated records,planning/CP2_LARGER_SHORTLIST_20261018.md,Larger shortlist comparison — 18 October 2026
-Specifications and dated records,planning/CP2_LIVE_PIPELINE_OPERATIONS.md,CP2 local refresh and future evaluation
 Specifications and dated records,planning/CP2_MAIN_MODEL_REVIEW_20261028.md,Main model review — 28 October 2026
-Specifications and dated records,planning/CP2_MANAGEMENT_RELEASE_20261104.md,Management website release — 4 November 2026
-Specifications and dated records,planning/CP2_METRIC_DICTIONARY.md,CP2 metric dictionary — management meaning
 Specifications and dated records,planning/CP2_MODEL_EXPLAINED.md,CP2 model explained — 1 October 2026
-Specifications and dated records,planning/CP2_MODEL_PAGE_CLARITY_20261104.md,Model page clarity
 Specifications and dated records,planning/CP2_MODEL_SEARCH_20261021.md,Model research addendum — 21 October 2026
-Specifications and dated records,planning/CP2_MODEL_VALIDATION_NOTES.md,Model validation repair — 4 October 2026
 Specifications and dated records,planning/CP2_MODEL_YES_NO_EVALUATION_20261016.md,Predicting a recorded return within 30 days — evaluation update
-Specifications and dated records,planning/CP2_NON_DASHBOARD_STATUS_20261015.md,Non-dashboard work — 15 October 2026
-Specifications and dated records,planning/CP2_NOVEMBER30_FINISH.md,Finish the prospective test by 30 November 2026
+Specifications and dated records,planning/CP2_NOVEMBER30_FINISH.md,Prospective evaluation on 30 November 2026
 Specifications and dated records,planning/CP2_OCTOBER10_COLLECTION_REPAIR.md,Collection repair declared 9 October 2026
 Specifications and dated records,planning/CP2_OCTOBER5_TEST.md,Separate 5 October prospective test
 Specifications and dated records,planning/CP2_OCTOBER_SUBMISSION.md,CP2 October submission record
-Specifications and dated records,planning/CP2_OFFICIAL_BRAND_20261016.md,Official branding and mockup styling
 Specifications and dated records,planning/CP2_OPERATIONAL_MODEL_SEARCH_20261102.md,"Operational model search, 2 November 2026"
-Specifications and dated records,planning/CP2_OPERATIONS_METRIC_DICTIONARY.md,"CP2 operations, geography, weather and quality metrics"
-Specifications and dated records,planning/CP2_OWNER_REVIEW.md,CP2 — items for owner review
 Specifications and dated records,planning/CP2_PARTIAL_EVALUATION_20261101.md,Partial pest-return evaluation — 1 November 2026
-Specifications and dated records,planning/CP2_PAYMENT_RECONCILIATION_REVIEW.md,"SALES, PAYMENTS and Recurring Payments reconciliation — 4 October 2026"
 Specifications and dated records,planning/CP2_PLANNING_FORECAST_OPERATIONS.md,Planning forecasts — 21 October 2026
 Specifications and dated records,planning/CP2_PORTAL_IMPLEMENTATION_STATUS_20261014.md,CP2 portal handoff — 14 October 2026
-Specifications and dated records,planning/CP2_PRESENTATION_STORY_20261103.md,"Presentation story: problem, decision, model, proof"
-Specifications and dated records,planning/CP2_PROJECT_HANDOVER_20261102.md,"Project handover, 2 November 2026"
-Specifications and dated records,planning/CP2_PROJECT_HISTORY.md,Nomobug CP2 — implementation history
-Specifications and dated records,planning/CP2_PROJECT_REVIEW_20261004.md,CP2 project review — 4 October 2026
+Specifications and dated records,planning/CP2_PRESENTATION_STORY_20261103.md,Return-visit ranking
 Specifications and dated records,planning/CP2_PROJECT_REVIEW_20261112.md,CP2 project review
-Specifications and dated records,planning/CP2_PROJECT_VALUE_PLAN_20261011.md,CP2: making the project useful and defensible
-Specifications and dated records,planning/CP2_RECURRING_PAYMENTS_DASHBOARD_GUIDE.md,Page 11 — Recurring payments and staff reminders
 Specifications and dated records,planning/CP2_RECURRING_PAYMENTS_REVIEW.md,Recurring payment tracking review
-Specifications and dated records,planning/CP2_REFRESH_REPAIR_20261104.md,Reporting refresh repair — 4 November 2026
-Specifications and dated records,planning/CP2_REMAINING_RESOLUTION_20261004.md,Remaining issues: resolution and evidence limits
-Specifications and dated records,planning/CP2_REMAINING_TASKS_20261102.md,"the development workspace tasks from the the separate development session session, 2 November 2026"
 Specifications and dated records,planning/CP2_REPAIR_STATUS_20261004.md,CP2 repair status — 4 October 2026
 Specifications and dated records,planning/CP2_RETURN_RISK_UPDATE_20261104.md,Return-visit risk update — 4 November 2026
-Specifications and dated records,planning/CP2_SCOPE_AND_DELIVERABLES.md,Nomobug CP2 scope and deliverables
-Specifications and dated records,planning/CP2_SERVICE_PROGRAMME_REPAIR.md,Linked service programme repair
-Specifications and dated records,planning/CP2_SERVICE_WORKFLOW_20261104.md,Service follow-up workspace
-Specifications and dated records,planning/CP2_SOURCE_REPAIR_20261004.md,Source formula repair — 4 October 2026
-Specifications and dated records,planning/CP2_SPLIT_COMPARISON_20261016.md,CP2 evaluation split comparison — 16 October 2026
-Specifications and dated records,planning/CP2_START_HERE.md,CP2: current model
+Specifications and dated records,planning/CP2_START_HERE.md,Model guide
 Specifications and dated records,planning/CP2_TARGET_RESEARCH_20261017.md,Return-prediction alternatives — 17 October 2026
 Specifications and dated records,planning/CP2_THAS_PROGRAMME_REPAIR_20261011.md,THAS service programme correction — 11 October 2026
-Specifications and dated records,planning/CP2_UNRESOLVED_SOURCE_FACTS.md,Source facts that remain unknown
 Specifications and dated records,planning/CP2_VALIDATED_MODEL_COMPARISON_20261016.md,Validated historical model comparison — 16 October 2026
-Specifications and dated records,planning/CP2_VERIFICATION_20261017.md,CP2 verification — 17 October 2026
 Specifications and dated records,planning/CP2_WAREHOUSE_RELEASE_CATALOGUE.md,Warehouse release catalogue
 Specifications and dated records,planning/CP2_WEBSITE_ACCEPTANCE_20261015.md,"Website acceptance — 15 October, handover 16 October 2026"
 Specifications and dated records,planning/CP2_WEBSITE_ACCEPTANCE_20261018.md,Website acceptance — 18 October 2026
 Specifications and dated records,planning/CP2_WEBSITE_ACCESS.md,Website access — Google sign-in only
-Specifications and dated records,planning/CP2_WEBSITE_FEATURE_REVIEW_20261102.md,Website feature review — 2 November 2026
-Specifications and dated records,planning/CP2_WEBSITE_REFINEMENT_20261016.md,Website refinement — 16 October 2026
-Specifications and dated records,planning/CP2_WEBSITE_REPAIR_20261016.md,Website repair and assistant latency check — 16 October 2026
-Specifications and dated records,planning/CP2_WEBSITE_VISUAL_AND_DATA_AUDIT_20261102.md,Website visual and data audit — 2 November 2026
-Specifications and dated records,planning/CP2_WORK_QUEUE_LAYOUT.md,Work page layout
-Specifications and dated records,planning/CP2_WORKSPACE_DESIGN_20261016.md,Workspace design release — 16 October 2026
 Specifications and dated records,planning/CP2_WORKSPACE_PURPOSE.md,Nomobug decision workspace — 25 October 2026
-Specifications and dated records,planning/DASHBOARD_AND_WEBSITE_BUILD_SPEC.md,Dashboard and website — agreed split and map specification
-Specifications and dated records,planning/deferred/LOOKER_STUDIO_BUILD_SPEC.md,Nomobug Looker Studio build specification
-Specifications and dated records,planning/deferred/README.md,Deferred work
-Specifications and dated records,planning/PROJECT_ORGANISATION.md,Current organisation
+Specifications and dated records,planning/definitions/CP2_METRIC_DICTIONARY.md,CP2 metric dictionary — management meaning
+Specifications and dated records,planning/definitions/CP2_OPERATIONS_METRIC_DICTIONARY.md,"CP2 operations, geography, weather and quality metrics"
+Specifications and dated records,planning/definitions/CP2_OWNER_REVIEW.md,CP2 — items for owner review
+Specifications and dated records,planning/definitions/CP2_PAYMENT_RECONCILIATION_REVIEW.md,"SALES, PAYMENTS and Recurring Payments reconciliation — 4 October 2026"
+Specifications and dated records,planning/definitions/CP2_SCOPE_AND_DELIVERABLES.md,Nomobug CP2 scope and deliverables
+Specifications and dated records,planning/definitions/CP2_SERVICE_PROGRAMME_REPAIR.md,Linked service programme repair
+Specifications and dated records,planning/definitions/CP2_UNRESOLVED_SOURCE_FACTS.md,Source facts that remain unknown
+Specifications and dated records,planning/definitions/WARRANTY_POLICY_RULES.md,Confirmed warranty policy rules
 Specifications and dated records,planning/protocol_archive/cp2_october10_before_extension.json,cp2 october10 before extension
-Specifications and dated records,planning/README.md,CP2 model files
-Specifications and dated records,planning/WARRANTY_POLICY_RULES.md,Confirmed warranty policy rules
-Specifications and dated records,planning/WRITING_VOICE_GUIDE.md,Nomobug Writing Voice Guide
+Specifications and dated records,planning/README.md,Nomobug project documentation
+Specifications and dated records,planning/reporting/CP2_DASHBOARD_BUILD_GUIDE.md,Nomobug dashboard — build guide
+Specifications and dated records,planning/reporting/CP2_DASHBOARD_FIELD_REFERENCE.md,Deployed dashboard field reference — 1 October 2026
+Specifications and dated records,planning/reporting/CP2_DASHBOARD_USABILITY_TEST.md,Short management usability test
+Specifications and dated records,planning/reporting/CP2_RECURRING_PAYMENTS_DASHBOARD_GUIDE.md,Page 11 — Recurring payments and staff reminders
+Specifications and dated records,planning/validation/CP2_BUSINESS_KPI_VALIDATION.md,CP2 business KPI validation — 28 September 2026
+Specifications and dated records,planning/validation/CP2_FIRST_SERVICE_CHALLENGER.md,First-service challenger: completed exploratory comparison
+Specifications and dated records,planning/validation/CP2_GOAL_COVERAGE_AUDIT.md,CP2 goal coverage audit
+Specifications and dated records,planning/validation/CP2_LIVE_PIPELINE_OPERATIONS.md,CP2 local refresh and future evaluation
+Specifications and dated records,planning/validation/CP2_MODEL_VALIDATION_NOTES.md,Model validation repair — 4 October 2026
+Specifications and dated records,planning/validation/CP2_PROJECT_HISTORY.md,Nomobug CP2 — implementation history
+Specifications and dated records,planning/validation/CP2_PROJECT_REVIEW_20261004.md,CP2 project review — 4 October 2026
+Specifications and dated records,planning/validation/CP2_REFRESH_REPAIR_20261104.md,Reporting refresh repair — 4 November 2026
+Specifications and dated records,planning/validation/CP2_REMAINING_RESOLUTION_20261004.md,Remaining issues: resolution and evidence limits
+Specifications and dated records,planning/validation/CP2_SOURCE_REPAIR_20261004.md,Source formula repair — 4 October 2026
+Specifications and dated records,planning/validation/CP2_SPLIT_COMPARISON_20261016.md,CP2 evaluation split comparison — 16 October 2026
+Specifications and dated records,planning/validation/CP2_VERIFICATION_20261017.md,CP2 verification — 17 October 2026
 File guides,project_guide/Cloud_Resources.md,Cloud resources
 File guides,project_guide/models/index.html,index
 File guides,project_guide/models/manifest.json,manifest

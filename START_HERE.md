@@ -1,13 +1,16 @@
-# Start here
+# Nomobug project guide
 
-From the local project folder, open [OPEN_PROJECT.html](OPEN_PROJECT.html) to find the final submission, supervisor walkthrough, model results and source folders. Open the [Nomobug management workspace](https://cp2-portal-964813222593.asia-southeast1.run.app/#overview) or start with the [project README](README.md). The workspace uses Google sign-in and embeds Evidence.dev reports alongside staff tools for follow-up, bookings, payments and maps.
+[Open the hosted portal](https://cp2-portal-fav22krh7q-as.a.run.app/#overview) with an authorised Google account. For a public overview, start with the [README](README.md) and [demo guide](planning/CP2_DEMO_GUIDE.md).
 
-| To find | Open |
+| Goal | Starting point |
 | --- | --- |
-| Features, architecture and historical model results | [Project README](README.md) |
-| Data preparation and model experiments | [Notebook 00](notebooks/00_Project_Overview.ipynb) and the [notebook guide](notebooks/README.md) |
-| Source files and warehouse definitions | [Searchable file guide](FILE_GUIDE.html) and [project structure](project_guide/Project_Structure.md) |
-| Hosting, data refresh and reporting coverage | [Current system](planning/CP2_CURRENT_SYSTEM.md) · [Evidence dashboard guide](dashboard/README.md) · [Warehouse catalogue](planning/CP2_WAREHOUSE_RELEASE_CATALOGUE.md) |
-| Model inputs, candidates and validation | [Visual model guide](project_guide/models/index.html) |
+| Trace a calculation | [Model comparisons](planning/CP2_START_HERE.md) · [Analysis notebooks](notebooks/README.md) |
+| Find the front end | [Staff portal](webapp/DESIGN.md) · [Evidence dashboard](dashboard/README.md) |
+| Understand the warehouse | [BigQuery guide](planning/BIGQUERY_START_HERE.md) · [System and refresh schedule](planning/CP2_CURRENT_SYSTEM.md) |
+| Find a file | [Folder map](project_guide/Project_Structure.md) · [Documentation index](planning/README.md) |
 
-Use the workspace status page for current source freshness. The model reports describe dated assessments, with future results subject to the declared evaluation protocol. Older handovers under `planning/` document the system at the time they were written.
+## Private Desktop workspace
+
+Open [OPEN_PROJECT.html](OPEN_PROJECT.html) locally to find the submitted documents, rehearsal script and VS Code workspaces. The numbered folders under `docs` hold the private academic materials. Open the simplified workspace in `03 Code walkthrough` to trace the original source files. The code links point to the same implementation used by the full workspace.
+
+Keep `docs`, private outputs, customer exports and credentials outside GitHub. Use the aggregate charts when demonstrating the project.

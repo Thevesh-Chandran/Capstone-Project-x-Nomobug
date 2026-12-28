@@ -29,6 +29,6 @@ The browser session ended before the final 20 km visual check. On resuming, the 
 
 ## Handover
 
-The report draft is `planning/CP2_FINAL_REPORT_DRAFT.md`; the presentation walkthrough is `planning/CP2_DEMO_GUIDE.md`. Both distinguish completed implementation from pending dashboard and prospective results.
+The October review separated implemented features from pending dashboard and prospective results. See the [current demonstration guide](CP2_DEMO_GUIDE.md).
 
 The frozen model, its target, thresholds and prediction receipts were not changed by this website release. Future performance is still pending the declared evaluation gates; these application repairs do not establish improved model accuracy. Final report results and dashboard screenshots must be completed after their respective evidence exists.

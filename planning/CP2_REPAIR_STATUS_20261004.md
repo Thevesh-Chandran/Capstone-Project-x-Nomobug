@@ -30,10 +30,10 @@ highest-risk twenty services contained four positives, but this small sample
 does not establish reliable operational performance. The programme reporting
 repair does not retroactively alter the frozen model's inputs or weights.
 
-Remaining source facts are listed in [CP2_UNRESOLVED_SOURCE_FACTS.md](CP2_UNRESOLVED_SOURCE_FACTS.md).
-Programme interpretation is documented in [CP2_SERVICE_PROGRAMME_REPAIR.md](CP2_SERVICE_PROGRAMME_REPAIR.md).
+Remaining source facts are listed in [CP2_UNRESOLVED_SOURCE_FACTS.md](definitions/CP2_UNRESOLVED_SOURCE_FACTS.md).
+Programme interpretation is documented in [CP2_SERVICE_PROGRAMME_REPAIR.md](definitions/CP2_SERVICE_PROGRAMME_REPAIR.md).
 The additional source recheck and explicit model-readiness decision are documented
-in [CP2_REMAINING_RESOLUTION_20261004.md](CP2_REMAINING_RESOLUTION_20261004.md).
+in [CP2_REMAINING_RESOLUTION_20261004.md](validation/CP2_REMAINING_RESOLUTION_20261004.md).
 The dashboard should use the stable approved aggregate sources in
 [CP2_DASHBOARD_HANDOFF.md](CP2_DASHBOARD_HANDOFF.md).
 

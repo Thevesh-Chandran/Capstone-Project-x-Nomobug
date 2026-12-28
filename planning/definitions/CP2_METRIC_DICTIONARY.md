@@ -1,6 +1,6 @@
 # CP2 metric dictionary — management meaning
 
-This glossary explains what the data can answer before building charts. It uses the current source definitions as of 1 October 2026. The [dashboard build guide](CP2_DASHBOARD_BUILD_GUIDE.md) explains each management page; the [field reference](CP2_DASHBOARD_FIELD_REFERENCE.md) gives its exact Looker Studio source and field settings. The [dashboard handoff](CP2_DASHBOARD_HANDOFF.md) identifies the approved stable Gold views.
+This glossary explains what the data can answer before building charts. It uses the current source definitions as of 1 October 2026. The [dashboard build guide](../reporting/CP2_DASHBOARD_BUILD_GUIDE.md) explains each management page; the [field reference](../reporting/CP2_DASHBOARD_FIELD_REFERENCE.md) gives its exact Looker Studio source and field settings. The [dashboard handoff](../CP2_DASHBOARD_HANDOFF.md) identifies the approved stable Gold views.
 
 ## Read every number with its unit and date
 
@@ -207,7 +207,7 @@ These terms are developed in the page guide and field reference:
 | Held-out model results | Historical services excluded from model fitting/selection evaluation as documented; current v5 test has 100 services and five positive windows |
 | Prospective collection coverage | Timely logged predictions and missed windows before future outcomes; it does not yet measure future prediction performance |
 
-The model target is binary: callback recorded = 1; no such recorded callback in a fully observed 30-day window = 0. The output is a numerical probability/ranking. Contractual warranty eligibility is separate. The report exposes aggregate evaluation, not individual experimental risk scores. Read the [current model evidence](CP2_CORRECTED_MODEL_CANDIDATES_V5.md) before interpreting AUC, average precision or top-20 capture.
+The model target is binary: callback recorded = 1; no such recorded callback in a fully observed 30-day window = 0. The output is a numerical probability/ranking. Contractual warranty eligibility is separate. The report exposes aggregate evaluation, not individual experimental risk scores. Read the [current model evidence](../CP2_CORRECTED_MODEL_CANDIDATES_V5.md) before interpreting AUC, average precision or top-20 capture.
 
 ## Freshness, quality and aggregation rules
 

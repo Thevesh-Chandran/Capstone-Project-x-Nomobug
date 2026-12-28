@@ -1,6 +1,6 @@
 # CP2 operations, geography, weather and quality metrics
 
-This dictionary explains the aggregate operational fields available to Nomobug management. Use it with the [dashboard build guide](CP2_DASHBOARD_BUILD_GUIDE.md). Connect Looker Studio to stable views in `profound-keel-500007-s4.gold`; those names follow the latest validated reporting release.
+This dictionary explains the aggregate operational fields available to Nomobug management. Use it with the [dashboard build guide](../reporting/CP2_DASHBOARD_BUILD_GUIDE.md). Connect Looker Studio to stable views in `profound-keel-500007-s4.gold`; those names follow the latest validated reporting release.
 
 The central distinction is the unit being counted. A Calendar event is a scheduled or recorded visit. A sales record is a package record. A formal claim-sheet row is a claim record. An address group is a property candidate. These units cannot be exchanged or added together. Calendar status `confirmed` is a scheduling status; it does not prove that a technician completed treatment.
 
@@ -17,7 +17,7 @@ The central distinction is the unit being counted. A Calendar event is a schedul
 
 ## Service activity
 
-Source: [dashboard_service_monthly.sql](../dbt/models/gold/dashboard_service_monthly.sql). One row represents one `service_month`, the first date of a month in 2026. Its base is [calendar_service_event_facts.sql](../dbt/models/gold/calendar_service_event_facts.sql): confirmed service-like Calendar entries after cancellation/admin rules and reviewed warranty classifications.
+Source: [dashboard_service_monthly.sql](../../dbt/models/gold/dashboard_service_monthly.sql). One row represents one `service_month`, the first date of a month in 2026. Its base is [calendar_service_event_facts.sql](../../dbt/models/gold/calendar_service_event_facts.sql): confirmed service-like Calendar entries after cancellation/admin rules and reviewed warranty classifications.
 
 | Field | Plain meaning and unit | Aggregation or use |
 |---|---|---|
@@ -45,13 +45,13 @@ Useful calculated measures:
 | Warranty weather coverage | `SUM(warranty_claims_with_complete_prior_14d_weather) / SUM(warranty_claim_event_rows)` |
 | Mapped warranty-signal share | `SUM(heatmap_eligible_warranty_claim_rows) / SUM(heatmap_eligible_event_rows)` |
 
-For a stacked activity chart, use normal package entries, warranty-signal entries, and **Other scheduled entries** calculated as `scheduled_service_event_rows - normal_package_service_event_rows - warranty_claim_event_rows`. Current [calendar_events.sql](../dbt/models/calendar_events.sql) makes normal service and warranty categories mutually exclusive. Other entries retain complimentary/additional scheduling activity. A warranty Calendar entry and a formal warranty-claim sheet record remain different grains.
+For a stacked activity chart, use normal package entries, warranty-signal entries, and **Other scheduled entries** calculated as `scheduled_service_event_rows - normal_package_service_event_rows - warranty_claim_event_rows`. Current [calendar_events.sql](../../dbt/models/calendar_events.sql) makes normal service and warranty categories mutually exclusive. Other entries retain complimentary/additional scheduling activity. A warranty Calendar entry and a formal warranty-claim sheet record remain different grains.
 
 Management can use these measures to understand workload and warranty demand, then review unusual patterns. They do not establish completed jobs, unique customers, reinfestation or contractual warranty eligibility.
 
 ## Scheduled workload by Calendar/team
 
-Source: [dashboard_scheduling_capacity.sql](../dbt/models/gold/dashboard_scheduling_capacity.sql). One row represents `service_date × calendar_name × day_of_week_number` in 2026. The name describes the recorded Calendar, which can correspond to a team. It is not a validated individual-technician identity.
+Source: [dashboard_scheduling_capacity.sql](../../dbt/models/gold/dashboard_scheduling_capacity.sql). One row represents `service_date × calendar_name × day_of_week_number` in 2026. The name describes the recorded Calendar, which can correspond to a team. It is not a validated individual-technician identity.
 
 | Field | Meaning and unit | Use |
 |---|---|---|
@@ -74,7 +74,7 @@ The view does not supply available staff hours, completed treatment hours, visit
 
 ## Recorded warranty return intervals
 
-Source: [dashboard_recurrence_monthly.sql](../dbt/models/gold/dashboard_recurrence_monthly.sql), built from [dashboard_recurrence_windows.sql](../dbt/models/gold/dashboard_recurrence_windows.sql). One aggregate row represents `service_month × recurrence_bucket × recurrence_reason`.
+Source: [dashboard_recurrence_monthly.sql](../../dbt/models/gold/dashboard_recurrence_monthly.sql), built from [dashboard_recurrence_windows.sql](../../dbt/models/gold/dashboard_recurrence_windows.sql). One aggregate row represents `service_month × recurrence_bucket × recurrence_reason`.
 
 The interval compares a later warranty-signal entry to the immediately preceding matched service-like Calendar entry for the **same sales package and exact normalized address text**. The earlier entry can itself be a warranty visit. This interval is not uniformly time since the last paid service and is not the frozen model's callback incidence denominator. Address wording differences may split the same physical property; missing address text remains isolated for review. This view uses events dated on or before the current Malaysia date.
 
@@ -105,7 +105,7 @@ Management can investigate concentrated short-interval returns and documentation
 
 ## Aggregate service-area map
 
-Source: [dashboard_spatial_area.sql](../dbt/models/gold/dashboard_spatial_area.sql), built from [spatial_service_area_metrics.sql](../dbt/models/gold/spatial_service_area_metrics.sql). One row is a geohash-5 `area_cell`, an analytical bin covering several kilometres. It aggregates 2026 events and publishes only cells with at least five scheduled entries.
+Source: [dashboard_spatial_area.sql](../../dbt/models/gold/dashboard_spatial_area.sql), built from [spatial_service_area_metrics.sql](../../dbt/models/gold/spatial_service_area_metrics.sql). One row is a geohash-5 `area_cell`, an analytical bin covering several kilometres. It aggregates 2026 events and publishes only cells with at least five scheduled entries.
 
 | Field | Meaning and unit | Use |
 |---|---|---|
@@ -129,7 +129,7 @@ Management can investigate areas with both sufficient service volume and warrant
 
 ## DBSCAN cluster sensitivity
 
-Source: [dashboard_spatial_cluster_summary.sql](../dbt/models/gold/dashboard_spatial_cluster_summary.sql). Underlying [property clusters](../dbt/models/gold/spatial_repeat_signal_property_clusters.sql) use one row per distinct geocoded property with recorded warranty signals. Repeated callbacks at one address do not supply multiple properties toward the minimum cluster size.
+Source: [dashboard_spatial_cluster_summary.sql](../../dbt/models/gold/dashboard_spatial_cluster_summary.sql). Underlying [property clusters](../../dbt/models/gold/spatial_repeat_signal_property_clusters.sql) use one row per distinct geocoded property with recorded warranty signals. Repeated callbacks at one address do not supply multiple properties toward the minimum cluster size.
 
 The published grain is `radius_km × cluster_id`. DBSCAN clusters require at least three distinct properties. The input uses precise/street coordinate candidates. Non-clustered noise properties are omitted from the cluster summary.
 
@@ -155,7 +155,7 @@ This source also has no date, pest or Calendar dimension. Label its 2026 snapsho
 
 ## Separate service-review indicators
 
-Source: [dashboard_treatment_difficulty.sql](../dbt/models/gold/dashboard_treatment_difficulty.sql). One row is `area_cell × calendar_name × pest_type × package_type`, covering 2026 events. Use the page title **Service review indicators**, since a treatment-difficulty composite has not been validated.
+Source: [dashboard_treatment_difficulty.sql](../../dbt/models/gold/dashboard_treatment_difficulty.sql). One row is `area_cell × calendar_name × pest_type × package_type`, covering 2026 events. Use the page title **Service review indicators**, since a treatment-difficulty composite has not been validated.
 
 | Field | Meaning | Use |
 |---|---|---|
@@ -178,7 +178,7 @@ Show counts and the three separate shares. Refund evidence is package-level and 
 
 ## Weather context
 
-Source: [dashboard_weather_monthly.sql](../dbt/models/gold/dashboard_weather_monthly.sql), built from [calendar_event_weather.sql](../dbt/models/calendar_event_weather.sql). One row represents `service_month × event_group`, where groups are `recorded_warranty_signal` and `other_scheduled_service_entry`.
+Source: [dashboard_weather_monthly.sql](../../dbt/models/gold/dashboard_weather_monthly.sql), built from [calendar_event_weather.sql](../../dbt/models/calendar_event_weather.sql). One row represents `service_month × event_group`, where groups are `recorded_warranty_signal` and `other_scheduled_service_entry`.
 
 Weather is Open-Meteo reanalysis at a roughly 9 km weather-grid scale, associated with rounded service-location candidates. It is not a sensor reading at the customer premise. Previous-day windows exclude the visit day. Dashboard means include only events with all previous 14 weather days available.
 
@@ -210,7 +210,7 @@ Management can discuss seasonal planning and investigate patterns where sample s
 
 ## Data quality
 
-Source: [dashboard_data_quality.sql](../dbt/models/gold/dashboard_data_quality.sql), based on [recorded_activity_quality.sql](../dbt/models/gold/recorded_activity_quality.sql). One row is one `source_name × issue_code`. These are whole-source checks, not rows split by reporting month.
+Source: [dashboard_data_quality.sql](../../dbt/models/gold/dashboard_data_quality.sql), based on [recorded_activity_quality.sql](../../dbt/models/gold/recorded_activity_quality.sql). One row is one `source_name × issue_code`. These are whole-source checks, not rows split by reporting month.
 
 | Field | Meaning | Aggregation |
 |---|---|---|
@@ -242,7 +242,7 @@ A single record can occur in several categories. Never sum all `affected_rows` i
 
 ## Source freshness
 
-Source: [dashboard_source_freshness.sql](../dbt/models/gold/dashboard_source_freshness.sql). One row represents a source snapshot included in the published reporting release.
+Source: [dashboard_source_freshness.sql](../../dbt/models/gold/dashboard_source_freshness.sql). One row represents a source snapshot included in the published reporting release.
 
 | Field | Meaning | Use |
 |---|---|---|

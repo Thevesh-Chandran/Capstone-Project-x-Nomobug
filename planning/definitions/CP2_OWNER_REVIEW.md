@@ -1,4 +1,4 @@
-> Latest model collection audit (1 November): recovery coverage is incomplete — 24 missed eligible predictions and 16 unresolved candidate windows. Earlier zero-miss statements below describe older checkpoints. A fresh partial assessment of 14 matured, timely receipts found one return, no alerts, 92.9% accuracy equal to the always-no-return baseline, and 0% recall. See [current assessment](CP2_PARTIAL_EVALUATION_20261101.md).
+> Latest model collection audit (1 November): recovery coverage is incomplete — 24 missed eligible predictions and 16 unresolved candidate windows. Earlier zero-miss statements below describe older checkpoints. A fresh partial assessment of 14 matured, timely receipts found one return, no alerts, 92.9% accuracy equal to the always-no-return baseline, and 0% recall. See [current assessment](../CP2_PARTIAL_EVALUATION_20261101.md).
 
 # CP2 — items for owner review
 

@@ -4,7 +4,7 @@
 
 **Pest-control analytics and service planning**
 
-A staff workspace for a Malaysian pest-control business, built as a Sunway University capstone. It brings sales, appointments and payments together so staff can plan the week and follow up on services.
+A Sunway University capstone prototype built with Nomobug’s permission. It brings sales, appointments and payments together for weekly planning and service follow-up. Nomobug has not adopted it for daily operations.
 
 [**Explore the workspace**](#the-workspace) · [**See the model results**](#prediction-models) · [**Open the notebooks**](notebooks/00_Project_Overview.ipynb) · [**View the architecture**](#how-it-works)
 
@@ -82,6 +82,17 @@ Start with [Notebook 00](notebooks/00_Project_Overview.ipynb). The saved noteboo
 | From source records to an analysis dataset | [01 · Data sources](notebooks/01_Data_Sources.ipynb) · [02 · Cleaning](notebooks/02_Data_Cleaning.ipynb) · [03 · Outcomes and partitions](notebooks/03_Outcome_Labels_and_Partitions.ipynb) |
 | From predictors to evaluation | [04 · Predictors](notebooks/04_Predictors.ipynb) · [05 · Return model](notebooks/05_Pest_Return_Model.ipynb) · [06 · Weekly planning](notebooks/06_Weekly_Planning_Models.ipynb) |
 | Compare alternatives | [07 · Experiments](notebooks/07_Model_Experiments.ipynb) · [08 · Calibration](notebooks/08_Probability_Calibration.ipynb) · [09 · Repeat purchases](notebooks/09_Programme_End_Purchase.ipynb) · [10 · Commercial quotations](notebooks/10_Commercial_Quote_Model.ipynb) |
+
+## Follow a result through the code
+
+| Start with | Calculation or source | Where it appears |
+| --- | --- | --- |
+| Return risk | [Historical comparison](scripts/research_return_risk_20261103.py) · [Scoring](webapp/return_risk.py) | [Service follow-up and model comparisons](webapp/static/stages.js) |
+| Bookings and hours | [Planning engine](scripts/planning_engine.py) · [Weekly job](scripts/cp2_planning_job.py) | [Staffing dashboard](dashboard/pages/bookings.md) · [Team calendar](webapp/static/booking.js) |
+| Sales and payments | [Reporting tables](dbt/models/gold/) · [Dashboard sources](dashboard/sources/nomobug/) | [Sales](dashboard/pages/sales-and-areas.md) · [Payment reminders](webapp/static/workspace.js) |
+| Website design | [Interface guide](webapp/DESIGN.md) · [Page layout](webapp/static/index.html) | [Styles](webapp/static/style.css) · [Navigation](webapp/static/shell.js) |
+
+[Demo guide](planning/CP2_DEMO_GUIDE.md) · [System and data flow](planning/CP2_CURRENT_SYSTEM.md) · [Documentation by topic](planning/README.md)
 
 ## Repository map
 

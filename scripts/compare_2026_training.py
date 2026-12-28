@@ -152,10 +152,11 @@ def main():
     original = next(m for m in cfg['models'] if m['population'] == str(frame.population.iloc[0]))
     if digest != original['dataset_input_sha256']:
         raise ValueError('Frozen reference model and comparison source differ')
-    frozen_artifact = joblib.load(original['model_artifact'])
+    frozen_path = ROOT / original['model_artifact']
+    frozen_artifact = joblib.load(frozen_path)
     frozen_train, _, _ = b.purged_split(frame, '2026-01-01')
     b.assert_package_property_disjoint(frozen_train, test)
-    historical_oof = pd.read_csv(Path(original['model_artifact']).parent /
+    historical_oof = pd.read_csv(frozen_path.parent /
         f"{frame.population.iloc[0]}_selected_development_predictions.csv")
     shared_oof = historical_oof.validation_group.isin(test.validation_group)
     output = args.output_dir/'frozen_v4'

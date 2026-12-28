@@ -485,6 +485,7 @@
     const row = (c, done) => {
       const li = mk('li', undefined, 'lrow crow' + (done ? ' is-done' : ''));
       const due = daysUntil(c.call_on);
+      if (!done && !c.outcome && due <= 0) li.classList.add('call-due');
       const top = mk('div', undefined, 'crow-top');
       const av = mk('span', initials(title(c.name)), 'avatar');
       const main = mk('div', undefined, 'row-main');
@@ -504,7 +505,9 @@
       history.addEventListener('click', () => sessionStorage.setItem('cp2_map_sale', c.sale_id));
       main.append(history);
       const side = mk('div', undefined, 'row-side');
-      side.append(mk('span', pct(c.chance) + ' estimated return risk', 'row-value'));
+      const risk = mk('span', undefined, 'row-value');
+      risk.append(mk('strong', pct(c.chance)), mk('span', 'return risk'));
+      side.append(risk);
       if (c.outcome)
         side.append(mk('span', c.outcome.label, 'chip ' + (c.outcome.status === 'no_answer' ? '' : 'dark')));
       else
@@ -522,7 +525,19 @@
         ul.append(li);
         return;
       }
+      const toggle = mk('button', c.outcome ? 'Edit log' : 'Log call', 'call-action');
+      toggle.type = 'button';
+      toggle.prepend(workIcon('phone'));
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', toggle.textContent + ' for ' + title(c.name));
+      top.append(toggle);
       const f = mk('form', undefined, 'crow-form');
+      f.hidden = true;
+      toggle.addEventListener('click', () => {
+        f.hidden = !f.hidden;
+        toggle.setAttribute('aria-expanded', String(!f.hidden));
+        if (!f.hidden) sel.focus({preventScroll: true});
+      });
       const sel = mk('select');
       sel.setAttribute('aria-label', 'Check-in result for ' + title(c.name));
       sel.append(new Option('Record result', ''));
@@ -546,6 +561,7 @@
       const bt = mk('button', 'Save', 'btn btn-dark btn-sm');
       bt.type = 'submit';
       const msg = mk('span', '', 'crow-msg');
+      msg.setAttribute('role', 'status');
       f.append(sel, nt, mn, bt, msg);
       f.addEventListener('submit', async e => {
         e.preventDefault();
@@ -604,7 +620,7 @@
       d.append(
         mk(
           'p',
-          'No check-ins recorded yet. This log records staff activity and customer-reported issues; a separate approved study is needed to measure any effect on returns.',
+          'No check-ins recorded yet. Saved call outcomes will appear here.',
           'block-note',
         ),
       );
@@ -635,7 +651,7 @@
     return (
       pl.trim() +
       (pl ? ' ' : '') +
-      `${p.check_ins.length} eligible services are listed for review. Open a customer history, contact the customer, then save the result below. Risk estimates use service records through ${day(p.predictors_through)}; they are not confirmed return visits.`
+      `Based on service records through ${day(p.predictors_through)}. Check customer history before calling.`
     );
   }
 
@@ -1117,9 +1133,10 @@
   function renderReturns(root) {
     root.replaceChildren();
     const pl = block('Service call list');
-    pl.append(mk('p', 'Estimated chance of a corrective visit within 30 days for the same sale. Highest first.', 'metric-caption'));
+    const title = pl.querySelector('.block-head');
+    title.firstElementChild.append(mk('p', 'Ranked by estimated risk of a return within 30 days for the same sale.', 'metric-caption'));
     const example = workedRiskExample(data.return_risk || {}, true);
-    if (example) pl.append(example);
+
     const ctl = mk('div', undefined, 'plan-ctl');
     const lab = mk('label', undefined, 'plan-calls');
     lab.append(mk('span', 'Show services'));
@@ -1133,7 +1150,7 @@
     ].forEach(([v, t]) => inp.append(new Option(t, v)));
     inp.value = String(rcalls);
     lab.append(inp);
-    ctl.append(lab);
+    title.append(lab);
     const stats = mk('div', undefined, 'plan-stats');
     ctl.append(stats);
     const note = mk('p', '', 'side-text service-call-status');
@@ -1143,9 +1160,11 @@
     const layout = mk('div', undefined, 'call-workspace');
     const controls = mk('div', undefined, 'call-controls');
     const queue = mk('div', undefined, 'call-queue');
+    ctl.append(note);
     controls.append(ctl);
-    queue.append(note, listHost);
-    layout.append(controls, queue, logHost);
+    if (example) controls.append(example);
+    queue.append(listHost);
+    layout.append(controls, logHost, queue);
     pl.append(layout);
     root.append(pl);
     const paint = p => {
@@ -1174,7 +1193,9 @@
       );
       logHost.replaceChildren();
       if (p && p.status === 'live') {
-        logHost.append(mk('h3', 'Check-in log', 'sub-head'), outcomeStats(p.outcomes));
+        const history = mk('details');
+        history.append(mk('summary', 'Check-in log'), outcomeStats(p.outcomes));
+        logHost.append(history);
         if (!p.log_available)
           logHost.append(
             mk('p', 'Progress storage is unavailable, so results cannot be saved right now.', 'side-text'),
@@ -1187,9 +1208,13 @@
       clearTimeout(t);
       t = setTimeout(async () => {
         try {
+          inp.disabled = true;
           paint(await loadPlan(inp.value));
         } catch (e) {
+          inp.value = String(rcalls);
           note.textContent = e.message;
+        } finally {
+          inp.disabled = false;
         }
       }, 250);
     });
@@ -1301,22 +1326,61 @@
   /* =========================== loader =========================== */
 
   /* =========================== prediction models (management view) =========================== */
-  // Horizontal bars comparing a model with simpler alternatives. rows: [label, value 0..1 or number, colour, text]
-  function compareBars(rows, max) {
-    const ul = mk('ul', undefined, 'cmp');
-    const top = max || Math.max(...rows.map(r => r[1]), 1e-9);
-    rows.forEach(([label, value, colour, text]) => {
-      const li = mk('li');
-      const track = mk('span', undefined, 'cmp-track');
-      const fill = mk('i');
-      fill.style.setProperty('--w', Math.max(2, Math.min(100, (value / top) * 100)).toFixed(1) + '%');
-      fill.style.setProperty('--c', colour);
-      track.append(fill);
-      li.append(mk('span', label, 'cmp-label'), track, mk('b', text, 'cmp-value'));
-      ul.append(li);
+  // Keep the order and colours stable when comparing different ranking measures.
+  function rankingComparison(methods, selected) {
+    const metrics = [
+      ['auc', 'ROC AUC', 'ROC AUC by approach', value => value.toFixed(2)],
+      ['ap', 'Average precision', 'Average precision by approach', value => value.toFixed(3)],
+      ['capture_20', 'Returns in top fifth', 'Returns in top 20% by approach', value => pct(value)],
+    ];
+    const format = (value, render) => Number.isFinite(value) ? render(value) : '—';
+    const section = mk('div', undefined, 'ranking-comparison');
+    const summary = mk('div', undefined, 'ranking-summary');
+    summary.setAttribute('role', 'group');
+    summary.setAttribute('aria-label', 'Select a metric to compare');
+    const chart = mk('div', undefined, 'ranking-chart');
+    chart.setAttribute('aria-live', 'polite');
+    chart.setAttribute('aria-atomic', 'true');
+
+    function compare([key, , title, render]) {
+      for (const button of summary.children) button.setAttribute('aria-pressed', String(button.value === key));
+      const list = mk('ul', undefined, 'cmp');
+      methods.forEach(([name, result, colour]) => {
+        const row = mk('li');
+        const track = mk('span', undefined, 'cmp-track');
+        const fill = mk('i');
+        const value = result[key];
+        fill.style.setProperty('--w', Number.isFinite(value) ? (value * 100).toFixed(1) + '%' : '0%');
+        fill.style.setProperty('--c', colour);
+        track.append(fill);
+        row.append(mk('span', name, 'cmp-label'), track, mk('b', format(value, render), 'cmp-value'));
+        list.append(row);
+      });
+      chart.replaceChildren(mk('h3', title), list);
+      const score = selected?.[key];
+      if (!Number.isFinite(score)) return;
+      const meaning = {
+        auc: 'Logistic regression ranks a return above a non-return in about ' + pct(score) + ' of pairs, counting ties as half.',
+        ap: 'Average precision summarises how well returns stay near the top as the review list grows.',
+        capture_20: 'The highest-ranked 20% of services account for ' + pct(score) + ' of recorded returns.',
+      };
+      chart.append(mk('p', meaning[key], 'ranking-reading'));
+    }
+
+    metrics.forEach(metric => {
+      const [key, label, , render] = metric;
+      const button = mk('button');
+      button.type = 'button';
+      button.value = key;
+      button.append(mk('span', label), mk('strong', format(selected?.[key], render)));
+      button.addEventListener('click', () => compare(metric));
+      summary.append(button);
     });
-    return ul;
+    section.append(summary, chart);
+    compare(metrics[0]);
+    return section;
   }
+
   function performancePanel(label, description) {
     const details = mk('details', undefined, 'model-evidence performance-panel');
     details.append(mk('summary', label));
@@ -1365,19 +1429,7 @@
       ].map(([key, label, color]) => [label, evaluation.compare[key], color])
         .filter(([, result]) => Number.isFinite(result?.auc));
       panel.append(mk('p', nf.format(evaluation.services) + ' test services · ' + nf.format(evaluation.returns) + ' recorded returns'));
-      if (selected) {
-        const summary = metricNotes([
-          ['ROC AUC', selected.auc.toFixed(2)],
-          ['Average precision', Number.isFinite(selected.ap) ? selected.ap.toFixed(3) : '—'],
-          ['Returns in top fifth', pct(selected.capture_20)],
-        ]);
-        summary.className = 'ranking-summary';
-        panel.append(summary);
-      }
-      panel.append(mk('h3', 'ROC AUC by approach'));
-      panel.append(compareBars(methods.map(([name, result, color]) => [
-        name, result.auc, color, result.auc.toFixed(2),
-      ]), 1));
+      panel.append(rankingComparison(methods, selected));
       const table = mk('details', undefined, 'compact-note');
       table.append(mk('summary', 'View comparison table'), performanceTable(['Method', 'ROC AUC', 'Average precision', 'Returns in top 20%'],
         methods.map(([name, result]) => [
@@ -1396,12 +1448,12 @@
 
   function forecastPerformance(forecast, image, unit) {
     const panel = performancePanel('Historical forecast comparison', 'Recorded outcomes, selected forecast and simple-average baseline.');
-    panel.append(performanceFigure(image, 'Forecast versus recorded outcomes',
-      'Historical ' + unit + ' by forecast date for the model, baseline and recorded outcomes.'));
     panel.append(performanceTable(['Method', 'Mean absolute error'], [
       ['Selected forecast', Number(forecast.mae).toFixed(2) + ' ' + unit],
       ['Simple average', Number(forecast.baseline_mae).toFixed(2) + ' ' + unit],
     ]));
+    panel.append(performanceFigure(image, 'Forecast versus recorded outcomes',
+      'Historical ' + unit + ' by forecast date for the model, baseline and recorded outcomes.'));
     panel.append(metricDisclosure('How the forecast was selected', [
       ['Selection', 'Lowest mean absolute error on earlier forecast dates for this target and window.'],
       ['Mean absolute error', 'Average of |forecast − actual|. For example, 145 forecast hours and 150 recorded hours contribute 5 hours of error.'],
@@ -1448,6 +1500,14 @@
     ['return60', '60-day residential return — Logistic regression', 'Earlier research'],
     ['repeat90', '90-day repeat purchase — Ranking model', 'Earlier research'],
   ];
+  const MODEL_ICONS = {
+    ranking: 'M4 6h16M4 12h11M4 18h6',
+    booking_entries_h2: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',
+    booked_hours_h1: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+    frozen: 'M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+    return60: 'M3 10l9-7 9 7M5 9v11h5v-6h4v6h5V9',
+    repeat90: 'M16 3l4 4-4 4m4-4H8a4 4 0 0 0-4 4M8 21l-4-4 4-4m-4 4h12a4 4 0 0 0 4-4',
+  };
   let selectedModel = MODEL_OPTIONS[0][0];
 
   function renderModels(root) {
@@ -1463,7 +1523,7 @@
       g('model-area-evidence').hidden = selectedModel !== 'frozen';
       const [id, name, status] = MODEL_OPTIONS.find(([key]) => key === selectedModel);
       const card = block(name);
-      card.append(mk('p', status, 'model-use'));
+      card.querySelector('.block-head').append(mk('p', status, 'model-use'));
       evidence.replaceChildren(card);
       const R = data.return_risk || {};
       let panel;
@@ -1511,7 +1571,12 @@
       });
       const text = mk('span');
       text.append(mk('strong', name), mk('small', status));
-      label.append(radio, text);
+      const icon = s('svg', {
+        viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true',
+      });
+      icon.append(s('path', { d: MODEL_ICONS[id] }));
+      label.append(radio, icon, text);
       choices.append(label);
     });
     show();
