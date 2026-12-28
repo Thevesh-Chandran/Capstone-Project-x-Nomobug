@@ -124,13 +124,6 @@ def main():
         source = ROOT / path
         if source.is_file() and not source.is_symlink():
             by_area.setdefault(path.parts[0], []).append(source)
-    sizes = []
-    for folder, files in sorted(by_area.items()):
-        sizes.append({
-            "Folder": folder,
-            "Files": len(files),
-            "Bytes": sum(source.stat().st_size for source in files),
-        })
     rows = []
     hashes = {}
     for folder, label in AREAS.items():
@@ -168,11 +161,14 @@ def main():
                     hashlib.sha256(p.read_bytes()).hexdigest(), []
                 ).append(p.relative_to(ROOT).as_posix())
     guide = ROOT / "project_guide"
-    for name, records in [("File_Catalogue.csv", rows), ("Folder_Sizes.csv", sizes)]:
+
+    def write_manifest(name, records):
         with (guide / name).open("w", newline="", encoding="utf-8-sig") as f:
             writer = csv.DictWriter(f, fieldnames=list(records[0]))
             writer.writeheader()
             writer.writerows(records)
+
+    write_manifest("File_Catalogue.csv", rows)
     e = html.escape
     cards = "".join(
         f'<a class="card" href="{e(folder)}/"><b>{e(label)}</b><code>{e(folder)}/</code></a>'
@@ -180,7 +176,8 @@ def main():
     )
     books = "".join(
         f'<li><a href="{p.relative_to(ROOT).as_posix()}">{e(p.stem.replace("_", " "))}</a> · <a href="{p.with_suffix(".ipynb").relative_to(ROOT).as_posix()}">Jupyter</a></li>'
-        for p in sorted((ROOT / "notebooks").glob("[0-9][0-9]_*.html"))
+        for p in sorted(by_area.get("notebooks", []))
+        if p.parent == ROOT / "notebooks" and p.match("[0-9][0-9]_*.html")
     )
     table = "".join(
         f'<tr><td>{e(r["Area"])}</td><td><a href="{e(r["File"])}">{e(r["File"])}</a></td><td>{e(r["Purpose"])}</td></tr>'
@@ -196,6 +193,24 @@ def main():
         area_options="".join(f"<option>{e(area)}</option>" for area in areas),
     )
     (ROOT / "FILE_GUIDE.html").write_text(page, encoding="utf-8")
+    sizes = []
+    for folder, files in sorted(by_area.items()):
+        sizes.append({
+            "Folder": folder,
+            "Files": len(files),
+            "Bytes": sum(source.stat().st_size for source in files),
+        })
+    # Count newly written guides, including this manifest's own final byte length.
+    manifest = guide / "Folder_Sizes.csv"
+    guide_row = next(row for row in sizes if row["Folder"] == "project_guide")
+    while True:
+        previous = manifest.stat().st_size if manifest.exists() else 0
+        write_manifest("Folder_Sizes.csv", sizes)
+        delta = manifest.stat().st_size - previous
+        if not delta or manifest not in by_area["project_guide"]:
+            break
+        guide_row["Bytes"] += delta
+
     report = {
         "at_utc": datetime.now(timezone.utc).isoformat(),
         "removed_caches": removed,

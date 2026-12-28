@@ -6,7 +6,7 @@
 .github,2,6449
 .gitignore,1,952
 BUSINESS_ANALYTICS.md,1,2734
-FILE_GUIDE.html,1,150809
+FILE_GUIDE.html,1,144857
 OPEN_PROJECT.html,1,5303
 README.md,1,8320
 START_HERE.md,1,1296
@@ -18,10 +18,10 @@ frontend,5,19270
 infra,12,59141
 notebooks,88,2608595
 planning,95,718156
-project_guide,20,14019588
+project_guide,20,14016241
 pytest.ini,1,183
 requirements.txt,1,5196
-scripts,187,1929209
+scripts,187,1929781
 templates,9,24143
 tests,115,479992
 webapp,64,1729650
